@@ -1,13 +1,13 @@
 {
  "sample": false,
- "updated": "2026-12-18T00:03:06Z",
+ "updated": "2026-12-18T00:13:20Z",
  "sources": [
   {
    "name": "Tracked product pages",
    "ok": true,
    "count": 10,
    "error": "",
-   "checked": "2026-12-18T00:02:26Z",
+   "checked": "2026-12-18T00:11:40Z",
    "note": "Refreshed 11 of 28 tracked pages. 3 out of stock and hidden. Could not read: cclonline.com (HTTP Error 403: Forbidden); cclonline.com (HTTP Error 403: Forbidden); cclonline.com (HTTP Error 403: Forbidden)."
   },
   {
@@ -15,7 +15,7 @@
    "ok": true,
    "count": 129,
    "error": "",
-   "checked": "2026-12-18T00:02:48Z",
+   "checked": "2026-12-18T00:13:01Z",
    "note": "Read 5 of 13 category pages. Could not read: cclonline.com cpu (HTTP Error 403: Forbidden); cclonline.com memory (HTTP Error 403: Forbidden); cclonline.com case (HTTP Error 403: Forbidden); cclonline.com cooling (HTTP Error 403: Forbidden)."
   },
   {
@@ -56,45 +56,157 @@
    "ok": true,
    "count": 0,
    "error": "",
-   "checked": "2026-12-18T00:03:06Z",
+   "checked": "2026-12-18T00:13:20Z",
    "seen": 0,
    "examples": []
   }
  ],
  "deals": [
   {
-   "id": "dca058d86471",
+   "id": "56ac9167ed73",
    "source": "Top 10 by category",
    "retailer": "Box",
-   "url": "https://box.co.uk/asus-tuf-gaming-b850i-motherboard-90mb1pi0-m0eay0",
+   "url": "https://box.co.uk/b650m-hdv-m-2-asrock-motherboard-micro-atx",
    "thread": null,
    "t": "part",
    "cat": "motherboard",
-   "title": "ASUS TUF GAMING B850I WIFI NEO Mini-ITX Socket AM5 Motherboard",
+   "title": "Asrock B650M-HDV/M.2 DDR5 Micro-ATX Socket AM5 Motherboard",
    "cpu": null,
    "gpu": null,
    "ram": null,
    "sto": null,
-   "p": 169.99,
+   "p": 89.98,
    "was": null,
    "del": null,
    "stock": "in",
    "fin": null,
-   "posted": "2026-12-17T18:51:53Z",
-   "perf": 111,
+   "posted": "2026-12-18T00:13:20Z",
+   "perf": 96,
    "tier": null,
-   "img": "https://media.box.co.uk/product/7/c/7cb30cc04929a946f3feef851d0bb19f.jpg?height=350",
+   "img": "https://media.box.co.uk/product/a/2/a23919773a4c15827b125b200f271868.jpg?height=350",
+   "note": "",
+   "snapshot": true,
+   "rank": 3,
+   "rank_by": "Most Popular",
+   "page": "https://box.co.uk/motherboards",
+   "verified": "2026-12-18T00:11:59Z",
+   "first_seen": "2026-12-17T12:43:23Z",
+   "ph": [
+    [
+     "2026-12-17",
+     87.99
+    ],
+    [
+     "2026-12-18",
+     89.98
+    ]
+   ]
+  },
+  {
+   "id": "0b404a82bf91",
+   "source": "Top 10 by category",
+   "retailer": "Box",
+   "url": "https://box.co.uk/msi-intel-1700-ddr4-motherboard-pro-b760m-p-ddr4",
+   "thread": null,
+   "t": "part",
+   "cat": "motherboard",
+   "title": "MSI PRO B760M-P DDR4 Micro-ATX Intel LGA 1700 Motherboard",
+   "cpu": null,
+   "gpu": null,
+   "ram": null,
+   "sto": null,
+   "p": 90.84,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-18T00:11:59Z",
+   "perf": 90,
+   "tier": null,
+   "img": "https://media.box.co.uk/product/6/7/67524d42a01f2c10ed062065abf192e3.jpg?height=350",
    "note": "",
    "snapshot": true,
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-18T00:02:46Z",
-   "first_seen": "2026-12-17T18:53:13Z",
+   "verified": "2026-12-18T00:11:59Z",
+   "first_seen": "2026-12-18T00:13:20Z",
    "ph": [
     [
-     "2026-12-17",
-     169.99
+     "2026-12-18",
+     90.84
+    ]
+   ]
+  },
+  {
+   "id": "d95f8ec1e11a",
+   "source": "Top 10 by category",
+   "retailer": "Box",
+   "url": "https://box.co.uk/bx80768265kf-intel-core-ultra-7-265kf-processor",
+   "thread": null,
+   "t": "part",
+   "cat": "cpu",
+   "title": "Intel Core Ultra 7 265KF LGA 1851 Processor",
+   "cpu": null,
+   "gpu": null,
+   "ram": null,
+   "sto": null,
+   "p": 267.95,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-18T00:11:47Z",
+   "perf": null,
+   "tier": null,
+   "img": "https://media.box.co.uk/product/6/3/63ee17299f7560ae2453af1e4850d1c9.jpg?height=350",
+   "note": "",
+   "snapshot": true,
+   "rank": 10,
+   "rank_by": "Most Popular",
+   "page": "https://box.co.uk/processors",
+   "verified": "2026-12-18T00:11:47Z",
+   "first_seen": "2026-12-18T00:13:20Z",
+   "ph": [
+    [
+     "2026-12-18",
+     267.95
+    ]
+   ]
+  },
+  {
+   "id": "fba762f39951",
+   "source": "Top 10 by category",
+   "retailer": "Box",
+   "url": "https://box.co.uk/asus-prime-rtx5070ti-o16g-gaming-90yv0mf0-m0na00",
+   "thread": null,
+   "t": "part",
+   "cat": "gpu",
+   "title": "ASUS GeForce RTX 5070Ti PRIME 16GB OC Graphics Card",
+   "cpu": null,
+   "gpu": null,
+   "ram": null,
+   "sto": null,
+   "p": 1319.99,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-18T00:11:45Z",
+   "perf": 192,
+   "tier": null,
+   "img": "https://media.box.co.uk/product/8/4/84561b0fe7b6f3b1b788f521980b0a5f.jpg?height=350",
+   "note": "",
+   "snapshot": true,
+   "rank": 2,
+   "rank_by": "Most Popular",
+   "page": "https://box.co.uk/graphic-cards",
+   "verified": "2026-12-18T00:11:45Z",
+   "first_seen": "2026-12-18T00:13:20Z",
+   "ph": [
+    [
+     "2026-12-18",
+     1319.99
     ]
    ]
   },
@@ -125,7 +237,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-18T00:02:46Z",
+   "verified": "2026-12-18T00:11:59Z",
    "first_seen": "2026-12-17T18:40:34Z",
    "ph": [
     [
@@ -161,7 +273,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-18T00:02:33Z",
+   "verified": "2026-12-18T00:11:47Z",
    "first_seen": "2026-12-17T18:13:12Z",
    "ph": [
     [
@@ -194,10 +306,10 @@
    "img": "https://media.box.co.uk/product/9/a/9ac60a267ee77b5d04f8ee6dead4250f.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 2,
+   "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-18T00:02:31Z",
+   "verified": "2026-12-18T00:11:45Z",
    "first_seen": "2026-11-30T00:43:20Z",
    "prev_p": 777.99,
    "dropped_at": "2026-12-17T15:53:19Z",
@@ -256,10 +368,10 @@
    "img": "https://media.box.co.uk/product/0/1/0183b9a5c7ec244dbb55900101405a76.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 9,
+   "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-18T00:02:31Z",
+   "verified": "2026-12-18T00:11:45Z",
    "first_seen": "2026-12-17T00:42:35Z",
    "prev_p": 946.99,
    "dropped_at": "2026-12-17T15:53:19Z",
@@ -297,7 +409,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-18T00:02:36Z",
+   "verified": "2026-12-18T00:11:49Z",
    "first_seen": "2026-12-14T14:33:48Z",
    "prev_p": 30.27,
    "dropped_at": "2026-12-17T15:43:29Z",
@@ -339,7 +451,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-18T00:02:36Z",
+   "verified": "2026-12-18T00:11:49Z",
    "first_seen": "2026-12-14T00:43:21Z",
    "prev_p": 42.71,
    "dropped_at": "2026-12-17T15:43:29Z",
@@ -359,80 +471,6 @@
     [
      "2026-12-17",
      42.7
-    ]
-   ]
-  },
-  {
-   "id": "3096ade6ab46",
-   "source": "Top 10 by category",
-   "retailer": "Box",
-   "url": "https://box.co.uk/90yv0h20-m0na00-asus-geforce-gt-730-graphics-card",
-   "thread": null,
-   "t": "part",
-   "cat": "gpu",
-   "title": "ASUS GeForce GT 730 2GB Graphics Card",
-   "cpu": null,
-   "gpu": null,
-   "ram": null,
-   "sto": null,
-   "p": 94.53,
-   "was": null,
-   "del": null,
-   "stock": "in",
-   "fin": null,
-   "posted": "2026-12-17T15:41:53Z",
-   "perf": null,
-   "tier": null,
-   "img": "https://media.box.co.uk/product/b/3/b38c09ec67514677b8ddc53260c96098.jpg?height=350",
-   "note": "",
-   "snapshot": true,
-   "rank": 10,
-   "rank_by": "Most Popular",
-   "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-18T00:02:31Z",
-   "first_seen": "2026-12-17T15:43:29Z",
-   "ph": [
-    [
-     "2026-12-17",
-     94.53
-    ]
-   ]
-  },
-  {
-   "id": "56ac9167ed73",
-   "source": "Top 10 by category",
-   "retailer": "Box",
-   "url": "https://box.co.uk/b650m-hdv-m-2-asrock-motherboard-micro-atx",
-   "thread": null,
-   "t": "part",
-   "cat": "motherboard",
-   "title": "Asrock B650M-HDV/M.2 DDR5 Micro-ATX Socket AM5 Motherboard",
-   "cpu": null,
-   "gpu": null,
-   "ram": null,
-   "sto": null,
-   "p": 87.99,
-   "was": null,
-   "del": null,
-   "stock": "in",
-   "fin": null,
-   "posted": "2026-12-17T13:53:25Z",
-   "perf": 96,
-   "tier": null,
-   "img": "https://media.box.co.uk/product/a/2/a23919773a4c15827b125b200f271868.jpg?height=350",
-   "note": "",
-   "snapshot": true,
-   "rank": 3,
-   "rank_by": "Most Popular",
-   "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-18T00:02:46Z",
-   "first_seen": "2026-12-17T12:43:23Z",
-   "prev_p": 89.98,
-   "dropped_at": "2026-12-17T13:53:25Z",
-   "ph": [
-    [
-     "2026-12-17",
-     87.99
     ]
    ]
   },
@@ -463,7 +501,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-18T00:02:46Z",
+   "verified": "2026-12-18T00:11:59Z",
    "first_seen": "2026-12-05T00:43:18Z",
    "prev_p": 84.48,
    "dropped_at": "2026-12-17T13:03:42Z",
@@ -541,7 +579,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-18T00:02:42Z",
+   "verified": "2026-12-18T00:11:56Z",
    "first_seen": "2026-11-30T15:23:21Z",
    "prev_p": 206.79,
    "dropped_at": "2026-12-17T07:23:16Z",
@@ -604,10 +642,10 @@
    "img": "https://media.box.co.uk/product/9/0/90YV0L77-M0NA00_20_10_.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 8,
+   "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-18T00:02:31Z",
+   "verified": "2026-12-18T00:11:45Z",
    "first_seen": "2026-12-16T00:43:33Z",
    "prev_p": 1249.99,
    "dropped_at": "2026-12-16T16:12:26Z",
@@ -615,42 +653,6 @@
     [
      "2026-12-16",
      1208.19
-    ]
-   ]
-  },
-  {
-   "id": "1981949aa60c",
-   "source": "Top 10 by category",
-   "retailer": "Box",
-   "url": "https://box.co.uk/bx8071512600k-intel-core-i5-12600k-alderlake-lga1700",
-   "thread": null,
-   "t": "part",
-   "cat": "cpu",
-   "title": "Intel Core i5-12600K Alder Lake LGA 1700 20MB Smart Cache Processor",
-   "cpu": null,
-   "gpu": null,
-   "ram": null,
-   "sto": null,
-   "p": 199.99,
-   "was": null,
-   "del": null,
-   "stock": "in",
-   "fin": null,
-   "posted": "2026-12-16T15:51:45Z",
-   "perf": 100,
-   "tier": null,
-   "img": "https://media.box.co.uk/product/f/e/fe1483361620342154050e1c05a739b6.jpg?height=350",
-   "note": "",
-   "snapshot": true,
-   "rank": 10,
-   "rank_by": "Most Popular",
-   "page": "https://box.co.uk/processors",
-   "verified": "2026-12-18T00:02:33Z",
-   "first_seen": "2026-12-16T15:53:20Z",
-   "ph": [
-    [
-     "2026-12-16",
-     199.99
     ]
    ]
   },
@@ -678,10 +680,10 @@
    "img": "https://media.box.co.uk/product/5/0/50fb3d14c99773973d289e1e337ff03c.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 4,
+   "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-18T00:02:31Z",
+   "verified": "2026-12-18T00:11:45Z",
    "first_seen": "2026-12-14T16:53:16Z",
    "prev_p": 2039.78,
    "dropped_at": "2026-12-16T15:34:04Z",
@@ -726,7 +728,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-18T00:01:40Z",
+   "verified": "2026-12-18T00:11:01Z",
    "first_seen": "2026-12-15T16:03:55Z",
    "prev_p": 829.99,
    "dropped_at": "2026-12-16T08:33:31Z",
@@ -768,7 +770,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-18T00:02:42Z",
+   "verified": "2026-12-18T00:11:56Z",
    "first_seen": "2026-12-16T07:43:22Z",
    "ph": [
     [
@@ -804,7 +806,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-18T00:02:42Z",
+   "verified": "2026-12-18T00:11:56Z",
    "first_seen": "2026-12-15T23:53:24Z",
    "ph": [
     [
@@ -844,7 +846,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-18T00:02:42Z",
+   "verified": "2026-12-18T00:11:56Z",
    "first_seen": "2026-12-15T19:03:53Z",
    "ph": [
     [
@@ -883,7 +885,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-18T00:01:54Z",
+   "verified": "2026-12-18T00:11:10Z",
    "first_seen": "2026-10-11T17:29:19Z",
    "ph": [
     [
@@ -1023,7 +1025,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-18T00:02:42Z",
+   "verified": "2026-12-18T00:11:56Z",
    "first_seen": "2026-12-13T00:38:52Z",
    "prev_p": 59.99,
    "dropped_at": "2026-12-15T15:33:43Z",
@@ -1069,7 +1071,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-18T00:02:46Z",
+   "verified": "2026-12-18T00:11:59Z",
    "first_seen": "2026-12-15T14:13:39Z",
    "ph": [
     [
@@ -1109,7 +1111,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-18T00:02:36Z",
+   "verified": "2026-12-18T00:11:49Z",
    "first_seen": "2026-12-05T00:43:18Z",
    "prev_p": 92.44,
    "dropped_at": "2026-12-15T13:33:40Z",
@@ -1164,10 +1166,10 @@
    "img": "https://media.box.co.uk/product/4/8/4890199fda92410b1e4f15c5f4d5fbd4.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 5,
+   "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-18T00:02:31Z",
+   "verified": "2026-12-18T00:11:45Z",
    "first_seen": "2026-12-09T06:22:58Z",
    "ph": [
     [
@@ -1219,7 +1221,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-18T00:02:42Z",
+   "verified": "2026-12-18T00:11:56Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "ph": [
     [
@@ -1259,7 +1261,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-18T00:02:42Z",
+   "verified": "2026-12-18T00:11:56Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "ph": [
     [
@@ -1299,7 +1301,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-18T00:02:36Z",
+   "verified": "2026-12-18T00:11:49Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "ph": [
     [
@@ -1338,7 +1340,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-18T00:02:01Z",
+   "verified": "2026-12-18T00:11:17Z",
    "first_seen": "2026-12-01T09:53:16Z",
    "prev_p": 2316.95,
    "dropped_at": "2026-12-14T17:43:37Z",
@@ -1408,7 +1410,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-18T00:02:46Z",
+   "verified": "2026-12-18T00:11:59Z",
    "first_seen": "2026-12-14T17:43:37Z",
    "ph": [
     [
@@ -1447,7 +1449,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-18T00:01:46Z",
+   "verified": "2026-12-18T00:11:06Z",
    "first_seen": "2026-12-14T17:03:42Z",
    "ph": [
     [
@@ -1487,7 +1489,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-18T00:02:46Z",
+   "verified": "2026-12-18T00:11:59Z",
    "first_seen": "2026-12-06T00:43:16Z",
    "prev_p": 272.76,
    "dropped_at": "2026-12-14T15:33:37Z",
@@ -1544,7 +1546,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-18T00:01:59Z",
+   "verified": "2026-12-18T00:11:15Z",
    "first_seen": "2026-10-26T09:34:17Z",
    "prev_p": 2199.99,
    "dropped_at": "2026-12-14T14:43:31Z",
@@ -1665,7 +1667,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-18T00:01:43Z",
+   "verified": "2026-12-18T00:11:03Z",
    "first_seen": "2026-10-19T09:03:35Z",
    "ph": [
     [
@@ -1789,7 +1791,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-18T00:02:36Z",
+   "verified": "2026-12-18T00:11:49Z",
    "first_seen": "2026-12-14T00:43:21Z",
    "ph": [
     [
@@ -1829,7 +1831,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-18T00:02:33Z",
+   "verified": "2026-12-18T00:11:47Z",
    "first_seen": "2026-12-14T00:13:16Z",
    "ph": [
     [
@@ -1869,7 +1871,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-18T00:02:46Z",
+   "verified": "2026-12-18T00:11:59Z",
    "first_seen": "2026-11-29T00:43:28Z",
    "ph": [
     [
@@ -1933,7 +1935,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-18T00:02:36Z",
+   "verified": "2026-12-18T00:11:49Z",
    "first_seen": "2026-12-13T02:13:21Z",
    "ph": [
     [
@@ -1973,7 +1975,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-18T00:02:33Z",
+   "verified": "2026-12-18T00:11:47Z",
    "first_seen": "2026-12-13T00:12:29Z",
    "ph": [
     [
@@ -2013,7 +2015,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-18T00:02:36Z",
+   "verified": "2026-12-18T00:11:49Z",
    "first_seen": "2026-12-12T00:43:31Z",
    "ph": [
     [
@@ -2056,7 +2058,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-18T00:02:03Z",
+   "verified": "2026-12-18T00:11:19Z",
    "first_seen": "2026-12-07T14:33:31Z",
    "prev_p": 2149.99,
    "dropped_at": "2026-12-11T17:23:22Z",
@@ -2107,10 +2109,10 @@
    "img": "https://media.box.co.uk/product/4/e/4ed46c3c6566edfa58ce95a65c78df9c.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 6,
+   "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-18T00:02:31Z",
+   "verified": "2026-12-18T00:11:45Z",
    "first_seen": "2026-12-10T06:23:17Z",
    "prev_p": 863.99,
    "dropped_at": "2026-12-11T17:01:44Z",
@@ -2160,7 +2162,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-18T00:02:33Z",
+   "verified": "2026-12-18T00:11:47Z",
    "first_seen": "2026-12-07T00:13:11Z",
    "prev_p": 66.99,
    "dropped_at": "2026-12-11T17:01:44Z",
@@ -2214,7 +2216,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-18T00:02:46Z",
+   "verified": "2026-12-18T00:11:59Z",
    "first_seen": "2026-12-11T15:13:16Z",
    "ph": [
     [
@@ -2258,7 +2260,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-18T00:02:33Z",
+   "verified": "2026-12-18T00:11:47Z",
    "first_seen": "2026-12-11T00:13:27Z",
    "ph": [
     [
@@ -2302,7 +2304,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-18T00:02:31Z",
+   "verified": "2026-12-18T00:11:45Z",
    "first_seen": "2026-12-05T18:23:10Z",
    "prev_p": 1998.99,
    "dropped_at": "2026-12-10T18:03:57Z",
@@ -2360,7 +2362,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-18T00:02:33Z",
+   "verified": "2026-12-18T00:11:47Z",
    "first_seen": "2026-12-10T13:04:08Z",
    "ph": [
     [
@@ -2404,7 +2406,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-18T00:02:33Z",
+   "verified": "2026-12-18T00:11:47Z",
    "first_seen": "2026-12-07T11:43:19Z",
    "prev_p": 175.99,
    "dropped_at": "2026-12-08T12:13:23Z",
@@ -2458,7 +2460,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-18T00:02:46Z",
+   "verified": "2026-12-18T00:11:59Z",
    "first_seen": "2026-12-09T18:13:16Z",
    "ph": [
     [
@@ -2506,7 +2508,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-18T00:02:42Z",
+   "verified": "2026-12-18T00:11:56Z",
    "first_seen": "2026-12-09T00:43:17Z",
    "ph": [
     [
@@ -2554,7 +2556,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-18T00:02:36Z",
+   "verified": "2026-12-18T00:11:49Z",
    "first_seen": "2026-12-08T18:13:14Z",
    "ph": [
     [
@@ -2601,7 +2603,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-18T00:01:37Z",
+   "verified": "2026-12-18T00:10:58Z",
    "first_seen": "2026-12-03T10:23:19Z",
    "ph": [
     [
@@ -2657,7 +2659,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-18T00:02:36Z",
+   "verified": "2026-12-18T00:11:49Z",
    "first_seen": "2026-12-07T00:43:15Z",
    "ph": [
     [
@@ -2702,10 +2704,10 @@
    "img": "https://media.box.co.uk/product/4/7/47fd94277ae91ff429b057760813b5d4.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 3,
+   "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-18T00:02:31Z",
+   "verified": "2026-12-18T00:11:45Z",
    "first_seen": "2026-12-05T00:43:18Z",
    "ph": [
     [
@@ -2757,7 +2759,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-18T00:02:42Z",
+   "verified": "2026-12-18T00:11:56Z",
    "first_seen": "2026-12-04T00:13:29Z",
    "ph": [
     [
@@ -2809,7 +2811,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-18T00:02:42Z",
+   "verified": "2026-12-18T00:11:56Z",
    "first_seen": "2026-12-02T00:13:26Z",
    "ph": [
     [
@@ -2865,7 +2867,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-18T00:02:31Z",
+   "verified": "2026-12-18T00:11:45Z",
    "first_seen": "2026-11-19T00:40:52Z",
    "ph": [
     [
@@ -2941,7 +2943,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-18T00:02:33Z",
+   "verified": "2026-12-18T00:11:47Z",
    "first_seen": "2026-10-11T18:32:37Z",
    "ph": [
     [
@@ -3081,7 +3083,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-18T00:02:33Z",
+   "verified": "2026-12-18T00:11:47Z",
    "first_seen": "2026-11-17T15:13:22Z",
    "ph": [
     [
@@ -3157,7 +3159,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-18T00:02:36Z",
+   "verified": "2026-12-18T00:11:49Z",
    "first_seen": "2026-11-05T00:43:18Z",
    "ph": [
     [
