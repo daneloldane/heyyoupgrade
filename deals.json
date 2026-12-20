@@ -1,13 +1,13 @@
 {
  "sample": false,
- "updated": "2026-12-19T23:53:22Z",
+ "updated": "2026-12-20T00:03:46Z",
  "sources": [
   {
    "name": "Tracked product pages",
    "ok": true,
    "count": 11,
    "error": "",
-   "checked": "2026-12-19T23:51:41Z",
+   "checked": "2026-12-20T00:02:04Z",
    "note": "Refreshed 11 of 28 tracked pages. 2 out of stock and hidden. Could not read: cclonline.com (HTTP Error 403: Forbidden); cclonline.com (HTTP Error 403: Forbidden); cclonline.com (HTTP Error 403: Forbidden)."
   },
   {
@@ -15,7 +15,7 @@
    "ok": true,
    "count": 129,
    "error": "",
-   "checked": "2026-12-19T23:53:02Z",
+   "checked": "2026-12-20T00:03:26Z",
    "note": "Read 5 of 13 category pages. Could not read: cclonline.com cpu (HTTP Error 403: Forbidden); cclonline.com memory (HTTP Error 403: Forbidden); cclonline.com case (HTTP Error 403: Forbidden); cclonline.com cooling (HTTP Error 403: Forbidden)."
   },
   {
@@ -56,7 +56,7 @@
    "ok": true,
    "count": 0,
    "error": "",
-   "checked": "2026-12-19T23:53:22Z",
+   "checked": "2026-12-20T00:03:46Z",
    "seen": 0,
    "examples": []
   }
@@ -89,7 +89,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-19T23:51:57Z",
+   "verified": "2026-12-20T00:02:20Z",
    "first_seen": "2026-12-19T11:03:53Z",
    "ph": [
     [
@@ -125,7 +125,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-19T23:51:48Z",
+   "verified": "2026-12-20T00:02:11Z",
    "first_seen": "2026-12-19T10:43:24Z",
    "ph": [
     [
@@ -161,7 +161,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-19T23:51:50Z",
+   "verified": "2026-12-20T00:02:13Z",
    "first_seen": "2026-12-14T00:43:21Z",
    "prev_p": 42.56,
    "dropped_at": "2026-12-19T08:13:23Z",
@@ -219,7 +219,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-19T23:51:46Z",
+   "verified": "2026-12-20T00:02:09Z",
    "first_seen": "2026-12-18T00:43:30Z",
    "prev_p": 2079.99,
    "dropped_at": "2026-12-19T07:33:31Z",
@@ -261,7 +261,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-19T23:52:00Z",
+   "verified": "2026-12-20T00:02:24Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -297,7 +297,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-19T23:52:00Z",
+   "verified": "2026-12-20T00:02:24Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -333,7 +333,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-19T23:51:50Z",
+   "verified": "2026-12-20T00:02:13Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -369,7 +369,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-19T23:51:50Z",
+   "verified": "2026-12-20T00:02:13Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -405,7 +405,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-19T23:51:48Z",
+   "verified": "2026-12-20T00:02:11Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -441,7 +441,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-19T23:51:57Z",
+   "verified": "2026-12-20T00:02:20Z",
    "first_seen": "2026-12-19T00:13:30Z",
    "ph": [
     [
@@ -477,7 +477,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-19T23:51:50Z",
+   "verified": "2026-12-20T00:02:13Z",
    "first_seen": "2026-12-19T00:13:30Z",
    "ph": [
     [
@@ -513,7 +513,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-19T23:51:46Z",
+   "verified": "2026-12-20T00:02:09Z",
    "first_seen": "2026-12-18T17:43:19Z",
    "ph": [
     [
@@ -549,7 +549,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-19T23:51:48Z",
+   "verified": "2026-12-20T00:02:11Z",
    "first_seen": "2026-12-18T13:13:22Z",
    "ph": [
     [
@@ -584,7 +584,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-19T23:51:06Z",
+   "verified": "2026-12-20T00:01:30Z",
    "first_seen": "2026-12-18T12:03:35Z",
    "ph": [
     [
@@ -620,7 +620,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-19T23:51:48Z",
+   "verified": "2026-12-20T00:02:11Z",
    "first_seen": "2026-12-18T10:03:46Z",
    "ph": [
     [
@@ -655,7 +655,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-19T23:51:15Z",
+   "verified": "2026-12-20T00:01:38Z",
    "first_seen": "2026-10-26T09:34:17Z",
    "prev_p": 2099.99,
    "dropped_at": "2026-12-18T08:33:50Z",
@@ -781,7 +781,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-19T23:52:00Z",
+   "verified": "2026-12-20T00:02:24Z",
    "first_seen": "2026-12-18T06:13:23Z",
    "ph": [
     [
@@ -817,7 +817,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-19T23:52:00Z",
+   "verified": "2026-12-20T00:02:24Z",
    "first_seen": "2026-12-17T12:43:23Z",
    "ph": [
     [
@@ -857,7 +857,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-19T23:51:48Z",
+   "verified": "2026-12-20T00:02:11Z",
    "first_seen": "2026-12-18T00:13:20Z",
    "ph": [
     [
@@ -893,7 +893,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-19T23:51:46Z",
+   "verified": "2026-12-20T00:02:09Z",
    "first_seen": "2026-12-18T00:13:20Z",
    "ph": [
     [
@@ -929,11 +929,15 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-19T23:52:00Z",
+   "verified": "2026-12-20T00:02:24Z",
    "first_seen": "2026-12-17T18:40:34Z",
    "ph": [
     [
      "2026-12-17",
+     159.99
+    ],
+    [
+     "2026-12-20",
      159.99
     ]
    ]
@@ -965,7 +969,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-19T23:51:46Z",
+   "verified": "2026-12-20T00:02:09Z",
    "first_seen": "2026-11-30T00:43:20Z",
    "prev_p": 777.99,
    "dropped_at": "2026-12-17T15:53:19Z",
@@ -997,6 +1001,10 @@
     [
      "2026-12-17",
      774.99
+    ],
+    [
+     "2026-12-20",
+     774.99
     ]
    ]
   },
@@ -1027,7 +1035,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-19T23:51:46Z",
+   "verified": "2026-12-20T00:02:09Z",
    "first_seen": "2026-12-14T16:53:16Z",
    "prev_p": 2039.78,
    "dropped_at": "2026-12-16T15:34:04Z",
@@ -1076,7 +1084,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-19T23:51:01Z",
+   "verified": "2026-12-20T00:01:25Z",
    "first_seen": "2026-12-15T16:03:55Z",
    "prev_p": 829.99,
    "dropped_at": "2026-12-16T08:33:31Z",
@@ -1122,7 +1130,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-19T23:51:57Z",
+   "verified": "2026-12-20T00:02:20Z",
    "first_seen": "2026-12-16T07:43:22Z",
    "ph": [
     [
@@ -1162,7 +1170,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-19T23:51:57Z",
+   "verified": "2026-12-20T00:02:20Z",
    "first_seen": "2026-12-15T23:53:24Z",
    "ph": [
     [
@@ -1201,7 +1209,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-19T23:51:11Z",
+   "verified": "2026-12-20T00:01:34Z",
    "first_seen": "2026-10-11T17:29:19Z",
    "ph": [
     [
@@ -1341,7 +1349,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-19T23:51:57Z",
+   "verified": "2026-12-20T00:02:20Z",
    "first_seen": "2026-12-13T00:38:52Z",
    "prev_p": 59.99,
    "dropped_at": "2026-12-15T15:33:43Z",
@@ -1387,7 +1395,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-19T23:52:00Z",
+   "verified": "2026-12-20T00:02:24Z",
    "first_seen": "2026-12-15T14:13:39Z",
    "ph": [
     [
@@ -1427,7 +1435,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-19T23:51:46Z",
+   "verified": "2026-12-20T00:02:09Z",
    "first_seen": "2026-12-09T06:22:58Z",
    "ph": [
     [
@@ -1479,7 +1487,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-19T23:51:57Z",
+   "verified": "2026-12-20T00:02:20Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "ph": [
     [
@@ -1519,7 +1527,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-19T23:51:57Z",
+   "verified": "2026-12-20T00:02:20Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "ph": [
     [
@@ -1559,7 +1567,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-19T23:51:50Z",
+   "verified": "2026-12-20T00:02:13Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "ph": [
     [
@@ -1598,7 +1606,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-19T23:51:17Z",
+   "verified": "2026-12-20T00:01:40Z",
    "first_seen": "2026-12-01T09:53:16Z",
    "prev_p": 2316.95,
    "dropped_at": "2026-12-14T17:43:37Z",
@@ -1638,6 +1646,10 @@
     [
      "2026-12-17",
      1838.78
+    ],
+    [
+     "2026-12-20",
+     1838.78
     ]
    ]
   },
@@ -1668,7 +1680,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-19T23:52:00Z",
+   "verified": "2026-12-20T00:02:24Z",
    "first_seen": "2026-12-14T17:43:37Z",
    "ph": [
     [
@@ -1677,6 +1689,10 @@
     ],
     [
      "2026-12-17",
+     167.99
+    ],
+    [
+     "2026-12-20",
      167.99
     ]
    ]
@@ -1707,7 +1723,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-19T23:51:04Z",
+   "verified": "2026-12-20T00:01:28Z",
    "first_seen": "2026-12-14T17:03:42Z",
    "ph": [
     [
@@ -1716,6 +1732,10 @@
     ],
     [
      "2026-12-17",
+     739.99
+    ],
+    [
+     "2026-12-20",
      739.99
     ]
    ]
@@ -1747,7 +1767,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-19T23:52:00Z",
+   "verified": "2026-12-20T00:02:24Z",
    "first_seen": "2026-12-06T00:43:16Z",
    "prev_p": 272.76,
    "dropped_at": "2026-12-14T15:33:37Z",
@@ -1774,6 +1794,10 @@
     ],
     [
      "2026-12-17",
+     267.24
+    ],
+    [
+     "2026-12-20",
      267.24
     ]
    ]
@@ -1804,7 +1828,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-19T23:51:03Z",
+   "verified": "2026-12-20T00:01:26Z",
    "first_seen": "2026-10-19T09:03:35Z",
    "ph": [
     [
@@ -1928,7 +1952,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-19T23:51:50Z",
+   "verified": "2026-12-20T00:02:13Z",
    "first_seen": "2026-12-14T00:43:21Z",
    "ph": [
     [
@@ -1937,6 +1961,10 @@
     ],
     [
      "2026-12-17",
+     52.96
+    ],
+    [
+     "2026-12-20",
      52.96
     ]
    ]
@@ -1968,7 +1996,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-19T23:52:00Z",
+   "verified": "2026-12-20T00:02:24Z",
    "first_seen": "2026-11-29T00:43:28Z",
    "ph": [
     [
@@ -2036,7 +2064,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-19T23:51:50Z",
+   "verified": "2026-12-20T00:02:13Z",
    "first_seen": "2026-12-13T02:13:21Z",
    "ph": [
     [
@@ -2080,7 +2108,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-19T23:51:48Z",
+   "verified": "2026-12-20T00:02:11Z",
    "first_seen": "2026-12-13T00:12:29Z",
    "ph": [
     [
@@ -2124,7 +2152,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-19T23:51:50Z",
+   "verified": "2026-12-20T00:02:13Z",
    "first_seen": "2026-12-12T00:43:31Z",
    "ph": [
     [
@@ -2167,7 +2195,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-19T23:51:18Z",
+   "verified": "2026-12-20T00:01:42Z",
    "first_seen": "2026-12-07T14:33:31Z",
    "prev_p": 2149.99,
    "dropped_at": "2026-12-11T17:23:22Z",
@@ -2190,6 +2218,10 @@
     ],
     [
      "2026-12-17",
+     2099.99
+    ],
+    [
+     "2026-12-20",
      2099.99
     ]
    ]
@@ -2221,7 +2253,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-19T23:51:46Z",
+   "verified": "2026-12-20T00:02:09Z",
    "first_seen": "2026-12-10T06:23:17Z",
    "prev_p": 863.99,
    "dropped_at": "2026-12-11T17:01:44Z",
@@ -2240,6 +2272,10 @@
     ],
     [
      "2026-12-17",
+     852.56
+    ],
+    [
+     "2026-12-20",
      852.56
     ]
    ]
@@ -2271,7 +2307,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-19T23:51:48Z",
+   "verified": "2026-12-20T00:02:11Z",
    "first_seen": "2026-12-07T00:13:11Z",
    "prev_p": 66.99,
    "dropped_at": "2026-12-11T17:01:44Z",
@@ -2294,6 +2330,10 @@
     ],
     [
      "2026-12-17",
+     65.95
+    ],
+    [
+     "2026-12-20",
      65.95
     ]
    ]
@@ -2325,7 +2365,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-19T23:51:46Z",
+   "verified": "2026-12-20T00:02:09Z",
    "first_seen": "2026-12-05T18:23:10Z",
    "prev_p": 1998.99,
    "dropped_at": "2026-12-10T18:03:57Z",
@@ -2387,7 +2427,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-19T23:51:48Z",
+   "verified": "2026-12-20T00:02:11Z",
    "first_seen": "2026-12-10T13:04:08Z",
    "ph": [
     [
@@ -2435,7 +2475,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-19T23:52:00Z",
+   "verified": "2026-12-20T00:02:24Z",
    "first_seen": "2026-12-09T18:13:16Z",
    "ph": [
     [
@@ -2483,7 +2523,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-19T23:51:57Z",
+   "verified": "2026-12-20T00:02:20Z",
    "first_seen": "2026-12-09T00:43:17Z",
    "ph": [
     [
@@ -2530,7 +2570,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-19T23:50:58Z",
+   "verified": "2026-12-20T00:01:23Z",
    "first_seen": "2026-12-03T10:23:19Z",
    "ph": [
     [
@@ -2555,6 +2595,10 @@
     ],
     [
      "2026-12-17",
+     2149.99
+    ],
+    [
+     "2026-12-20",
      2149.99
     ]
    ]
@@ -2586,7 +2630,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-19T23:51:50Z",
+   "verified": "2026-12-20T00:02:13Z",
    "first_seen": "2026-12-07T00:43:15Z",
    "ph": [
     [
@@ -2638,7 +2682,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-19T23:51:46Z",
+   "verified": "2026-12-20T00:02:09Z",
    "first_seen": "2026-12-05T00:43:18Z",
    "ph": [
     [
@@ -2659,6 +2703,10 @@
     ],
     [
      "2026-12-17",
+     1929.99
+    ],
+    [
+     "2026-12-20",
      1929.99
     ]
    ]
@@ -2690,7 +2738,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-19T23:51:57Z",
+   "verified": "2026-12-20T00:02:20Z",
    "first_seen": "2026-12-04T00:13:29Z",
    "ph": [
     [
@@ -2746,7 +2794,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-19T23:51:57Z",
+   "verified": "2026-12-20T00:02:20Z",
    "first_seen": "2026-12-02T00:13:26Z",
    "ph": [
     [
@@ -2771,6 +2819,10 @@
     ],
     [
      "2026-12-17",
+     549.99
+    ],
+    [
+     "2026-12-20",
      549.99
     ]
    ]
@@ -2802,7 +2854,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-19T23:51:46Z",
+   "verified": "2026-12-20T00:02:09Z",
    "first_seen": "2026-11-19T00:40:52Z",
    "ph": [
     [
@@ -2848,6 +2900,10 @@
     [
      "2026-12-17",
      549.99
+    ],
+    [
+     "2026-12-20",
+     549.99
     ]
    ]
   },
@@ -2878,7 +2934,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-19T23:51:48Z",
+   "verified": "2026-12-20T00:02:11Z",
    "first_seen": "2026-10-11T18:32:37Z",
    "ph": [
     [
@@ -3018,7 +3074,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-19T23:51:48Z",
+   "verified": "2026-12-20T00:02:11Z",
    "first_seen": "2026-11-17T15:13:22Z",
    "ph": [
     [
@@ -3064,6 +3120,10 @@
     [
      "2026-12-17",
      159.95
+    ],
+    [
+     "2026-12-20",
+     159.95
     ]
    ]
   },
@@ -3094,7 +3154,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-19T23:51:50Z",
+   "verified": "2026-12-20T00:02:13Z",
    "first_seen": "2026-11-05T00:43:18Z",
    "ph": [
     [
@@ -3155,6 +3215,10 @@
     ],
     [
      "2026-12-17",
+     81.47
+    ],
+    [
+     "2026-12-20",
      81.47
     ]
    ]
