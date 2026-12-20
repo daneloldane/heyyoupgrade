@@ -48,7 +48,7 @@
           "title": "Horizon Eclipse Ryzen 5 RTX 3050 Gaming PC",
           "type": "prebuilt",
           "specs": "AMD Ryzen 5 5500 16GB DDR4 RAM 500GB SSD",
-          "note": "Page shows Save \u00a3190."
+          "note": "Page shows Save £190."
         },
         {
           "url": "https://www.awd-it.co.uk/awd-it-atlas-ryzen-5-rx-9070-xt-16gb-ram-1tb-ssd-windows-11-prebuilt-gaming-pc.html",
@@ -103,7 +103,7 @@
           "retailer": "AWD-IT",
           "title": "AWD-IT Erebus AMD Ryzen 7, NVIDIA RTX 5060 Ti 8GB, 32GB RAM & 1TB SSD - Windows 11 PreBuilt Gaming PC",
           "type": "prebuilt",
-          "note": "Built to order. The page also shows \u00a3999.99, so confirm the price.",
+          "note": "Built to order. The page also shows £999.99, so confirm the price.",
           "stock": "preorder"
         },
         {
@@ -315,6 +315,114 @@
           "url": "https://www.ebuyer.com/computing/components/graphics-cards",
           "cat": "gpu",
           "retailer": "Ebuyer",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://box.co.uk/pc-power-supplies",
+          "cat": "psu",
+          "retailer": "Box",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://box.co.uk/cooling",
+          "cat": "cooling",
+          "retailer": "Box",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://www.ebuyer.com/computing/components/processors",
+          "cat": "cpu",
+          "retailer": "Ebuyer",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://www.ebuyer.com/computing/components/memory-pc",
+          "cat": "memory",
+          "retailer": "Ebuyer",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://www.ebuyer.com/computing/components/motherboards",
+          "cat": "motherboard",
+          "retailer": "Ebuyer",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://www.ebuyer.com/computing/components/power-supplies",
+          "cat": "psu",
+          "retailer": "Ebuyer",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://www.ebuyer.com/computing/components/computer-cases",
+          "cat": "case",
+          "retailer": "Ebuyer",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://www.ebuyer.com/computing/components/pc-cooling-and-modding",
+          "cat": "cooling",
+          "retailer": "Ebuyer",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://www.overclockers.co.uk/pc-components/graphics-cards",
+          "cat": "gpu",
+          "retailer": "Overclockers",
+          "rank_by": "Featured"
+        },
+        {
+          "url": "https://www.overclockers.co.uk/pc-components/processors",
+          "cat": "cpu",
+          "retailer": "Overclockers",
+          "rank_by": "Featured"
+        },
+        {
+          "url": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
+          "cat": "memory",
+          "retailer": "Overclockers",
+          "rank_by": "Featured"
+        },
+        {
+          "url": "https://www.overclockers.co.uk/pc-components/motherboards",
+          "cat": "motherboard",
+          "retailer": "Overclockers",
+          "rank_by": "Featured"
+        },
+        {
+          "url": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
+          "cat": "psu",
+          "retailer": "Overclockers",
+          "rank_by": "Featured"
+        },
+        {
+          "url": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
+          "cat": "case",
+          "retailer": "Overclockers",
+          "rank_by": "Featured"
+        },
+        {
+          "url": "https://www.overclockers.co.uk/air-cooling/coolers",
+          "cat": "cooling",
+          "retailer": "Overclockers",
+          "rank_by": "Featured"
+        },
+        {
+          "url": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
+          "cat": "deals",
+          "retailer": "Overclockers",
+          "rank_by": "Featured"
+        },
+        {
+          "url": "https://www.ebuyer.com/computing/desktop-pcs",
+          "cat": "deals",
+          "retailer": "Ebuyer",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://box.co.uk/gaming-pcs",
+          "cat": "deals",
+          "retailer": "Box",
           "rank_by": "Most Popular"
         }
       ]
