@@ -10,6 +10,7 @@ Usage:
     python scripts/fetch_deals.py --sources other.json --out other_deals.json
 """
 import argparse
+import base64
 import csv
 import gzip
 import hashlib
@@ -21,6 +22,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import urllib.robotparser
 import xml.etree.ElementTree as ET
@@ -31,7 +33,7 @@ from urllib.parse import urlparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USER_AGENT = "HeyYoUpgradeBot/1.0 (UK gaming PC deal finder)"
 KEEP_DAYS = 14      # community posts older than this are dropped
-MAX_DEALS = 300
+MAX_DEALS = 600
 
 # Rough relative performance, RTX 5060 = 100. Indicative only, not benchmarks.
 GPU_PERF = {
@@ -44,7 +46,8 @@ GPU_PERF = {
     "RX 9070 XT": 178, "RX 9070": 160, "RX 9060 XT": 118,
     "RX 7900 XTX": 190, "RX 7900 XT": 170, "RX 7800 XT": 135,
     "RX 7700 XT": 118, "RX 7600 XT": 90, "RX 7600": 85, "RX 6600": 70,
-    "Arc B580": 100, "Arc B570": 90,
+    "Arc B580": 100, "Arc B570": 90, "RX 9070 GRE": 150, "RTX 3080": 150, "RTX 3090": 170,
+    "RTX 3060 Ti 8GB": 88, "RTX 3050 6GB": 50, "GT 1030": 15, "RX 6700 XT": 105, "RX 6800": 125,
 }
 CPU_PERF = {
     "Ryzen 5 5600": 78, "Ryzen 5 5600X": 82, "Ryzen 7 5700X": 90, "Ryzen 7 5800X3D": 112,
@@ -56,6 +59,17 @@ CPU_PERF = {
     "Ryzen 5 5500": 75, "Ryzen 5 8400F": 98, "Ryzen 5 8500F": 100, "Core i7 14700": 150,
     "Core Ultra 5 245K": 118, "Core Ultra 5 250KF": 118,
     "Core Ultra 7 265K": 145, "Core Ultra 7 270K": 150,
+    "Core i3 12100F": 62, "Core i5 12600K": 100, "Core i5 13600K": 118, "Core i5 13600KF": 118,
+    "Core i7 13700K": 140, "Core i7 12700K": 120, "Core i9 14900K": 175, "Core i9 14900KF": 175,
+    "Ryzen 5 5600G": 72, "Ryzen 7 5700G": 85, "Ryzen 5 5600X3D": 100, "Ryzen 9 5900X": 120,
+    "Ryzen 7 5800X": 100, "Ryzen 9 7900X": 135, "Ryzen 9 7950X": 160, "Ryzen 9 7950X3D": 168,
+    "Ryzen 5 8600G": 98, "Ryzen 7 8700G": 110, "Ryzen 9 9950X": 165, "Ryzen 7 7700X": 116,
+    "Ryzen 9 7900": 130, "Ryzen 5 9600": 108, "Ryzen 9 5950X": 140, "Ryzen 5 4500": 65, "Ryzen 7 9850X3D": 170,
+}
+BOARD_TIER = {
+    "x870e": 130, "x870": 120, "b850": 105, "b650e": 100, "b650": 92, "a620": 70, "x670e": 125, "x670": 118,
+    "z890": 125, "b860": 100, "h810": 60, "z790": 112, "b760": 90, "h770": 85, "h610": 55,
+    "b840": 80, "b550": 75, "x570": 90, "a520": 55, "b450": 55, "z690": 100, "b660": 80, "h670": 80,
 }
 DEFAULT_CPU_PERF = 95
 
@@ -257,6 +271,101 @@ def infer_kind(title, specs):
     return None
 
 
+PART_RULES = [
+    ("psu", re.compile(r"\[psu\]|\bpsu\b|power supply|\b\d{3,4}\s?w\b.{0,30}(?:80\+?|gold|bronze|platinum|modular)", re.I)),
+    ("cooling", re.compile(r"\[(?:cooling|cooler|aio)\]|\b(?:cpu cooler|aio|liquid cooler|air cooler|case fans?|thermal paste)\b", re.I)),
+    ("case", re.compile(r"\[case\]|\b(?:pc case|gaming case|mid[-\s]?tower|full[-\s]?tower|mini[-\s]?itx case|atx case)\b", re.I)),
+    ("motherboard", re.compile(r"\[(?:mobo|motherboard)\]|\b(?:motherboard|mobo)\b", re.I)),
+    ("gpu", re.compile(r"\[gpu\]|\b(?:graphics card|geforce|rtx\s*\d{4}|gtx\s*\d{3,4}|radeon|rx\s*\d{4}|arc\s*[ab]\d{3})\b", re.I)),
+    ("memory", re.compile(r"\[(?:ram|memory)\]|\b(?:ddr[45]|ram kit|desktop memory)\b", re.I)),
+    ("cpu", re.compile(r"\[cpu\]|\b(?:ryzen\s*[3579]|core\s*i[3579]|core\s*ultra|processor)\b", re.I)),
+]
+
+
+def part_cat(title):
+    """Single component posts (a graphics card, some RAM) go to the matching section tab."""
+    if EXCLUDE.search(title):
+        return None
+    for cat, rx in PART_RULES:
+        if rx.search(title):
+            return cat
+    return None
+
+
+def part_perf(cat, title):
+    """Rough performance points for a single part, so price-to-performance can be scored.
+    Only comparable between parts of the same type. None when the part is not recognised."""
+    t = re.sub("[\u2122\u00ae]", "", title or "")
+    low = t.lower()
+    if cat == "gpu":
+        g = norm_gpu(t)
+        if not g and re.search(r"\bgt\s*1030\b", low):
+            g = "GT 1030"
+        return GPU_PERF.get(g)
+    if cat == "cpu":
+        c = norm_cpu(t)
+        return CPU_PERF.get(c) if c else None
+    if cat == "memory":
+        m = re.search(r"(\d{1,3})\s?gb", t, re.I)
+        kit = re.search(r"(\d)\s?x\s?(\d{1,3})\s?gb", t, re.I)
+        gb = int(kit.group(1)) * int(kit.group(2)) if kit else int(m.group(1)) if m else None
+        gen = 5 if "ddr5" in low else 4 if "ddr4" in low else None
+        if not gb or not gen:
+            return None
+        sp = re.search(r"(\d{4,5})\s?(?:mt/s|mhz|mts)", t, re.I) or re.search(r"\b(?:ddr[45][- ]?)(\d{4,5})\b", t, re.I)
+        speed = int(sp.group(1)) if sp else (3200 if gen == 4 else 5600)
+        return round(gb * (speed / (6000.0 if gen == 5 else 3200.0)) * (1.0 if gen == 5 else 0.75), 1)
+    if cat == "motherboard":
+        for chip, pts in BOARD_TIER.items():
+            if re.search(r"\b%s" % chip, low):
+                return pts + (6 if "wifi" in low or "wi-fi" in low else 0) + (4 if "ddr5" in low else 0)
+        return None
+    if cat == "psu":
+        w = re.search(r"(\d{3,4})\s?w\b", t, re.I)
+        if not w:
+            return None
+        eff = 1.2 if "titanium" in low else 1.1 if "platinum" in low else 1.0 if "gold" in low else 0.9 if "silver" in low else 0.85 if "bronze" in low else 0.8
+        return round(int(w.group(1)) * eff * (1.05 if "modular" in low else 1.0) / 5.0, 1)
+    if cat == "case":
+        pts = 50 + (10 if "glass" in low else 0) + (10 if re.search(r"mesh|flow|airflow", low) else 0)
+        f = re.search(r"(\d)\s?(?:x\s?)?(?:fans?|f\b)", low)
+        pts += 5 * min(int(f.group(1)), 6) if f else 0
+        pts += 5 if re.search(r"mid[- ]?tower|full[- ]?tower", low) else 0
+        return pts
+    if cat == "cooling":
+        size = re.search(r"\b(120|140|240|280|360|420)\b", t)
+        aio = re.search(r"\baio\b|liquid|cryo|kraken|water", low)
+        if aio and size:
+            return {"120": 70, "140": 78, "240": 100, "280": 120, "360": 140, "420": 150}[size.group(1)]
+        if aio:
+            return 100
+        return 60 + (12 if re.search(r"dual|twin|dual-tower|dual tower", low) else 0) + (8 if re.search(r"tower|dark rock|assassin|peerless|phantom", low) else 0)
+    return None
+
+
+def bundle_perf(d):
+    cpu = norm_cpu("%s %s" % (d.get("cpu") or "", d.get("title") or ""))
+    if not cpu or cpu not in CPU_PERF:
+        return None
+    low = (d.get("title") or "").lower()
+    tier = 0
+    for chip, pts in BOARD_TIER.items():
+        if re.search(r"\b%s" % chip, low):
+            tier = pts
+            break
+    ram = re.search(r"(\d{1,3})\s?gb", "%s %s" % (d.get("ram") or "", d.get("title") or ""), re.I)
+    return round(CPU_PERF[cpu] + 0.3 * tier + (int(ram.group(1)) if ram else 0), 1)
+
+
+def ensure_perf(d):
+    if d.get("perf") is not None:
+        return
+    if d.get("t") == "part":
+        d["perf"] = part_perf(d.get("cat"), d.get("title"))
+    elif d.get("t") == "bundle":
+        d["perf"] = bundle_perf(d)
+
+
 def perf_and_tier(gpu, cpu):
     if not gpu or gpu not in GPU_PERF:
         return None, None
@@ -266,11 +375,15 @@ def perf_and_tier(gpu, cpu):
     return round(perf, 1), tier
 
 
-def build_deal(source, key, title, body, url, thread, posted, retailer, extra=None):
+def build_deal(source, key, title, body, url, thread, posted, retailer, extra=None, parts=False):
     kind = classify(title) or (classify(body[:300]) if body else None)
     specs = extract_specs(title)
     if not kind:
         kind = infer_kind(title, specs)
+    pcat = None
+    if not kind and parts:
+        pcat = part_cat(title)
+        kind = "part" if pcat else None
     if not kind:
         return None
     fallback = extract_specs(body[:600]) if body else {}
@@ -284,7 +397,7 @@ def build_deal(source, key, title, body, url, thread, posted, retailer, extra=No
         return None
     if kind == "prebuilt" and not (specs["gpu"] or specs["cpu"]):
         return None
-    if price < 100 or price > 8000:
+    if price < (15 if kind == "part" else 100) or price > 8000:
         return None
     perf, tier = perf_and_tier(specs["gpu"], specs["cpu"]) if kind == "prebuilt" else (None, None)
     deal = {
@@ -301,6 +414,8 @@ def build_deal(source, key, title, body, url, thread, posted, retailer, extra=No
         "posted": iso(posted),
         "perf": perf, "tier": tier,
     }
+    if pcat:
+        deal["cat"] = pcat
     if extra:
         deal.update(extra)
     return deal
@@ -354,7 +469,7 @@ def run_rss(src):
         retailer = retailer_from_url(ext) if ext else retailer_from_text(e["title"])
         posted = parse_date(e["date"]) or now()
         deal = build_deal(src["name"], thread or e["title"], e["title"], strip_tags(e["body"]), url, thread, posted, retailer,
-                          {"img": e.get("img") or None})
+                          {"img": e.get("img") or None}, parts=src.get("parts", True))
         if deal:
             deals.append(deal)
         elif len(skipped) < 4:
@@ -384,7 +499,7 @@ def run_awin_csv(src):
                 img = row[col].strip()
                 break
         deal = build_deal(src["name"], pid, "%s %s" % (title, price_text), "%s %s" % (cat, desc), link, None, stamp,
-                          src.get("retailer") or row.get("merchant_name") or "", {"img": img or None})
+                          src.get("retailer") or row.get("merchant_name") or "", {"img": img or None}, parts=src.get("parts", False))
         if not deal:
             continue
         try:
@@ -568,7 +683,7 @@ def run_product_pages(src):
             "fin": None, "posted": iso(now()), "perf": perf, "tier": tier,
             "img": info["image"] or item.get("img") or prior.get("img"),
             "note": item.get("note", ""), "snapshot": True,
-            "cat": cat, "rank": item.get("rank"), "rank_by": item.get("rank_by"),
+            "cat": cat, "rank": item.get("rank"), "rank_by": item.get("rank_by"), "verified": iso(now()),
         })
     if items and not refreshed:
         raise RuntimeError("could not read any tracked page: %s" % "; ".join(problems[:3]))
@@ -663,6 +778,11 @@ def itemlist_products(node, out):
                 itemlist_products(v, out)
 
 
+# Shops put promos at the top of part lists (bundles, cables, GPU sag brackets). These are
+# not the part the tab is about, so part lists skip them.
+NOT_A_PART = re.compile(r"\b(bundle|combo|cable|extension|adapter|bracket|riser|wireview|anti[-\s]?sag|gift card|warranty)\b", re.I)
+
+
 def run_category_pages(src):
     """Top N products from each retailer's component category page, in the shop's own
     order (Recommended / Most Popular). A page that cannot be read keeps its previous
@@ -698,26 +818,47 @@ def run_category_pages(src):
                     continue
                 if re.search(r"laptop|sodimm|notebook", name, re.I):
                     continue
+                if cat != "deals" and NOT_A_PART.search(name):
+                    continue
                 if link.startswith("/"):
                     u = urlparse(url)
                     link = "%s://%s%s" % (u.scheme, u.netloc, link)
                 img = prod.get("image")
                 img = img[0] if isinstance(img, list) and img else img
                 img = img.get("url") if isinstance(img, dict) else img
-                got.append((name, price, link, img))
+                stock = stock_from(str(offers.get("availability") or ""))
+                got.append((name, price, link, img, stock if stock != "unknown" else "in", _text(prod.get("description"))))
             if not got:
                 raise RuntimeError("no products readable (page may be built by JavaScript)")
             read += 1
-            for rank, (name, price, link, img) in enumerate(got[:top], 1):
+            if cat == "deals":
+                # Complete gaming PCs: read specs from the name and description like any other deal.
+                kept = 0
+                for name, price, link, img, stock, desc in got:
+                    if kept >= top:
+                        break
+                    deal = build_deal(src["name"], link, "%s \u00a3%s" % (name, price), desc[:400], link, None, now(),
+                                      pg.get("retailer") or retailer_from_url(link), {"img": img})
+                    if not deal:
+                        continue
+                    kept += 1
+                    deal["id"] = hashlib.sha1(link.encode()).hexdigest()[:12]
+                    deal["p"] = round(price, 2)
+                    deal["title"] = re.sub(r"\s+", " ", name).strip()
+                    deal["was"] = PREV.get(deal["id"], {}).get("was")
+                    deal.update(stock=stock, snapshot=True, page=url, verified=iso(now()))
+                    deals.append(deal)
+                continue
+            for rank, (name, price, link, img, stock, _desc) in enumerate(got[:top], 1):
                 did = hashlib.sha1(link.encode()).hexdigest()[:12]
                 prior = PREV.get(did, {})
                 deals.append({
                     "id": did, "source": src["name"], "retailer": pg.get("retailer") or retailer_from_url(link) or "Unknown retailer",
                     "url": link, "thread": None, "t": "part", "cat": cat, "title": re.sub(r"\s+", " ", name).strip(),
                     "cpu": None, "gpu": None, "ram": None, "sto": None, "p": round(price, 2), "was": prior.get("was"),
-                    "del": None, "stock": "in", "fin": None, "posted": iso(now()), "perf": None, "tier": None,
+                    "del": None, "stock": stock, "fin": None, "posted": iso(now()), "perf": None, "tier": None,
                     "img": img or prior.get("img"), "note": "", "snapshot": True,
-                    "rank": rank, "rank_by": pg.get("rank_by") or "Recommended", "page": url,
+                    "rank": rank, "rank_by": pg.get("rank_by") or "Recommended", "page": url, "verified": iso(now()),
                 })
         except Exception as exc:
             problems.append("%s %s (%s)" % (host_of(url), cat, str(exc)[:45]))
@@ -732,11 +873,410 @@ def run_category_pages(src):
     return deals
 
 
+def run_reddit_api(src):
+    """r/buildapcsalesuk through Reddit's official API (free for small, non-commercial use).
+    Needs two repository secrets, REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET."""
+    cid, secret = os.environ.get("REDDIT_CLIENT_ID", "").strip(), os.environ.get("REDDIT_CLIENT_SECRET", "").strip()
+    if not (cid and secret):
+        raise SkipSource("add the REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET secrets (see SETUP.md)")
+    auth = base64.b64encode(("%s:%s" % (cid, secret)).encode()).decode()
+    req = urllib.request.Request("https://www.reddit.com/api/v1/access_token", data=b"grant_type=client_credentials",
+                                 headers={"User-Agent": USER_AGENT, "Authorization": "Basic " + auth})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        token = json.loads(resp.read().decode()).get("access_token")
+    if not token:
+        raise RuntimeError("Reddit did not give an access token. Check the two secrets.")
+    sub = src.get("subreddit", "buildapcsalesuk")
+    req = urllib.request.Request("https://oauth.reddit.com/r/%s/new?limit=100&raw_json=1" % sub,
+                                 headers={"User-Agent": USER_AGENT, "Authorization": "Bearer " + token})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        posts = [c["data"] for c in json.loads(resp.read().decode()).get("data", {}).get("children", [])]
+    skipped = []
+    INFO[src["name"]] = {"seen": len(posts), "examples": skipped}
+    deals = []
+    for d in posts:
+        if d.get("stickied") or d.get("removed_by_category"):
+            continue
+        title = d.get("title", "")
+        thread = "https://www.reddit.com" + d.get("permalink", "")
+        link = d.get("url_overridden_by_dest") or d.get("url") or ""
+        if not link.startswith("http") or "reddit.com" in host_of(link):
+            link = first_external_link(html.escape(d.get("selftext", ""))) or thread
+        retailer = retailer_from_url(link) if link != thread else retailer_from_text(title)
+        retailer = retailer or retailer_from_text(title)
+        deal = build_deal(src["name"], thread, title, d.get("selftext", ""), link, thread,
+                          datetime.fromtimestamp(d.get("created_utc", 0), timezone.utc), retailer, None, parts=True)
+        if deal:
+            deals.append(deal)
+        elif len(skipped) < 4:
+            skipped.append(title[:80])
+    return deals
+
+
+def _first_list(node):
+    """The API's envelope is not documented, so find the first list of objects in the reply."""
+    if isinstance(node, list):
+        return node if node and isinstance(node[0], dict) else []
+    if isinstance(node, dict):
+        for key in ("data", "threads", "items", "results"):
+            if key in node:
+                got = _first_list(node[key])
+                if got:
+                    return got
+        for v in node.values():
+            got = _first_list(v)
+            if got:
+                return got
+    return []
+
+
+def _text(v):
+    if isinstance(v, dict):
+        return str(v.get("name") or v.get("title") or v.get("display") or "")
+    return str(v or "")
+
+
+def _image(v):
+    if isinstance(v, str):
+        return v
+    if isinstance(v, dict):
+        for k in ("uri", "url", "src", "path"):
+            if isinstance(v.get(k), str):
+                return v[k]
+        base = v.get("base_uri") or v.get("base") or ""
+        name = v.get("name") or v.get("file") or ""
+        return (base + name) if base and name else ""
+    return ""
+
+
+def run_pepper_api(src):
+    """Hottest deals from the documented Pepper Public API v2 (the platform behind HotUKDeals).
+    The docs do not say how access works, so the first run shows whether it is open.
+    One search per section, a couple of seconds apart, sorted by temperature."""
+    base = src.get("base", "https://www.hotukdeals.com/rest_api/v2").rstrip("/")
+    queries = src.get("queries", [])
+    top = int(src.get("top", 10))
+    deals, problems, read = [], [], 0
+    stamp = now()
+    for n, q in enumerate(queries):
+        cat = q["cat"]
+        url = "%s/thread/search?%s" % (base, urllib.parse.urlencode({"query": q["query"], "order_by": "hot", "limit": 30}))
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                rows = _first_list(json.loads(resp.read().decode("utf-8", errors="replace")))
+            if not rows:
+                raise RuntimeError("reply had no threads")
+            read += 1
+            rank = 0
+            for t in rows:
+                if t.get("is_expired") or t.get("expired"):
+                    continue
+                exp = t.get("expiry_date")
+                if isinstance(exp, (int, float)) and exp and exp < stamp.timestamp():
+                    continue
+                title = _text(t.get("title"))
+                try:
+                    price = float(t.get("price"))
+                except (TypeError, ValueError):
+                    continue
+                link = t.get("link_uri") or t.get("visit_uri") or t.get("deal_uri") or t.get("short_uri") or ""
+                thread = t.get("deal_uri") or t.get("short_uri") or link
+                if not (title and link.startswith("http")):
+                    continue
+                merchant = _text(t.get("merchant_name_display") or t.get("merchant")) or retailer_from_url(link) or "Unknown retailer"
+                sub = t.get("submitted")
+                posted = datetime.fromtimestamp(sub, timezone.utc) if isinstance(sub, (int, float)) and sub else stamp
+                extra = {"img": _image(t.get("image")) or None, "note": "HotUKDeals temperature %s" % t.get("temperature_rating") if t.get("temperature_rating") is not None else ""}
+                if cat == "deals":
+                    deal = build_deal(src["name"], thread, "%s \u00a3%s" % (title, price), "", link, thread, posted, merchant, extra)
+                    if not deal:
+                        continue
+                else:
+                    if price < 15 or price > 8000:
+                        continue
+                    rank += 1
+                    if rank > top:
+                        break
+                    deal = {"id": hashlib.sha1(("%s|%s" % (src["name"], thread)).encode()).hexdigest()[:12], "source": src["name"],
+                            "retailer": merchant, "url": link, "thread": thread, "t": "part", "cat": cat,
+                            "title": re.sub(r"\s+", " ", title).strip(), "cpu": None, "gpu": None, "ram": None, "sto": None,
+                            "p": round(price, 2), "was": None, "del": None, "stock": "unknown", "fin": None, "posted": iso(posted),
+                            "perf": None, "tier": None, "rank": rank, "rank_by": "Hottest on HotUKDeals", "verified": iso(now())}
+                    deal.update(extra)
+                    try:
+                        nb = float(t.get("next_best_price"))
+                        if nb > price:
+                            deal["was"] = round(nb, 2)
+                    except (TypeError, ValueError):
+                        pass
+                deal["snapshot"] = True
+                deal["page"] = "pepper:" + cat
+                deals.append(deal)
+        except urllib.error.HTTPError as exc:
+            problems.append("%s (HTTP %s)" % (cat, exc.code))
+            deals.extend(d for d in PREV.values() if d.get("source") == src["name"] and d.get("page") == "pepper:" + cat)
+        except Exception as exc:
+            problems.append("%s (%s)" % (cat, str(exc)[:40]))
+            deals.extend(d for d in PREV.values() if d.get("source") == src["name"] and d.get("page") == "pepper:" + cat)
+        finally:
+            if n < len(queries) - 1:
+                time.sleep(2)
+    if queries and not read:
+        raise RuntimeError("API did not answer: %s. It may need credentials the docs do not describe." % "; ".join(problems[:3]))
+    INFO[src["name"]] = {"note": "Read %d of %d searches.%s" % (read, len(queries), (" Problems: %s." % "; ".join(problems[:4])) if problems else "")}
+    return deals
+
+
+def run_shopify(src):
+    """Small UK shops built on Shopify publish their catalogue as JSON at
+    /collections/<name>/products.json. No scraping of page layouts needed.
+    Each shop: {"retailer", "base", "collections": [{"handle", "cat", "rank_by"}]}"""
+    top = int(src.get("top", 10))
+    deals, problems, read = [], [], 0
+    jobs = [(shop, col) for shop in src.get("shops", []) for col in shop.get("collections", [])]
+    for n, (shop, col) in enumerate(jobs):
+        base = shop["base"].rstrip("/")
+        page = "%s/collections/%s" % (base, col["handle"])
+        try:
+            if not robots_allows(page + "/products.json"):
+                raise RuntimeError("robots.txt")
+            data = json.loads(fetch(page + "/products.json?limit=60").decode("utf-8", errors="replace"))
+            products = data.get("products") or []
+            if not products:
+                raise RuntimeError("no products in reply")
+            read += 1
+            rank = 0
+            for pr in products:
+                variants = [v for v in pr.get("variants", []) if v.get("available", True)]
+                if not variants:
+                    continue
+                v = variants[0]
+                try:
+                    price = float(v.get("price"))
+                except (TypeError, ValueError):
+                    continue
+                title = pr.get("title") or ""
+                if not title or price < 15 or re.search(r"laptop|sodimm|notebook", title, re.I):
+                    continue
+                link = "%s/products/%s" % (base, pr.get("handle"))
+                imgs = pr.get("images") or []
+                img = imgs[0].get("src") if imgs and isinstance(imgs[0], dict) else None
+                try:
+                    cmp_at = float(v.get("compare_at_price")) if v.get("compare_at_price") else None
+                except (TypeError, ValueError):
+                    cmp_at = None
+                cat = col["cat"]
+                if cat == "deals":
+                    deal = build_deal(src["name"], link, "%s \u00a3%s" % (title, price), strip_tags(pr.get("body_html", ""))[:400], link, None, now(),
+                                      shop["retailer"], {"img": img})
+                    if not deal:
+                        continue
+                    if cmp_at and cmp_at > price:
+                        deal["was"] = round(cmp_at, 2)
+                else:
+                    rank += 1
+                    if rank > top:
+                        break
+                    deal = {"id": hashlib.sha1(link.encode()).hexdigest()[:12], "source": src["name"], "retailer": shop["retailer"], "url": link,
+                            "thread": None, "t": "part", "cat": cat, "title": re.sub(r"\s+", " ", title).strip(), "cpu": None, "gpu": None,
+                            "ram": None, "sto": None, "p": round(price, 2), "was": round(cmp_at, 2) if cmp_at and cmp_at > price else None,
+                            "del": None, "stock": "in", "fin": None, "posted": iso(now()), "perf": None, "tier": None, "img": img, "note": "",
+                            "rank": rank, "rank_by": col.get("rank_by") or "Shop order"}
+                deal.update(snapshot=True, page=page, verified=iso(now()))
+                deals.append(deal)
+        except Exception as exc:
+            problems.append("%s %s (%s)" % (shop["retailer"], col["handle"], str(exc)[:40]))
+            deals.extend(d for d in PREV.values() if d.get("source") == src["name"] and d.get("page") == page)
+        finally:
+            if n < len(jobs) - 1:
+                time.sleep(1.5)
+    if jobs and not read:
+        raise RuntimeError("no shop answered: %s" % "; ".join(problems[:3]))
+    INFO[src["name"]] = {"note": "Read %d of %d collections.%s" % (read, len(jobs), (" Problems: %s." % "; ".join(problems[:4])) if problems else "")}
+    return deals
+
+
+FEED_CATS = {"gpu", "cpu", "memory", "motherboard", "psu", "case", "cooling", "prebuilt", "bundle"}
+FEED_CAP = 30  # per shop and category, so one shop cannot flood a section
+
+
+def same_site(feed_host, link_host):
+    """A shop's feed may only link to the shop's own website."""
+    def base(h):
+        parts = h.split(".")
+        return ".".join(parts[-3:] if len(parts) >= 3 and parts[-2] in ("co", "org", "ac", "gov") else parts[-2:])
+    return bool(feed_host) and base(feed_host) == base(link_host)
+
+
+def feed_rows(text, fmt):
+    text = text.lstrip("\ufeff")
+    if fmt == "json" or (fmt != "csv" and text.lstrip()[:1] in "[{"):
+        data = json.loads(text)
+        if isinstance(data, dict):
+            data = data.get("products") or data.get("items") or data.get("deals") or []
+        return [{str(k).strip().lower(): v for k, v in row.items()} for row in data if isinstance(row, dict)]
+    return [{(k or "").strip().lower(): v for k, v in row.items()} for row in csv.DictReader(io.StringIO(text))]
+
+
+def run_hyu_feed(src):
+    """The HeyYoUpgrade retailer feed: a CSV or JSON file a shop hosts itself.
+    Columns: title, url, price, category (+ optional was_price, image_url, stock,
+    delivery_cost, description, currency). See the 'For retailers' page."""
+    deals, problems, read = [], [], 0
+    shops = src.get("shops", [])
+    for n, shop in enumerate(shops):
+        url, retailer = shop["url"], shop["retailer"]
+        page = "feed:" + url
+        try:
+            if not url.startswith("https://"):
+                raise RuntimeError("feed address must start with https://")
+            raw = fetch(url)
+            if len(raw) > 6_000_000:
+                raise RuntimeError("file is over 6MB")
+            rows = feed_rows(raw.decode("utf-8", errors="replace"), shop.get("format"))
+            if not rows:
+                raise RuntimeError("no rows found")
+            read += 1
+            counts, feed_host = {}, host_of(url)
+            for row in rows:
+                cat = str(row.get("category") or "").strip().lower()
+                title = re.sub(r"\s+", " ", strip_tags(str(row.get("title") or ""))).strip()[:160]
+                link = str(row.get("url") or "").strip()
+                price = to_price(row.get("price"))
+                if cat not in FEED_CATS or not title or price is None or not link.startswith("https://"):
+                    continue
+                if not same_site(feed_host, host_of(link)) and host_of(link) not in shop.get("extra_domains", []):
+                    continue
+                cur = str(row.get("currency") or "GBP").strip().upper()
+                if cur != "GBP" or price < 5 or price > 20000:
+                    continue
+                if str(row.get("stock") or "in").strip().lower() in ("out", "0", "false", "no", "out of stock", "out_of_stock"):
+                    continue
+                counts[cat] = counts.get(cat, 0) + 1
+                if counts[cat] > FEED_CAP:
+                    continue
+                img = str(row.get("image_url") or row.get("image") or "").strip()
+                img = img if img.startswith("https://") else None
+                was = to_price(row.get("was_price"))
+                try:
+                    delivery = float(row.get("delivery_cost")) if str(row.get("delivery_cost") or "").strip() != "" else None
+                except ValueError:
+                    delivery = None
+                desc = strip_tags(str(row.get("description") or ""))[:300]
+                specs = extract_specs("%s %s" % (title, desc))
+                kind = "part" if cat not in ("prebuilt", "bundle") else cat
+                perf, tier = perf_and_tier(specs["gpu"], specs["cpu"]) if kind == "prebuilt" else (None, None)
+                deal = {"id": hashlib.sha1(link.encode()).hexdigest()[:12], "source": src["name"], "retailer": retailer, "url": link,
+                        "thread": None, "t": kind, "title": title, "cpu": specs["cpu"], "gpu": specs["gpu"], "ram": specs["ram"],
+                        "sto": specs["sto"], "p": round(price, 2), "was": round(was, 2) if was and was > price else None,
+                        "del": delivery, "stock": "in", "fin": None, "posted": iso(now()), "perf": perf, "tier": tier, "img": img,
+                        "note": "Listed by the shop through its own feed", "snapshot": True, "page": page, "verified": iso(now())}
+                if kind == "part":
+                    deal["cat"] = cat
+                    deal["rank"] = counts[cat]
+                    deal["rank_by"] = "Shop's own order"
+                deals.append(deal)
+        except Exception as exc:
+            problems.append("%s (%s)" % (retailer, str(exc)[:50]))
+            deals.extend(d for d in PREV.values() if d.get("source") == src["name"] and d.get("page") == page)
+        finally:
+            if n < len(shops) - 1:
+                time.sleep(1.5)
+    if shops and not read:
+        raise RuntimeError("no feed could be read: %s" % "; ".join(problems[:3]))
+    INFO[src["name"]] = {"note": "%d shop feed%s read.%s" % (read, "" if read == 1 else "s", (" Problems: %s." % "; ".join(problems[:4])) if problems else "")}
+    return deals
+
+
+def run_ebay(src):
+    """eBay UK listings through eBay's official Browse API (free developer account).
+    Brings in many small UK sellers and shows their postage cost.
+    Needs the EBAY_CLIENT_ID and EBAY_CLIENT_SECRET secrets."""
+    cid, secret = os.environ.get("EBAY_CLIENT_ID", "").strip(), os.environ.get("EBAY_CLIENT_SECRET", "").strip()
+    if not (cid and secret):
+        raise SkipSource("add the EBAY_CLIENT_ID and EBAY_CLIENT_SECRET secrets (see SETUP.md)")
+    auth = base64.b64encode(("%s:%s" % (cid, secret)).encode()).decode()
+    body = urllib.parse.urlencode({"grant_type": "client_credentials", "scope": "https://api.ebay.com/oauth/api_scope"}).encode()
+    req = urllib.request.Request("https://api.ebay.com/identity/v1/oauth2/token", data=body,
+                                 headers={"Authorization": "Basic " + auth, "Content-Type": "application/x-www-form-urlencoded", "User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        token = json.loads(resp.read().decode()).get("access_token")
+    if not token:
+        raise RuntimeError("eBay gave no access token. Check the two secrets.")
+    min_fb = float(src.get("min_feedback", 98.0))
+    top = int(src.get("top", 10))
+    deals, problems, read = [], [], 0
+    queries = src.get("queries", [])
+    for n, q in enumerate(queries):
+        params = {"q": q["query"], "limit": 50, "sort": "price",
+                  "filter": "buyingOptions:{FIXED_PRICE},conditions:{NEW},itemLocationCountry:GB,deliveryCountry:GB,price:[%s..%s],priceCurrency:GBP" % (q.get("min", 20), q.get("max", 3000))}
+        if q.get("category_ids"):
+            params["category_ids"] = q["category_ids"]
+        try:
+            req = urllib.request.Request("https://api.ebay.com/buy/browse/v1/item_summary/search?" + urllib.parse.urlencode(params),
+                                         headers={"Authorization": "Bearer " + token, "X-EBAY-C-MARKETPLACE-ID": "EBAY_GB", "User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                items = json.loads(resp.read().decode()).get("itemSummaries") or []
+            read += 1
+            rank = 0
+            for it in items:
+                seller = it.get("seller") or {}
+                try:
+                    fb = float(seller.get("feedbackPercentage") or 0)
+                    price = float((it.get("price") or {}).get("value"))
+                except (TypeError, ValueError):
+                    continue
+                link, title = it.get("itemWebUrl") or "", re.sub(r"\s+", " ", it.get("title") or "").strip()
+                if fb < min_fb or not link.startswith("https://") or not title or price < 15:
+                    continue
+                if re.search(r"laptop|notebook|sodimm|spares|repair|faulty|job lot|read description", title, re.I):
+                    continue
+                ship = None
+                opts = it.get("shippingOptions") or []
+                if opts:
+                    try:
+                        ship = float((opts[0].get("shippingCost") or {}).get("value"))
+                    except (TypeError, ValueError):
+                        ship = None
+                img = (it.get("image") or {}).get("imageUrl")
+                label = "eBay: %s" % (seller.get("username") or "seller")
+                cat = q["cat"]
+                did = hashlib.sha1(link.encode()).hexdigest()[:12]
+                if cat == "deals":
+                    deal = build_deal(src["name"], link, "%s \u00a3%s" % (title, price), "", link, None, now(), label, {"img": img})
+                    if not deal:
+                        continue
+                else:
+                    rank += 1
+                    if rank > top:
+                        break
+                    deal = {"id": did, "source": src["name"], "retailer": label, "url": link, "thread": None, "t": "part", "cat": cat,
+                            "title": title[:160], "cpu": None, "gpu": None, "ram": None, "sto": None, "p": round(price, 2), "was": None,
+                            "del": None, "stock": "in", "fin": None, "posted": iso(now()), "perf": None, "tier": None, "img": img, "note": "",
+                            "rank": rank, "rank_by": "Lowest new price on eBay UK"}
+                deal.update({"del": ship}, snapshot=True, page="ebay:" + cat + ":" + q["query"], verified=iso(now()),
+                            note="Sold by %s on eBay UK (%.1f%% positive feedback)" % (seller.get("username") or "a seller", fb))
+                deals.append(deal)
+        except urllib.error.HTTPError as exc:
+            problems.append("%s (HTTP %s)" % (q["query"], exc.code))
+            deals.extend(d for d in PREV.values() if d.get("source") == src["name"] and d.get("page") == "ebay:" + q["cat"] + ":" + q["query"])
+        except Exception as exc:
+            problems.append("%s (%s)" % (q["query"], str(exc)[:40]))
+        finally:
+            if n < len(queries) - 1:
+                time.sleep(1.0)
+    if queries and not read:
+        raise RuntimeError("eBay did not answer: %s" % "; ".join(problems[:3]))
+    INFO[src["name"]] = {"note": "Read %d of %d eBay searches.%s" % (read, len(queries), (" Problems: %s." % "; ".join(problems[:3])) if problems else "")}
+    return deals
+
+
 class SkipSource(Exception):
     pass
 
 
-RUNNERS = {"rss": run_rss, "awin_csv": run_awin_csv, "product_pages": run_product_pages, "jsonld": run_jsonld, "category_pages": run_category_pages}
+RUNNERS = {"rss": run_rss, "awin_csv": run_awin_csv, "product_pages": run_product_pages, "jsonld": run_jsonld, "category_pages": run_category_pages, "reddit_api": run_reddit_api, "pepper_api": run_pepper_api, "shopify_json": run_shopify, "hyu_feed": run_hyu_feed, "ebay": run_ebay}
 
 
 # ---------------------------------------------------------------- merge
@@ -747,6 +1287,34 @@ def load_json(path, default):
             return json.load(fh)
     except (OSError, ValueError):
         return default
+
+
+def write_feed(deals, path):
+    """feed.xml: new deals and fresh price drops, for any RSS reader."""
+    from xml.sax.saxutils import escape
+    repo = os.environ.get("GITHUB_REPOSITORY", "daneloldane/heyyoupgrade")
+    owner, name = repo.split("/", 1)
+    site = "https://%s.github.io/%s/" % (owner.lower(), name)
+    cutoff = now() - timedelta(hours=48)
+    picks = []
+    for d in deals:
+        dropped = parse_date(d.get("dropped_at"))
+        fresh = parse_date(d.get("first_seen"))
+        save = round((1 - d["p"] / d["was"]) * 100) if d.get("was") and d["was"] > d["p"] else 0
+        if (dropped and dropped > cutoff) or (d.get("t") != "part" and fresh and fresh > cutoff) or save >= 20:
+            picks.append((dropped or fresh or now(), save, d))
+    picks.sort(key=lambda x: x[0], reverse=True)
+    items = []
+    for when, save, d in picks[:40]:
+        label = "Price drop" if d.get("dropped_at") and (parse_date(d["dropped_at"]) or now()) > cutoff else ("%d%% off" % save if save >= 20 else "New")
+        title = "%s: %s \u00a3%.2f at %s" % (label, d["title"][:110], d["p"], d["retailer"])
+        items.append("<item><title>%s</title><link>%s</link><guid isPermaLink=\"false\">%s-%s</guid><pubDate>%s</pubDate><description>%s</description></item>" % (
+            escape(title), escape(d["url"]), d["id"], d["p"], when.strftime("%a, %d %b %Y %H:%M:%S +0000"),
+            escape("%s at %s for \u00a3%.2f. Check the shop page before you buy." % (d["title"], d["retailer"], d["p"]))))
+    xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>HeyYoUpgrade deals</title><link>%s</link>'
+           '<description>New UK gaming PC and PC part deals and price drops.</description>%s</channel></rss>\n') % (site, "".join(items))
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(xml)
 
 
 def main():
@@ -828,6 +1396,20 @@ def main():
             d["first_seen"] = iso(stamp)
         merged[d["id"]] = d
 
+    today = stamp.strftime("%Y-%m-%d")
+    keep_from = (stamp - timedelta(days=90)).strftime("%Y-%m-%d")
+    fetched_ids = {f["id"] for f in fetched}
+    for d in merged.values():
+        ensure_perf(d)
+        hist = [list(x) for x in (old.get(d["id"], {}).get("ph") or d.get("ph") or []) if x[0] >= keep_from]
+        if d["id"] in fetched_ids or not hist:
+            last = hist[-1] if hist else None
+            if last and last[0] == today:
+                last[1] = min(last[1], d["p"])
+            elif not last or abs(last[1] - d["p"]) > 0.004 or (stamp.date() - datetime.strptime(last[0], "%Y-%m-%d").date()).days >= 3:
+                hist.append([today, d["p"]])
+        d["ph"] = hist
+
     deals = sorted(merged.values(), key=lambda d: d["posted"], reverse=True)[:MAX_DEALS]
 
     if was_sample and not deals:
@@ -842,6 +1424,10 @@ def main():
         print("No changes.")
         return 0
     out["updated"] = iso(stamp)
+    try:
+        write_feed(out["deals"], os.path.join(os.path.dirname(os.path.abspath(args.out)), "feed.xml"))
+    except Exception as exc:
+        print("feed.xml not written: %s" % exc)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
