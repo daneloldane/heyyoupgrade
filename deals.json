@@ -1,13 +1,13 @@
 {
  "sample": false,
- "updated": "2026-12-21T13:47:45Z",
+ "updated": "2026-12-21T13:57:29Z",
  "sources": [
   {
    "name": "Tracked product pages",
    "ok": true,
    "count": 11,
    "error": "",
-   "checked": "2026-12-21T13:41:57Z",
+   "checked": "2026-12-21T13:51:39Z",
    "note": "Refreshed 11 of 28 tracked pages. 2 out of stock and hidden. Could not read: cclonline.com (HTTP Error 403: Forbidden); cclonline.com (HTTP Error 403: Forbidden); cclonline.com (HTTP Error 403: Forbidden)."
   },
   {
@@ -15,7 +15,7 @@
    "ok": true,
    "count": 239,
    "error": "",
-   "checked": "2026-12-21T13:47:26Z",
+   "checked": "2026-12-21T13:57:10Z",
    "note": "Read 16 of 31 category pages. Could not read: cclonline.com cpu (HTTP Error 403: Forbidden); cclonline.com memory (HTTP Error 403: Forbidden); cclonline.com case (HTTP Error 403: Forbidden); cclonline.com cooling (HTTP Error 403: Forbidden)."
   },
   {
@@ -56,12 +56,168 @@
    "ok": true,
    "count": 0,
    "error": "",
-   "checked": "2026-12-21T13:47:45Z",
+   "checked": "2026-12-21T13:57:29Z",
    "seen": 0,
    "examples": []
   }
  ],
  "deals": [
+  {
+   "id": "40614b1dd4d1",
+   "source": "Top 10 by category",
+   "retailer": "Box",
+   "url": "https://box.co.uk/asus-radeon-rx-9070-xt-tuf-gaming-gpu-90yv0l77-m0na00",
+   "thread": null,
+   "t": "part",
+   "cat": "gpu",
+   "title": "ASUS Radeon RX 9070 XT TUF Gaming Onimusha: Way of the Sword Edition 16GB Graphics Card",
+   "cpu": null,
+   "gpu": null,
+   "ram": null,
+   "sto": null,
+   "p": 1208.19,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-21T13:57:29Z",
+   "perf": 178,
+   "tier": null,
+   "img": "https://media.box.co.uk/product/9/0/90YV0L77-M0NA00_20_10_.jpg?height=350",
+   "note": "",
+   "snapshot": true,
+   "rank": 7,
+   "rank_by": "Most Popular",
+   "page": "https://box.co.uk/graphic-cards",
+   "verified": "2026-12-21T13:51:45Z",
+   "first_seen": "2026-12-18T17:43:19Z",
+   "prev_p": 1244.99,
+   "dropped_at": "2026-12-21T13:57:29Z",
+   "ph": [
+    [
+     "2026-12-18",
+     1208.19
+    ],
+    [
+     "2026-12-21",
+     1208.19
+    ]
+   ]
+  },
+  {
+   "id": "6b73fcf86665",
+   "source": "Top 10 by category",
+   "retailer": "Box",
+   "url": "https://box.co.uk/bk030-be-quite-pure-rock-slim-2-4-pole-fan-motor",
+   "thread": null,
+   "t": "part",
+   "cat": "cooling",
+   "title": "be quiet! Pure Rock Slim 2 4-Pole Fan Motor Technology 4-pin PWM CPU Cooler",
+   "cpu": null,
+   "gpu": null,
+   "ram": null,
+   "sto": null,
+   "p": 22.0,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-21T13:57:29Z",
+   "perf": 60,
+   "tier": null,
+   "img": "https://media.box.co.uk/product/f/b/fbdcb76feb7116b0c7dddc7729b5f211.jpg?height=350",
+   "note": "",
+   "snapshot": true,
+   "rank": 9,
+   "rank_by": "Most Popular",
+   "page": "https://box.co.uk/cooling",
+   "verified": "2026-12-21T13:53:05Z",
+   "first_seen": "2026-12-20T21:57:30Z",
+   "prev_p": 22.02,
+   "dropped_at": "2026-12-21T13:57:29Z",
+   "ph": [
+    [
+     "2026-12-20",
+     22.27
+    ],
+    [
+     "2026-12-21",
+     22.0
+    ]
+   ]
+  },
+  {
+   "id": "beb9a4b1eff5",
+   "source": "Top 10 by category",
+   "retailer": "Box",
+   "url": "https://box.co.uk/acfre00125a-arctic-freezer-36-a-rgb-cpu-air-cooler",
+   "thread": null,
+   "t": "part",
+   "cat": "cooling",
+   "title": "Arctic Freezer 36 A-RGB 120mm Intel/AMD CPU Air Cooler - White",
+   "cpu": null,
+   "gpu": null,
+   "ram": null,
+   "sto": null,
+   "p": 30.99,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-21T13:53:05Z",
+   "perf": 60,
+   "tier": null,
+   "img": "https://media.box.co.uk/product/4/8/48df24b2a074bfab414041905ec2f500.jpg?height=350",
+   "note": "",
+   "snapshot": true,
+   "rank": 7,
+   "rank_by": "Most Popular",
+   "page": "https://box.co.uk/cooling",
+   "verified": "2026-12-21T13:53:05Z",
+   "first_seen": "2026-12-21T13:57:29Z",
+   "ph": [
+    [
+     "2026-12-21",
+     30.99
+    ]
+   ]
+  },
+  {
+   "id": "4aab50e3b4c7",
+   "source": "Top 10 by category",
+   "retailer": "Box",
+   "url": "https://box.co.uk/bx8071514400-intel-core-i5-14400-raptorlake-lga1700",
+   "thread": null,
+   "t": "part",
+   "cat": "cpu",
+   "title": "Intel Core i5-14400 Raptor Lake LGA 1700 20MB Smart Cache Processor",
+   "cpu": null,
+   "gpu": null,
+   "ram": null,
+   "sto": null,
+   "p": 175.99,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-21T13:51:47Z",
+   "perf": null,
+   "tier": null,
+   "img": "https://media.box.co.uk/product/4/a/4a1d48b616492bf358a654271e4901ca.jpg?height=350",
+   "note": "",
+   "snapshot": true,
+   "rank": 4,
+   "rank_by": "Most Popular",
+   "page": "https://box.co.uk/processors",
+   "verified": "2026-12-21T13:51:47Z",
+   "first_seen": "2026-12-21T13:57:29Z",
+   "ph": [
+    [
+     "2026-12-21",
+     175.99
+    ]
+   ]
+  },
   {
    "id": "380045c003b5",
    "source": "Top 10 by category",
@@ -89,7 +245,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-21T13:43:21Z",
+   "verified": "2026-12-21T13:53:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "prev_p": 207.99,
    "dropped_at": "2026-12-21T13:17:31Z",
@@ -101,42 +257,6 @@
     [
      "2026-12-21",
      197.99
-    ]
-   ]
-  },
-  {
-   "id": "d4db92e43428",
-   "source": "Top 10 by category",
-   "retailer": "Box",
-   "url": "https://box.co.uk/bl098-be-quite-silent-wings-pro-4-120mm-pwm-6-pole",
-   "thread": null,
-   "t": "part",
-   "cat": "cooling",
-   "title": "be quiet! Silent Wings Pro 4 120mm PWM 6-Pole Fan Motor Technology 4-pin PWM PC Fan",
-   "cpu": null,
-   "gpu": null,
-   "ram": null,
-   "sto": null,
-   "p": 29.99,
-   "was": null,
-   "del": null,
-   "stock": "in",
-   "fin": null,
-   "posted": "2026-12-21T13:13:09Z",
-   "perf": 60,
-   "tier": null,
-   "img": "https://media.box.co.uk/product/a/7/a769452a9424263a0b1ba0af6647b498.jpg?height=350",
-   "note": "",
-   "snapshot": true,
-   "rank": 10,
-   "rank_by": "Most Popular",
-   "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-21T13:43:23Z",
-   "first_seen": "2026-12-21T13:17:31Z",
-   "ph": [
-    [
-     "2026-12-21",
-     29.99
     ]
    ]
   },
@@ -167,7 +287,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-21T13:42:02Z",
+   "verified": "2026-12-21T13:51:45Z",
    "first_seen": "2026-12-09T06:22:58Z",
    "prev_p": 1479.99,
    "dropped_at": "2026-12-21T11:37:47Z",
@@ -199,46 +319,6 @@
    ]
   },
   {
-   "id": "40614b1dd4d1",
-   "source": "Top 10 by category",
-   "retailer": "Box",
-   "url": "https://box.co.uk/asus-radeon-rx-9070-xt-tuf-gaming-gpu-90yv0l77-m0na00",
-   "thread": null,
-   "t": "part",
-   "cat": "gpu",
-   "title": "ASUS Radeon RX 9070 XT TUF Gaming Onimusha: Way of the Sword Edition 16GB Graphics Card",
-   "cpu": null,
-   "gpu": null,
-   "ram": null,
-   "sto": null,
-   "p": 1244.99,
-   "was": null,
-   "del": null,
-   "stock": "in",
-   "fin": null,
-   "posted": "2026-12-21T11:37:47Z",
-   "perf": 178,
-   "tier": null,
-   "img": "https://media.box.co.uk/product/9/0/90YV0L77-M0NA00_20_10_.jpg?height=350",
-   "note": "",
-   "snapshot": true,
-   "rank": 7,
-   "rank_by": "Most Popular",
-   "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-21T13:42:02Z",
-   "first_seen": "2026-12-18T17:43:19Z",
-   "ph": [
-    [
-     "2026-12-18",
-     1208.19
-    ],
-    [
-     "2026-12-21",
-     1208.19
-    ]
-   ]
-  },
-  {
    "id": "0fcec8ab5d82",
    "source": "Top 10 by category",
    "retailer": "Box",
@@ -265,7 +345,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-21T13:42:07Z",
+   "verified": "2026-12-21T13:51:49Z",
    "first_seen": "2026-12-14T00:43:21Z",
    "prev_p": 42.5,
    "dropped_at": "2026-12-21T11:27:28Z",
@@ -327,7 +407,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-21T13:42:02Z",
+   "verified": "2026-12-21T13:51:45Z",
    "first_seen": "2026-12-18T00:13:20Z",
    "ph": [
     [
@@ -367,7 +447,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-21T13:46:36Z",
+   "verified": "2026-12-21T13:56:19Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -407,7 +487,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-21T13:46:40Z",
+   "verified": "2026-12-21T13:56:24Z",
    "first_seen": "2026-12-21T10:17:36Z",
    "ph": [
     [
@@ -443,90 +523,12 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-21T13:46:40Z",
+   "verified": "2026-12-21T13:56:24Z",
    "first_seen": "2026-12-21T10:17:36Z",
    "ph": [
     [
      "2026-12-21",
      899.99
-    ]
-   ]
-  },
-  {
-   "id": "4da904bb19a2",
-   "source": "Top 10 by category",
-   "retailer": "Box",
-   "url": "https://box.co.uk/bx8071514600kf-intel-core-i5-14600kf-processor",
-   "thread": null,
-   "t": "part",
-   "cat": "cpu",
-   "title": "Intel Core i5-14600KF LGA 1700 Processor",
-   "cpu": null,
-   "gpu": null,
-   "ram": null,
-   "sto": null,
-   "p": 233.49,
-   "was": null,
-   "del": null,
-   "stock": "in",
-   "fin": null,
-   "posted": "2026-12-21T09:51:53Z",
-   "perf": 125,
-   "tier": null,
-   "img": "https://media.box.co.uk/product/7/b/7b31f67f26b10ca6f24821bd2de90873.jpg?height=350",
-   "note": "",
-   "snapshot": true,
-   "rank": 10,
-   "rank_by": "Most Popular",
-   "page": "https://box.co.uk/processors",
-   "verified": "2026-12-21T13:42:05Z",
-   "first_seen": "2026-12-21T09:57:34Z",
-   "ph": [
-    [
-     "2026-12-21",
-     233.49
-    ]
-   ]
-  },
-  {
-   "id": "6b73fcf86665",
-   "source": "Top 10 by category",
-   "retailer": "Box",
-   "url": "https://box.co.uk/bk030-be-quite-pure-rock-slim-2-4-pole-fan-motor",
-   "thread": null,
-   "t": "part",
-   "cat": "cooling",
-   "title": "be quiet! Pure Rock Slim 2 4-Pole Fan Motor Technology 4-pin PWM CPU Cooler",
-   "cpu": null,
-   "gpu": null,
-   "ram": null,
-   "sto": null,
-   "p": 22.02,
-   "was": null,
-   "del": null,
-   "stock": "in",
-   "fin": null,
-   "posted": "2026-12-21T09:47:22Z",
-   "perf": 60,
-   "tier": null,
-   "img": "https://media.box.co.uk/product/f/b/fbdcb76feb7116b0c7dddc7729b5f211.jpg?height=350",
-   "note": "",
-   "snapshot": true,
-   "rank": 8,
-   "rank_by": "Most Popular",
-   "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-21T13:43:23Z",
-   "first_seen": "2026-12-20T21:57:30Z",
-   "prev_p": 22.27,
-   "dropped_at": "2026-12-21T09:47:22Z",
-   "ph": [
-    [
-     "2026-12-20",
-     22.27
-    ],
-    [
-     "2026-12-21",
-     22.02
     ]
    ]
   },
@@ -557,7 +559,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-21T13:43:21Z",
+   "verified": "2026-12-21T13:53:03Z",
    "first_seen": "2026-12-21T05:17:33Z",
    "ph": [
     [
@@ -593,7 +595,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-21T13:42:17Z",
+   "verified": "2026-12-21T13:51:59Z",
    "first_seen": "2026-12-17T18:40:34Z",
    "ph": [
     [
@@ -637,7 +639,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-21T13:43:21Z",
+   "verified": "2026-12-21T13:53:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -677,7 +679,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-21T13:47:26Z",
+   "verified": "2026-12-21T13:57:10Z",
    "first_seen": "2026-10-26T09:34:17Z",
    "prev_p": 2069.99,
    "dropped_at": "2026-12-21T07:37:49Z",
@@ -807,7 +809,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-21T13:42:17Z",
+   "verified": "2026-12-21T13:51:59Z",
    "first_seen": "2026-12-15T14:13:39Z",
    "ph": [
     [
@@ -851,7 +853,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-21T13:42:17Z",
+   "verified": "2026-12-21T13:51:59Z",
    "first_seen": "2026-12-21T00:38:55Z",
    "ph": [
     [
@@ -887,7 +889,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-21T13:47:26Z",
+   "verified": "2026-12-21T13:57:10Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -927,7 +929,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-21T13:47:26Z",
+   "verified": "2026-12-21T13:57:10Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "prev_p": 2169.99,
    "dropped_at": "2026-12-21T07:37:49Z",
@@ -969,7 +971,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-21T13:47:26Z",
+   "verified": "2026-12-21T13:57:10Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1009,7 +1011,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-21T13:46:40Z",
+   "verified": "2026-12-21T13:56:24Z",
    "first_seen": "2026-12-21T06:17:44Z",
    "ph": [
     [
@@ -1045,7 +1047,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-21T13:42:17Z",
+   "verified": "2026-12-21T13:51:59Z",
    "first_seen": "2026-12-21T06:17:44Z",
    "ph": [
     [
@@ -1081,7 +1083,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-21T13:46:45Z",
+   "verified": "2026-12-21T13:56:29Z",
    "first_seen": "2026-12-21T02:47:35Z",
    "ph": [
     [
@@ -1117,7 +1119,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-21T13:46:36Z",
+   "verified": "2026-12-21T13:56:19Z",
    "first_seen": "2026-12-21T02:47:35Z",
    "ph": [
     [
@@ -1150,10 +1152,10 @@
    "img": "https://media.box.co.uk/product/7/c/7c9ea0635d5d8ec6c56c6993c2b1140d.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 9,
+   "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-21T13:42:05Z",
+   "verified": "2026-12-21T13:51:47Z",
    "first_seen": "2026-12-21T00:47:29Z",
    "ph": [
     [
@@ -1189,7 +1191,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-21T13:46:45Z",
+   "verified": "2026-12-21T13:56:29Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1229,7 +1231,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-21T13:46:45Z",
+   "verified": "2026-12-21T13:56:29Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1269,7 +1271,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-21T13:47:26Z",
+   "verified": "2026-12-21T13:57:10Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1305,7 +1307,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-21T13:47:26Z",
+   "verified": "2026-12-21T13:57:10Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1341,7 +1343,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-21T13:47:26Z",
+   "verified": "2026-12-21T13:57:10Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1377,7 +1379,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-21T13:47:26Z",
+   "verified": "2026-12-21T13:57:10Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1413,7 +1415,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-21T13:47:26Z",
+   "verified": "2026-12-21T13:57:10Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1449,7 +1451,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-21T13:46:52Z",
+   "verified": "2026-12-21T13:56:36Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1485,7 +1487,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-21T13:46:52Z",
+   "verified": "2026-12-21T13:56:36Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1521,7 +1523,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-21T13:46:52Z",
+   "verified": "2026-12-21T13:56:36Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1557,7 +1559,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-21T13:46:52Z",
+   "verified": "2026-12-21T13:56:36Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1593,7 +1595,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-21T13:46:52Z",
+   "verified": "2026-12-21T13:56:36Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1629,7 +1631,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-21T13:46:52Z",
+   "verified": "2026-12-21T13:56:36Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1665,7 +1667,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-21T13:46:52Z",
+   "verified": "2026-12-21T13:56:36Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1701,7 +1703,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-21T13:46:52Z",
+   "verified": "2026-12-21T13:56:36Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1737,7 +1739,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-21T13:46:52Z",
+   "verified": "2026-12-21T13:56:36Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1773,7 +1775,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-21T13:46:52Z",
+   "verified": "2026-12-21T13:56:36Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1809,7 +1811,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-21T13:46:50Z",
+   "verified": "2026-12-21T13:56:34Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1845,7 +1847,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-21T13:46:50Z",
+   "verified": "2026-12-21T13:56:34Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1881,7 +1883,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-21T13:46:50Z",
+   "verified": "2026-12-21T13:56:34Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1917,7 +1919,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-21T13:46:50Z",
+   "verified": "2026-12-21T13:56:34Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1953,7 +1955,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-21T13:46:50Z",
+   "verified": "2026-12-21T13:56:34Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -1989,7 +1991,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-21T13:46:50Z",
+   "verified": "2026-12-21T13:56:34Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2025,7 +2027,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-21T13:46:50Z",
+   "verified": "2026-12-21T13:56:34Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2061,7 +2063,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-21T13:46:50Z",
+   "verified": "2026-12-21T13:56:34Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2097,7 +2099,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-21T13:46:50Z",
+   "verified": "2026-12-21T13:56:34Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2133,7 +2135,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-21T13:46:50Z",
+   "verified": "2026-12-21T13:56:34Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2169,7 +2171,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-21T13:46:48Z",
+   "verified": "2026-12-21T13:56:31Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2205,7 +2207,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-21T13:46:48Z",
+   "verified": "2026-12-21T13:56:31Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2241,7 +2243,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-21T13:46:48Z",
+   "verified": "2026-12-21T13:56:31Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2277,7 +2279,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-21T13:46:48Z",
+   "verified": "2026-12-21T13:56:31Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2313,7 +2315,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-21T13:46:48Z",
+   "verified": "2026-12-21T13:56:31Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2349,7 +2351,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-21T13:46:48Z",
+   "verified": "2026-12-21T13:56:31Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2385,7 +2387,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-21T13:46:48Z",
+   "verified": "2026-12-21T13:56:31Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2421,7 +2423,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-21T13:46:48Z",
+   "verified": "2026-12-21T13:56:31Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2457,7 +2459,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-21T13:46:48Z",
+   "verified": "2026-12-21T13:56:31Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2493,7 +2495,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-21T13:46:48Z",
+   "verified": "2026-12-21T13:56:31Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2529,7 +2531,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-21T13:46:45Z",
+   "verified": "2026-12-21T13:56:29Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2565,7 +2567,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-21T13:46:45Z",
+   "verified": "2026-12-21T13:56:29Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2601,7 +2603,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-21T13:46:45Z",
+   "verified": "2026-12-21T13:56:29Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2637,7 +2639,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-21T13:46:45Z",
+   "verified": "2026-12-21T13:56:29Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2673,7 +2675,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-21T13:46:45Z",
+   "verified": "2026-12-21T13:56:29Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2709,7 +2711,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-21T13:46:45Z",
+   "verified": "2026-12-21T13:56:29Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2745,7 +2747,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-21T13:46:45Z",
+   "verified": "2026-12-21T13:56:29Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2781,7 +2783,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-21T13:46:43Z",
+   "verified": "2026-12-21T13:56:26Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2817,7 +2819,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-21T13:46:43Z",
+   "verified": "2026-12-21T13:56:26Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2853,7 +2855,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-21T13:46:43Z",
+   "verified": "2026-12-21T13:56:26Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2889,7 +2891,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-21T13:46:43Z",
+   "verified": "2026-12-21T13:56:26Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2925,7 +2927,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-21T13:46:43Z",
+   "verified": "2026-12-21T13:56:26Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2961,7 +2963,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-21T13:46:43Z",
+   "verified": "2026-12-21T13:56:26Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -2997,7 +2999,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-21T13:46:43Z",
+   "verified": "2026-12-21T13:56:26Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3033,7 +3035,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-21T13:46:43Z",
+   "verified": "2026-12-21T13:56:26Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3069,7 +3071,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-21T13:46:43Z",
+   "verified": "2026-12-21T13:56:26Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3105,7 +3107,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-21T13:46:43Z",
+   "verified": "2026-12-21T13:56:26Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3141,7 +3143,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-21T13:46:40Z",
+   "verified": "2026-12-21T13:56:24Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3177,7 +3179,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-21T13:46:40Z",
+   "verified": "2026-12-21T13:56:24Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3213,7 +3215,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-21T13:46:40Z",
+   "verified": "2026-12-21T13:56:24Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3249,7 +3251,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-21T13:46:40Z",
+   "verified": "2026-12-21T13:56:24Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3285,7 +3287,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-21T13:46:40Z",
+   "verified": "2026-12-21T13:56:24Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3321,7 +3323,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-21T13:46:40Z",
+   "verified": "2026-12-21T13:56:24Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3357,7 +3359,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-21T13:46:38Z",
+   "verified": "2026-12-21T13:56:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3393,7 +3395,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-21T13:46:38Z",
+   "verified": "2026-12-21T13:56:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3429,7 +3431,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-21T13:46:38Z",
+   "verified": "2026-12-21T13:56:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3465,7 +3467,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-21T13:46:38Z",
+   "verified": "2026-12-21T13:56:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3501,7 +3503,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-21T13:46:38Z",
+   "verified": "2026-12-21T13:56:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3537,7 +3539,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-21T13:46:38Z",
+   "verified": "2026-12-21T13:56:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3573,7 +3575,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-21T13:46:38Z",
+   "verified": "2026-12-21T13:56:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3609,7 +3611,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-21T13:46:38Z",
+   "verified": "2026-12-21T13:56:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3645,7 +3647,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-21T13:46:38Z",
+   "verified": "2026-12-21T13:56:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3681,7 +3683,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-21T13:46:36Z",
+   "verified": "2026-12-21T13:56:19Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3717,7 +3719,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-21T13:46:36Z",
+   "verified": "2026-12-21T13:56:19Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3753,7 +3755,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-21T13:46:36Z",
+   "verified": "2026-12-21T13:56:19Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3789,7 +3791,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-21T13:46:36Z",
+   "verified": "2026-12-21T13:56:19Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3825,7 +3827,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-21T13:46:36Z",
+   "verified": "2026-12-21T13:56:19Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3861,7 +3863,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-21T13:46:36Z",
+   "verified": "2026-12-21T13:56:19Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3897,7 +3899,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-21T13:46:36Z",
+   "verified": "2026-12-21T13:56:19Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3933,7 +3935,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-21T13:46:36Z",
+   "verified": "2026-12-21T13:56:19Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -3969,7 +3971,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-21T13:43:23Z",
+   "verified": "2026-12-21T13:53:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4005,7 +4007,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-21T13:43:23Z",
+   "verified": "2026-12-21T13:53:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4041,7 +4043,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-21T13:43:23Z",
+   "verified": "2026-12-21T13:53:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4077,7 +4079,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-21T13:43:23Z",
+   "verified": "2026-12-21T13:53:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4113,7 +4115,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-21T13:43:23Z",
+   "verified": "2026-12-21T13:53:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4149,7 +4151,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-21T13:43:23Z",
+   "verified": "2026-12-21T13:53:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4182,10 +4184,10 @@
    "img": "https://media.box.co.uk/product/b/1/b11a4c36967627c8d16fe22e14e36214.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 7,
+   "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-21T13:43:23Z",
+   "verified": "2026-12-21T13:53:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4218,10 +4220,10 @@
    "img": "https://media.box.co.uk/product/3/a/3aac7e79efde159bd2aa21e1f1a19b71.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 9,
+   "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-21T13:43:23Z",
+   "verified": "2026-12-21T13:53:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4257,7 +4259,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-21T13:43:21Z",
+   "verified": "2026-12-21T13:53:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4293,7 +4295,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-21T13:43:21Z",
+   "verified": "2026-12-21T13:53:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4329,7 +4331,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-21T13:43:21Z",
+   "verified": "2026-12-21T13:53:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4365,7 +4367,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-21T13:43:21Z",
+   "verified": "2026-12-21T13:53:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4401,7 +4403,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-21T13:43:21Z",
+   "verified": "2026-12-21T13:53:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4437,7 +4439,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-21T13:43:21Z",
+   "verified": "2026-12-21T13:53:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4473,7 +4475,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-21T13:43:21Z",
+   "verified": "2026-12-21T13:53:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -4509,7 +4511,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-21T13:42:02Z",
+   "verified": "2026-12-21T13:51:45Z",
    "first_seen": "2026-12-20T15:13:48Z",
    "ph": [
     [
@@ -4542,10 +4544,10 @@
    "img": "https://media.box.co.uk/product/f/e/fe1483361620342154050e1c05a739b6.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 8,
+   "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-21T13:42:05Z",
+   "verified": "2026-12-21T13:51:47Z",
    "first_seen": "2026-12-20T11:33:24Z",
    "ph": [
     [
@@ -4581,7 +4583,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-21T13:42:02Z",
+   "verified": "2026-12-21T13:51:45Z",
    "first_seen": "2026-12-20T00:43:23Z",
    "ph": [
     [
@@ -4617,7 +4619,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-21T13:42:13Z",
+   "verified": "2026-12-21T13:51:55Z",
    "first_seen": "2026-12-20T00:13:18Z",
    "ph": [
     [
@@ -4653,7 +4655,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-21T13:42:02Z",
+   "verified": "2026-12-21T13:51:45Z",
    "first_seen": "2026-12-20T00:13:18Z",
    "ph": [
     [
@@ -4689,7 +4691,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-21T13:42:13Z",
+   "verified": "2026-12-21T13:51:55Z",
    "first_seen": "2026-12-19T11:03:53Z",
    "ph": [
     [
@@ -4725,7 +4727,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-21T13:42:02Z",
+   "verified": "2026-12-21T13:51:45Z",
    "first_seen": "2026-12-18T00:43:30Z",
    "prev_p": 2079.99,
    "dropped_at": "2026-12-19T07:33:31Z",
@@ -4767,7 +4769,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-21T13:42:17Z",
+   "verified": "2026-12-21T13:51:59Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -4803,7 +4805,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-21T13:42:07Z",
+   "verified": "2026-12-21T13:51:49Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -4839,7 +4841,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-21T13:42:07Z",
+   "verified": "2026-12-21T13:51:49Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -4875,7 +4877,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-21T13:42:13Z",
+   "verified": "2026-12-21T13:51:55Z",
    "first_seen": "2026-12-19T00:13:30Z",
    "ph": [
     [
@@ -4911,7 +4913,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-21T13:42:07Z",
+   "verified": "2026-12-21T13:51:49Z",
    "first_seen": "2026-12-19T00:13:30Z",
    "ph": [
     [
@@ -4947,7 +4949,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-21T13:42:05Z",
+   "verified": "2026-12-21T13:51:47Z",
    "first_seen": "2026-12-18T13:13:22Z",
    "ph": [
     [
@@ -4986,7 +4988,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-21T13:41:18Z",
+   "verified": "2026-12-21T13:51:09Z",
    "first_seen": "2026-12-18T12:03:35Z",
    "ph": [
     [
@@ -5026,7 +5028,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-21T13:42:05Z",
+   "verified": "2026-12-21T13:51:47Z",
    "first_seen": "2026-12-18T10:03:46Z",
    "ph": [
     [
@@ -5066,7 +5068,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-21T13:42:17Z",
+   "verified": "2026-12-21T13:51:59Z",
    "first_seen": "2026-12-18T06:13:23Z",
    "ph": [
     [
@@ -5106,7 +5108,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-21T13:42:17Z",
+   "verified": "2026-12-21T13:51:59Z",
    "first_seen": "2026-12-17T12:43:23Z",
    "ph": [
     [
@@ -5147,10 +5149,10 @@
    "img": "https://media.box.co.uk/product/6/3/63ee17299f7560ae2453af1e4850d1c9.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 7,
+   "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-21T13:42:05Z",
+   "verified": "2026-12-21T13:51:47Z",
    "first_seen": "2026-12-18T00:13:20Z",
    "ph": [
     [
@@ -5190,7 +5192,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-21T13:42:02Z",
+   "verified": "2026-12-21T13:51:45Z",
    "first_seen": "2026-11-30T00:43:20Z",
    "prev_p": 777.99,
    "dropped_at": "2026-12-17T15:53:19Z",
@@ -5256,7 +5258,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-21T13:42:02Z",
+   "verified": "2026-12-21T13:51:45Z",
    "first_seen": "2026-12-14T16:53:16Z",
    "prev_p": 2039.78,
    "dropped_at": "2026-12-16T15:34:04Z",
@@ -5305,7 +5307,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-21T13:41:07Z",
+   "verified": "2026-12-21T13:51:04Z",
    "first_seen": "2026-12-15T16:03:55Z",
    "prev_p": 829.99,
    "dropped_at": "2026-12-16T08:33:31Z",
@@ -5351,7 +5353,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-21T13:42:13Z",
+   "verified": "2026-12-21T13:51:55Z",
    "first_seen": "2026-12-16T07:43:22Z",
    "ph": [
     [
@@ -5390,7 +5392,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-21T13:41:24Z",
+   "verified": "2026-12-21T13:51:11Z",
    "first_seen": "2026-10-11T17:29:19Z",
    "ph": [
     [
@@ -5534,7 +5536,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-21T13:42:13Z",
+   "verified": "2026-12-21T13:51:55Z",
    "first_seen": "2026-12-13T00:38:52Z",
    "prev_p": 59.99,
    "dropped_at": "2026-12-15T15:33:43Z",
@@ -5584,7 +5586,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-21T13:42:13Z",
+   "verified": "2026-12-21T13:51:55Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "ph": [
     [
@@ -5628,7 +5630,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-21T13:42:13Z",
+   "verified": "2026-12-21T13:51:55Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "ph": [
     [
@@ -5672,7 +5674,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-21T13:42:07Z",
+   "verified": "2026-12-21T13:51:49Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "ph": [
     [
@@ -5716,7 +5718,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-21T13:47:26Z",
+   "verified": "2026-12-21T13:57:10Z",
    "first_seen": "2026-12-01T09:53:16Z",
    "prev_p": 2316.95,
    "dropped_at": "2026-12-14T17:43:37Z",
@@ -5790,7 +5792,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-21T13:42:17Z",
+   "verified": "2026-12-21T13:51:59Z",
    "first_seen": "2026-12-14T17:43:37Z",
    "ph": [
     [
@@ -5833,7 +5835,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-21T13:41:15Z",
+   "verified": "2026-12-21T13:51:07Z",
    "first_seen": "2026-12-14T17:03:42Z",
    "ph": [
     [
@@ -5876,7 +5878,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-21T13:41:10Z",
+   "verified": "2026-12-21T13:51:05Z",
    "first_seen": "2026-10-19T09:03:35Z",
    "ph": [
     [
@@ -6004,7 +6006,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-21T13:42:07Z",
+   "verified": "2026-12-21T13:51:49Z",
    "first_seen": "2026-12-14T00:43:21Z",
    "ph": [
     [
@@ -6048,7 +6050,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-21T13:42:17Z",
+   "verified": "2026-12-21T13:51:59Z",
    "first_seen": "2026-11-29T00:43:28Z",
    "ph": [
     [
@@ -6116,7 +6118,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-21T13:42:07Z",
+   "verified": "2026-12-21T13:51:49Z",
    "first_seen": "2026-12-13T02:13:21Z",
    "ph": [
     [
@@ -6157,10 +6159,10 @@
    "img": "https://media.box.co.uk/product/8/9/8923440978cfd36b2d3ff63410511a47.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 6,
+   "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-21T13:42:05Z",
+   "verified": "2026-12-21T13:51:47Z",
    "first_seen": "2026-12-13T00:12:29Z",
    "ph": [
     [
@@ -6204,7 +6206,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-21T13:42:07Z",
+   "verified": "2026-12-21T13:51:49Z",
    "first_seen": "2026-12-12T00:43:31Z",
    "ph": [
     [
@@ -6251,7 +6253,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-21T13:41:35Z",
+   "verified": "2026-12-21T13:51:18Z",
    "first_seen": "2026-12-07T14:33:31Z",
    "prev_p": 2149.99,
    "dropped_at": "2026-12-11T17:23:22Z",
@@ -6306,10 +6308,10 @@
    "img": "https://media.box.co.uk/product/0/e/0e5017f4a1031cca57fd3daec80cf175.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 5,
+   "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-21T13:42:05Z",
+   "verified": "2026-12-21T13:51:47Z",
    "first_seen": "2026-12-07T00:13:11Z",
    "prev_p": 66.99,
    "dropped_at": "2026-12-11T17:01:44Z",
@@ -6367,7 +6369,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-21T13:42:02Z",
+   "verified": "2026-12-21T13:51:45Z",
    "first_seen": "2026-12-05T18:23:10Z",
    "prev_p": 1998.99,
    "dropped_at": "2026-12-10T18:03:57Z",
@@ -6426,10 +6428,10 @@
    "img": "https://media.box.co.uk/product/d/a/da6c145f9f6cd70661d95d1fd2562b28.jpg?height=350",
    "note": "",
    "snapshot": true,
-   "rank": 4,
+   "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-21T13:42:05Z",
+   "verified": "2026-12-21T13:51:47Z",
    "first_seen": "2026-12-10T13:04:08Z",
    "ph": [
     [
@@ -6477,7 +6479,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-21T13:42:17Z",
+   "verified": "2026-12-21T13:51:59Z",
    "first_seen": "2026-12-09T18:13:16Z",
    "ph": [
     [
@@ -6529,7 +6531,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-21T13:42:13Z",
+   "verified": "2026-12-21T13:51:55Z",
    "first_seen": "2026-12-09T00:43:17Z",
    "ph": [
     [
@@ -6580,7 +6582,7 @@
    "cat": "deals",
    "rank": null,
    "rank_by": null,
-   "verified": "2026-12-21T13:41:02Z",
+   "verified": "2026-12-21T13:51:00Z",
    "first_seen": "2026-12-03T10:23:19Z",
    "ph": [
     [
@@ -6640,7 +6642,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-21T13:42:07Z",
+   "verified": "2026-12-21T13:51:49Z",
    "first_seen": "2026-12-07T00:43:15Z",
    "ph": [
     [
@@ -6692,7 +6694,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-21T13:42:13Z",
+   "verified": "2026-12-21T13:51:55Z",
    "first_seen": "2026-12-04T00:13:29Z",
    "ph": [
     [
@@ -6748,7 +6750,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-21T13:42:13Z",
+   "verified": "2026-12-21T13:51:55Z",
    "first_seen": "2026-12-02T00:13:26Z",
    "ph": [
     [
@@ -6808,7 +6810,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-21T13:42:05Z",
+   "verified": "2026-12-21T13:51:47Z",
    "first_seen": "2026-10-11T18:32:37Z",
    "ph": [
     [
@@ -6952,7 +6954,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-21T13:42:07Z",
+   "verified": "2026-12-21T13:51:49Z",
    "first_seen": "2026-11-05T00:43:18Z",
    "ph": [
     [
