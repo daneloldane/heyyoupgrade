@@ -347,14 +347,15 @@
       "name": "r/buildapcsalesuk (official API)",
       "type": "reddit_api",
       "subreddit": "buildapcsalesuk",
-      "enabled": true
+      "enabled": false,
+      "note": "Off: Reddit requires written approval and a contract for commercial sites, and stopped taking new API requests on 31 Oct 2026."
     },
     {
       "name": "HotUKDeals hottest",
       "type": "pepper_api",
       "base": "https://www.hotukdeals.com/rest_api/v2",
       "top": 10,
-      "enabled": true,
+      "enabled": false,
       "queries": [
         {
           "cat": "deals",
@@ -392,7 +393,8 @@
           "cat": "cooling",
           "query": "cpu cooler"
         }
-      ]
+      ],
+      "note": "Off: the HotUKDeals (Pepper) API answers HTTP 401 without credentials. Turn on if Pepper gives you access."
     },
     {
       "name": "r/buildapcsalesuk",
