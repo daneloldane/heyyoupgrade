@@ -754,7 +754,7 @@ def main(out="_site", src="deals.json"):
     page = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     for fn, new in names.items():
         page = page.replace('"%s"' % fn, '"/%s"' % new)
-    for fn in ("robots.txt", "og-image.png", "feed.xml", "retailer-feed-example.csv", "retailer-feed-example.json"):
+    for fn in ("_headers", "robots.txt", "og-image.png", "feed.xml", "retailer-feed-example.csv", "retailer-feed-example.json"):
         if os.path.exists(os.path.join(ROOT, fn)):
             shutil.copy(os.path.join(ROOT, fn), os.path.join(out, fn))
     shutil.copy(os.path.join(ROOT, "upgrady-C-pixel-U-mark.svg"), os.path.join(out, "mark.svg"))
