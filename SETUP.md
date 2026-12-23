@@ -1,8 +1,10 @@
-# HeyYoUpgrade: free hosting, step by step
+# Upgrady: how it is set up
 
-This puts the site online for free on GitHub Pages and makes it check for new deals
-every 10 minutes by itself. You do not need to install anything. Everything is done
-in your web browser. It takes about 15 minutes.
+The files live on GitHub. Every 10 minutes GitHub Actions checks the shops, builds the site and
+publishes it to Cloudflare, which hosts https://upgrady.co.uk. Both are free.
+
+The site moved from GitHub Pages to Cloudflare on 23 December 2026, because GitHub Pages is not meant
+for sites that are mainly about buying things. The first setup steps below are kept for the record.
 
 ## What is in this folder
 
@@ -66,13 +68,17 @@ redeploy, so it stays quiet.
 ## Your domain: upgrady.co.uk
 
 The site lives at https://upgrady.co.uk. The domain is registered at Cloudflare and renews every year
-(keep auto-renew on). The files stay on GitHub, so nothing needs copying anywhere.
+(keep auto-renew on).
 
 How it is wired up, in case it ever needs redoing:
-- GitHub: **Settings, Pages, Custom domain** = `upgrady.co.uk`, with **Enforce HTTPS** ticked.
-- Cloudflare **DNS, Records** (all set to **DNS only**, the grey cloud):
-  four `A` records for `upgrady.co.uk` pointing to `185.199.108.153`, `185.199.109.153`,
-  `185.199.110.153` and `185.199.111.153`, plus a `CNAME` for `www` pointing to `daneloldane.github.io`.
+- **Hosting:** Cloudflare, **Workers & Pages**, `upgrady`. Settings are in `wrangler.jsonc`, security headers in `_headers`.
+- **Domain:** the `upgrady` Worker has the route `upgrady.co.uk/*` (under **Domains**).
+- **DNS records:** `upgrady.co.uk` and `www` are **Proxied** (orange cloud). Leave them that way: on "DNS only", visitors would skip Cloudflare and miss the site. The addresses behind them are only placeholders now.
+- **www:** the redirect rule "www to upgrady.co.uk" (under **Rules, Redirect Rules**).
+- **Https:** **SSL/TLS, Edge Certificates, Always Use HTTPS** is on.
+- **Publishing key:** GitHub secrets `CLOUDFLARE_API_TOKEN` (can only edit Workers) and `CLOUDFLARE_ACCOUNT_ID`.
+  If publishing ever fails with an "Authentication error", make a new token in Cloudflare and replace that secret.
+- **Old links:** GitHub Pages only shows a "we have moved" page (`old-address/`).
 
 ## Check that it is working
 

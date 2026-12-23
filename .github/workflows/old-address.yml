@@ -1,0 +1,29 @@
+name: Old address page
+
+# The site itself is on Cloudflare. GitHub Pages only holds a small "we have moved" page,
+# so old daneloldane.github.io/heyyoupgrade links still reach upgrady.co.uk.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["old-address/**", ".github/workflows/old-address.yml"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: old-address
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -10,8 +10,6 @@ on:
 permissions:
   contents: read
   actions: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: update-deals
@@ -20,11 +18,6 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    env:
-      ON_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -77,35 +70,12 @@ jobs:
           python scripts/build_site.py _site
           python scripts/check_rules.py _site
 
-      # Cloudflare hosts the site. Skipped until the CLOUDFLARE_API_TOKEN secret exists.
+      # Cloudflare hosts the site (wrangler.jsonc). One more try after 30 seconds if it hiccups.
       - name: Publish to Cloudflare
-        if: (github.event_name != 'schedule' || steps.save.outputs.changed == 'true') && env.ON_CLOUDFLARE == 'true'
+        if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: "false"
         run: |
           npx --yes wrangler@4.177.0 deploy || { sleep 30; npx --yes wrangler@4.177.0 deploy; }
-
-      - uses: actions/configure-pages@v5
-        if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
-
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
-        with:
-          path: _site
-
-      - id: deploy
-        if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
-        continue-on-error: true
-        uses: actions/deploy-pages@v4
-
-      # GitHub's publish step sometimes fails to find the upload ("No artifacts named github-pages").
-      # Wait and try once more before giving up.
-      - name: Wait before retrying publish
-        if: steps.deploy.outcome == 'failure'
-        run: sleep 30
-
-      - id: deploy_retry
-        if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v4

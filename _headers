@@ -5,9 +5,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=15552000
 
-https://upgrady.:sub.workers.dev/*
-  X-Robots-Tag: noindex
-
 /app.js
   Cache-Control: public, max-age=604800
 

@@ -35,3 +35,6 @@ Checked against each source on 23 December 2026. Items marked **auto** are enfor
 
 ## Before joining a new programme
 Read its terms for targets, exclusivity, fees and whether price comparison sites are accepted.
+
+## Hosting
+- The site is on Cloudflare Workers. Do not move it back to GitHub Pages: its terms rule out sites mainly about commercial transactions.
