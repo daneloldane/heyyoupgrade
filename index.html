@@ -594,8 +594,32 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     { name: "Currys", url: "https://www.currys.co.uk", kind: "High street", d: "Collect in store or home delivery" },
     { name: "Argos", url: "https://www.argos.co.uk", kind: "High street", d: "Same-day collection in many stores" },
     { name: "Amazon UK", url: "https://www.amazon.co.uk", kind: "Marketplace", d: "Check the seller, not just the listing" },
-    { name: "Laptops Direct", url: "https://www.laptopsdirect.co.uk", kind: "Big retailer", d: "Systems and monitors, finance available" }
+    { name: "Laptops Direct", url: "https://www.laptopsdirect.co.uk", kind: "Big retailer", d: "Systems and monitors, finance available" },
+    { name: "AO.com", url: "https://ao.com", kind: "Big retailer", d: "UK electricals retailer, sells gaming PCs and laptops" },
+    { name: "Very", url: "https://www.very.co.uk", kind: "Big retailer", d: "Online department store, sells gaming PCs and laptops" },
+    { name: "John Lewis", url: "https://www.johnlewis.com", kind: "High street", d: "Department store, sells desktops and laptops" },
+    { name: "Costco UK", url: "https://www.costco.co.uk", kind: "High street", d: "Members-only warehouse, sells desktops online" },
+    { name: "eBay UK", url: "https://www.ebay.co.uk", kind: "Marketplace", d: "Check the seller's rating and returns" },
+    { name: "IT-Supplies", url: "https://www.it-supplies.co.uk", kind: "Specialist", d: "Online tech retailer: components, desktops and peripherals" },
+    { name: "PCHUB", url: "https://www.pchub.uk", kind: "Specialist", d: "Online retailer of PC components and systems" },
+    { name: "GamingKit", url: "https://www.gamingkit.co.uk", kind: "Builder", d: "Gaming PCs and gaming gear" },
+    { name: "Stormforce Gaming", url: "https://www.stormforcegaming.co.uk", kind: "Builder", d: "UK builder of custom gaming PCs" },
+    { name: "Palicomp", url: "https://www.palicomp.co.uk", kind: "Builder", d: "UK builder of gaming PCs" },
+    { name: "Fierce PC", url: "https://fiercepc.co.uk", kind: "Builder", d: "UK builder, pre-builts and part bundles" },
+    { name: "Wired2Fire", url: "https://wired2fire.co.uk", kind: "Builder", d: "UK builder of custom gaming PCs" },
+    { name: "Laptop Outlet", url: "https://www.laptopoutlet.co.uk", kind: "Big retailer", d: "Laptops and desktops, new and refurbished" },
+    { name: "ASUS Store", url: "https://www.asus.com/uk/", kind: "Brand store", d: "Official ASUS store: graphics cards, motherboards, ROG PCs" },
+    { name: "Acer Store", url: "https://store.acer.com/en-gb/", kind: "Brand store", d: "Official Acer store: Predator and Nitro gaming desktops" },
+    { name: "Dell and Alienware", url: "https://www.dell.com/en-uk", kind: "Brand store", d: "Dell desktops and Alienware gaming PCs" },
+    { name: "HP Store", url: "https://www.hp.com/gb-en/shop", kind: "Brand store", d: "Official HP store: OMEN and Victus gaming PCs" },
+    { name: "Lenovo", url: "https://www.lenovo.com/gb/en/", kind: "Brand store", d: "Official Lenovo store: Legion gaming PCs" }
   ];
+  /* Shops appear under slightly different names in different sources. Use one name each, so
+     the retailers list and the "Prices at other shops" comparison count each shop once. */
+  var ALIAS = { "Box": "Box.co.uk", "Overclockers": "Overclockers UK", "CCL": "CCL Computers", "Scan": "Scan (3XS)",
+    "Scan Computers": "Scan (3XS)", "IT-Supplies (UK)": "IT-Supplies", "PCHUB.UK": "PCHUB", "Mesh": "Mesh Computers",
+    "Mesh Affiliate Programme": "Mesh Computers", "ASUS": "ASUS Store", "Acer UK": "Acer Store", "AO": "AO.com",
+    "Ebuyer.com": "Ebuyer", "Currys PC World": "Currys", "Amazon": "Amazon UK", "eBay": "eBay UK" };
   var byName = {};
   STATIC.forEach(function (r) { byName[r.name] = r; });
 
@@ -655,7 +679,7 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     d.save = was ? Math.round((1 - d.p / was) * 100) : 0;
     d.score = d.perf ? d.perf / (d.total / 100) : null;
     d.ts = Date.parse(d.posted) || Date.now();
-    d.retailer = d.retailer || "Unknown retailer";
+    d.retailer = ALIAS[d.retailer] || d.retailer || "Unknown retailer";
     retailerInfo(d.retailer, d.url);
     return d;
   }
