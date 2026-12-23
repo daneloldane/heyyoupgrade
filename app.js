@@ -350,7 +350,7 @@ function draw() {
   chrome();
   $("pageRet").hidden = S.tab !== "retailers"; $("pageAbout").hidden = S.tab !== "about";
   const page = S.tab === "retailers" || S.tab === "about"; $("view").hidden = page;
-  document.title = (S.tab === "home" ? "Upgrady: UK PC parts and gaming PC price comparison" : S.tab === "build" ? "My build | Upgrady" : S.tab === "search" ? "Search | Upgrady" : page ? "Upgrady" : byK[S.tab].n + " prices UK | Upgrady");
+  document.title = (S.tab === "home" ? "Upgrady: UK PC parts and gaming PC price comparison" : S.tab === "build" ? "My build | Upgrady" : S.tab === "search" ? "Search | Upgrady" : page ? "Upgrady" : byK[S.tab].n + ": compare UK prices | Upgrady");
   if (S.tab === "retailers" && META) { const c = {}; ALL.forEach((d) => { c[d.r] = (c[d.r] || 0) + 1; }); $("shopList").innerHTML = Object.keys(c).sort().map((n) => `<li>${esc(n)} (${nf(c[n])})</li>`).join(""); }
   if (page || !META) return;
   const r = $("rail"), y = r ? r.scrollTop : 0;

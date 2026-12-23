@@ -26,6 +26,13 @@ def main(site="_site"):
             bad.append("voucher wording: %s" % d["n"][:50])
         if d["r"] in ("Overclockers", "Box", "OCUK"):
             bad.append("shop name not written the way the shop asks: %s" % d["r"])
+    raw = open(os.path.join(site, "deals.json"), encoding="utf-8").read()
+    for h in hosts:
+        if h in raw:
+            bad.append("raw data file still holds a shop we must not list: %s" % h)
+    feed = os.path.join(site, "feed.xml")
+    if os.path.exists(feed) and re.search(r" at (Overclockers|Box)</title>", open(feed, encoding="utf-8").read()):
+        bad.append("feed.xml does not use the shop's proper name")
     for s in conf["sources"]:
         if s.get("enabled", True) and any(h in json.dumps({k: v for k, v in s.items() if k != "note"}) for h in hosts):
             bad.append("source switched on for a shop we must not list: %s" % s["name"])

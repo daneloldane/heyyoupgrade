@@ -118,9 +118,9 @@ def parse_date(text):
     return dt
 
 
-def fetch(url):
+def fetch(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
         data = resp.read()
     if data[:2] == b"\x1f\x8b":
         data = gzip.decompress(data)
@@ -634,7 +634,12 @@ def run_awin_csv(src):
     url = os.environ.get(src.get("url_env", ""), "").strip() or src.get("url", "").strip()
     if not url:
         raise SkipSource("no feed URL set (secret %s is empty)" % src.get("url_env", "?"))
-    raw = fetch(url).decode("utf-8", errors="replace")
+    try:
+        raw = fetch(url, 120)          # a big partner feed can take a while to start
+    except (TimeoutError, urllib.error.URLError):
+        time.sleep(5)
+        raw = fetch(url, 180)
+    raw = raw.decode("utf-8", errors="replace")
     deals = []
     stamp = now()
     for row in csv.DictReader(io.StringIO(raw)):
@@ -1630,7 +1635,9 @@ def write_feed(deals, path):
             picks.append((dropped or fresh or now(), save, d))
     picks.sort(key=lambda x: x[0], reverse=True)
     items = []
+    proper = {"Overclockers": "Overclockers UK", "Box": "Box.co.uk", "IT-Supplies (UK)": "IT-Supplies", "PCHUB.UK": "PCHUB", "Scan": "Scan (3XS)"}   # the names the shops ask for
     for when, save, d in picks[:40]:
+        d = dict(d, retailer=proper.get(d["retailer"], d["retailer"]))
         label = "Price drop" if d.get("dropped_at") and (parse_date(d["dropped_at"]) or now()) > cutoff else ("%d%% off" % save if save >= 20 else "New")
         ad = "[Ad] " if "awin1.com" in d["url"] else ""       # a commission link must say so before it is clicked
         title = "%s%s: %s \u00a3%.2f at %s" % (ad, label, d["title"][:110], d["p"], d["retailer"])
@@ -1726,6 +1733,10 @@ def main():
         merged[d["id"]] = d
 
     for k in [k for k, d in merged.items() if d.get("t") == "part" and not part_relevant(d.get("cat"), d.get("title"), d.get("p"))]:
+        del merged[k]
+    # shops we may not list (sources.json "rules"): drop anything saved from before the rule was added
+    barred = [x["host"] for x in (conf.get("rules") or {}).get("do_not_list", [])]
+    for k in [k for k, d in merged.items() if any(h in json.dumps(d) for h in barred)]:
         del merged[k]
     stale_cut = stamp - timedelta(days=STALE_DAYS)
     for k in [k for k, d in merged.items() if d.get("snapshot") and (parse_date(d.get("verified") or d.get("first_seen") or d.get("posted")) or stamp) < stale_cut]:
