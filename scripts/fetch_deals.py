@@ -1220,6 +1220,76 @@ def run_shopify(src):
     return deals
 
 
+def run_woocommerce(src):
+    """Shops built on WooCommerce publish their catalogue through the public Store API at
+    /wp-json/wc/store/v1/products, the same data their own shop pages use.
+    Each shop: {"retailer", "base", "categories": [{"slug", "cat", "rank_by"}]}"""
+    top = int(src.get("top", 10))
+    deals, problems, read = [], [], 0
+    jobs = [(shop, col) for shop in src.get("shops", []) for col in shop.get("categories", [])]
+    for n, (shop, col) in enumerate(jobs):
+        base = shop["base"].rstrip("/")
+        api = "%s/wp-json/wc/store/v1/products?per_page=40&category=%s" % (base, urllib.parse.quote(col["slug"]))
+        page = "%s/product-category/%s/" % (base, col["slug"])
+        try:
+            if not robots_allows(api):
+                raise RuntimeError("robots.txt")
+            products = json.loads(fetch(api).decode("utf-8", errors="replace"))
+            if not isinstance(products, list) or not products:
+                raise RuntimeError("no products in reply")
+            read += 1
+            rank = 0
+            for pr in products:
+                if not pr.get("is_in_stock", True) or not pr.get("is_purchasable", True):
+                    continue
+                prices = pr.get("prices") or {}
+                if (prices.get("currency_code") or "GBP").upper() != "GBP":
+                    continue
+                unit = 10 ** int(prices.get("currency_minor_unit", 2) or 0)
+                try:
+                    price = int(prices.get("price")) / unit
+                    regular = int(prices.get("regular_price") or 0) / unit
+                except (TypeError, ValueError):
+                    continue
+                title = re.sub(r"\s+", " ", html.unescape(pr.get("name") or "")).strip()
+                if not title or price < 15 or re.search(r"laptop|sodimm|notebook", title, re.I):
+                    continue
+                link = pr.get("permalink") or ""
+                if not link.startswith(base):
+                    continue
+                imgs = pr.get("images") or []
+                img = (imgs[0].get("src") or imgs[0].get("thumbnail")) if imgs and isinstance(imgs[0], dict) else None
+                was = round(regular, 2) if pr.get("on_sale") and regular > price else None
+                cat = col["cat"]
+                if cat == "deals":
+                    desc = strip_tags(html.unescape(pr.get("short_description") or pr.get("description") or ""))[:400]
+                    deal = build_deal(src["name"], link, "%s \u00a3%s" % (title, price), desc, link, None, now(), shop["retailer"], {"img": img})
+                    if not deal:
+                        continue
+                    deal["id"] = hashlib.sha1(link.encode()).hexdigest()[:12]
+                    deal["title"], deal["p"], deal["was"], deal["stock"] = title, round(price, 2), was, "in"
+                else:
+                    rank += 1
+                    if rank > top:
+                        break
+                    deal = {"id": hashlib.sha1(link.encode()).hexdigest()[:12], "source": src["name"], "retailer": shop["retailer"], "url": link,
+                            "thread": None, "t": "part", "cat": cat, "title": title, "cpu": None, "gpu": None, "ram": None, "sto": None,
+                            "p": round(price, 2), "was": was, "del": None, "stock": "in", "fin": None, "posted": iso(now()), "perf": None,
+                            "tier": None, "img": img, "note": "", "rank": rank, "rank_by": col.get("rank_by") or "Newest"}
+                deal.update(snapshot=True, page=page, verified=iso(now()))
+                deals.append(deal)
+        except Exception as exc:
+            problems.append("%s %s (%s)" % (shop["retailer"], col["slug"], str(exc)[:40]))
+            deals.extend(d for d in PREV.values() if d.get("source") == src["name"] and d.get("page") == page)
+        finally:
+            if n < len(jobs) - 1:
+                time.sleep(1.5)
+    if jobs and not read:
+        raise RuntimeError("no shop answered: %s" % "; ".join(problems[:3]))
+    INFO[src["name"]] = {"note": "Read %d of %d shop categories.%s" % (read, len(jobs), (" Problems: %s." % "; ".join(problems[:4])) if problems else "")}
+    return deals
+
+
 FEED_CATS = {"gpu", "cpu", "memory", "motherboard", "psu", "case", "cooling", "prebuilt", "bundle"}
 FEED_CAP = 30  # per shop and category, so one shop cannot flood a section
 
@@ -1399,10 +1469,35 @@ class SkipSource(Exception):
     pass
 
 
-RUNNERS = {"rss": run_rss, "awin_csv": run_awin_csv, "product_pages": run_product_pages, "jsonld": run_jsonld, "category_pages": run_category_pages, "reddit_api": run_reddit_api, "pepper_api": run_pepper_api, "shopify_json": run_shopify, "hyu_feed": run_hyu_feed, "ebay": run_ebay}
+RUNNERS = {"rss": run_rss, "awin_csv": run_awin_csv, "product_pages": run_product_pages, "jsonld": run_jsonld, "category_pages": run_category_pages, "reddit_api": run_reddit_api, "pepper_api": run_pepper_api, "shopify_json": run_shopify, "woocommerce": run_woocommerce, "hyu_feed": run_hyu_feed, "ebay": run_ebay}
 
 
 # ---------------------------------------------------------------- merge
+
+def add_affiliate_links(deals, conf):
+    """When a shop approves you on Awin, its plain shop links can earn commission too.
+    sources.json "affiliate" lists each shop's web address and Awin ID; links are only
+    changed for shops marked "enabled": true. Feed links are already tracked and left alone."""
+    aff = conf.get("affiliate") or {}
+    pub = str(aff.get("awin_publisher_id") or "").strip()
+    shops = [s for s in aff.get("shops", []) if s.get("enabled") and s.get("awin_mid")]
+    if not pub or not shops:
+        return 0
+    changed = 0
+    for d in deals:
+        url = d.get("url") or ""
+        host = host_of(url)
+        if not host or "awin1.com" in host:
+            continue
+        for s in shops:
+            if host == s["host"] or host.endswith("." + s["host"]):
+                d["shop_url"] = url
+                d["url"] = "https://www.awin1.com/cread.php?awinmid=%s&awinaffid=%s&ued=%s" % (
+                    s["awin_mid"], pub, urllib.parse.quote(url, safe=""))
+                changed += 1
+                break
+    return changed
+
 
 def load_json(path, default):
     try:
@@ -1539,6 +1634,9 @@ def main():
         d["ph"] = hist
 
     deals = sorted(merged.values(), key=lambda d: d["posted"], reverse=True)[:MAX_DEALS]
+    n_aff = add_affiliate_links(deals, conf)
+    if n_aff:
+        print("Affiliate links on %d deals" % n_aff)
 
     if was_sample and not deals:
         # nothing real yet, keep showing the example data but report source health

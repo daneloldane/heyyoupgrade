@@ -149,6 +149,15 @@ CSV product feed and save its link as a secret named `WEBGAINS_FEED`.
 `https://SHOP/collections/NAME/products.json`. If that address shows product data in your browser,
 add the shop to `sources.json` (type `shopify_json`; there is an example in the fetcher's code comments).
 
+**Small shops on WooCommerce.** Many small UK builders run WooCommerce, which publishes products at
+`https://SHOP/wp-json/wc/store/v1/products`. If that address shows product data in your browser, add the
+shop to the "Small shops (WooCommerce)" source in `sources.json` with its category slugs (Inside Tech is
+there as an example).
+
+**Turning on commission for a shop that approves you.** Open `sources.json`, find the shop under
+`affiliate`, and change `"enabled": false` to `"enabled": true`. Its links on the site become Awin tracked
+links on the next update. Shops that come in through the Awin feed are tracked already.
+
 **Prices at other shops.** Each part card compares the same product's price at every shop the site
 reads, and shows "Cheapest of N shops" on the cheapest. More shops means more matches.
 A shop page that keeps failing has its saved prices removed after 7 days, so old prices never show as current.

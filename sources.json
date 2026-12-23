@@ -334,6 +334,12 @@
           "cat": "deals",
           "retailer": "Box",
           "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://wired2fire.co.uk/build-your-own-pc",
+          "cat": "deals",
+          "retailer": "Wired2Fire",
+          "rank_by": "Shop order"
         }
       ]
     },
@@ -439,6 +445,54 @@
       "enabled": true
     },
     {
+      "name": "Small shops (WooCommerce)",
+      "type": "woocommerce",
+      "enabled": true,
+      "hourly": true,
+      "top": 10,
+      "note": "Shops on WooCommerce publish products at /wp-json/wc/store/v1/products. Add a shop with its base address and category slugs.",
+      "shops": [
+        {
+          "retailer": "Inside Tech",
+          "base": "https://inside-tech.co.uk",
+          "categories": [
+            {
+              "slug": "pre-built-gaming-pcs",
+              "cat": "deals"
+            },
+            {
+              "slug": "pc-graphics-cards",
+              "cat": "gpu"
+            },
+            {
+              "slug": "pc-processors",
+              "cat": "cpu"
+            },
+            {
+              "slug": "desktop-memory",
+              "cat": "memory"
+            },
+            {
+              "slug": "pc-motherboards",
+              "cat": "motherboard"
+            },
+            {
+              "slug": "pc-power-supplies",
+              "cat": "psu"
+            },
+            {
+              "slug": "pc-cases",
+              "cat": "case"
+            },
+            {
+              "slug": "cpu-heatsinks",
+              "cat": "cooling"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Retailer feeds",
       "type": "hyu_feed",
       "enabled": false,
@@ -473,5 +527,95 @@
         }
       ]
     }
-  ]
+  ],
+  "affiliate": {
+    "note": "When a shop approves you on Awin, set its enabled to true. Its plain shop links then become Awin tracked links. Your publisher ID is not secret: it appears in every affiliate link.",
+    "awin_publisher_id": "3127484",
+    "shops": [
+      {
+        "name": "IT-Supplies",
+        "host": "it-supplies.co.uk",
+        "awin_mid": 132332,
+        "enabled": true
+      },
+      {
+        "name": "PCHUB",
+        "host": "pchub.uk",
+        "awin_mid": 126641,
+        "enabled": true
+      },
+      {
+        "name": "GamingKit",
+        "host": "gamingkit.co.uk",
+        "awin_mid": 124146,
+        "enabled": true
+      },
+      {
+        "name": "Mesh",
+        "host": "meshcomputers.com",
+        "awin_mid": 3936,
+        "enabled": true
+      },
+      {
+        "name": "Box",
+        "host": "box.co.uk",
+        "awin_mid": 100685,
+        "enabled": false
+      },
+      {
+        "name": "Overclockers",
+        "host": "overclockers.co.uk",
+        "awin_mid": 28821,
+        "enabled": false
+      },
+      {
+        "name": "Scan",
+        "host": "scan.co.uk",
+        "awin_mid": 15473,
+        "enabled": false
+      },
+      {
+        "name": "Laptops Direct",
+        "host": "laptopsdirect.co.uk",
+        "awin_mid": 74730,
+        "enabled": false
+      },
+      {
+        "name": "AO.com",
+        "host": "ao.com",
+        "awin_mid": 19526,
+        "enabled": false
+      },
+      {
+        "name": "Acer Store",
+        "host": "store.acer.com",
+        "awin_mid": 12590,
+        "enabled": false
+      },
+      {
+        "name": "ASUS Store",
+        "host": "asus.com",
+        "awin_mid": 31726,
+        "enabled": false
+      },
+      {
+        "name": "Stormforce Gaming",
+        "host": "stormforcegaming.co.uk",
+        "awin_mid": 24882,
+        "enabled": false
+      },
+      {
+        "name": "Laptop Outlet",
+        "host": "laptopoutlet.co.uk",
+        "awin_mid": 111534,
+        "enabled": false
+      },
+      {
+        "name": "Currys (declined)",
+        "host": "currys.co.uk",
+        "awin_mid": 1599,
+        "enabled": false
+      }
+    ]
+  }
 }
