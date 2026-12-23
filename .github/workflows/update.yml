@@ -48,8 +48,13 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Update deals"
-            git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            if git push; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+            else
+              # another run saved newer prices first; keep those and publish them
+              git fetch origin main && git reset --hard origin/main
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: Collect site files

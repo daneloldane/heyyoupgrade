@@ -555,6 +555,32 @@ def run_rss(src):
     return deals
 
 
+# Affiliate feeds list a shop's whole catalogue. Keep only what belongs on a gaming PC site.
+FEED_JUNK = re.compile(r"(so-?dimm|\becc\b|rdimm|lrdimm|registered|server|260-pin|refurbished|upcycle|adapter|universal|"
+                       r"switchable|\bhpe\b|thinkcentre|optiplex|prodesk|elitedesk|workstation|arbetsstation|\bnuc\b|mini pc|barebone)", re.I)
+
+
+def feed_relevant(deal, title):
+    if FEED_JUNK.search(title):
+        return False
+    kind, cat = deal["t"], deal.get("cat")
+    if kind == "prebuilt":
+        return bool(deal.get("gpu"))          # a gaming PC names its graphics card
+    if kind == "bundle":
+        return bool(deal.get("cpu")) and bool(MOBO.search(title))
+    if cat == "gpu":
+        return bool(norm_gpu(title))          # current RTX / RX / Arc cards, not GT 710s
+    if cat == "cpu":
+        return bool(norm_cpu_full(title))
+    if cat == "memory":
+        m = re.search(r"(\d{1,3})\s?gb", title, re.I)
+        return bool(re.search(r"ddr[45]", title, re.I)) and bool(m) and int(m.group(1)) >= 16
+    if cat == "psu":
+        w = re.search(r"\b(\d{3,4})\s?w\b", title, re.I)
+        return bool(w) and int(w.group(1)) >= 450
+    return True
+
+
 def run_awin_csv(src):
     url = os.environ.get(src.get("url_env", ""), "").strip() or src.get("url", "").strip()
     if not url:
@@ -579,14 +605,12 @@ def run_awin_csv(src):
                 break
         deal = build_deal(src["name"], pid, "%s %s" % (title, price_text), "%s %s" % (cat, desc), link, None, stamp,
                           src.get("retailer") or row.get("merchant_name") or row.get("program_name") or "", {"img": img or None}, parts=src.get("parts", False))
-        if not deal:
+        if not deal or not feed_relevant(deal, title):
             continue
-        try:
-            rrp = float(row.get("rrp_price") or row.get("normal_price") or row.get("rrp") or 0)
-        except ValueError:
-            rrp = 0
-        if rrp > deal["p"]:
-            deal["was"] = round(rrp, 2)
+        # Feed "RRP" prices are usually a fixed mark-up, not a real former price, so they are not shown
+        # as a saving. Real price drops still show up through the price history.
+        deal["title"] = re.sub(r"\s+", " ", title).strip()
+        deal["was"] = None
         try:
             deal["del"] = float(row.get("delivery_cost")) if row.get("delivery_cost") not in (None, "") else None
         except ValueError:
@@ -600,16 +624,17 @@ def run_awin_csv(src):
         deal["verified"] = iso(stamp)
         deals.append(deal)
     # One Awin feed can hold many shops (Currys, Scan, Overclockers...). Keep each shop's best
-    # 30 per section, biggest saving first, so no single shop floods a tab.
+    # 30 per section, so no single shop floods a tab: parts the site recognises (and can compare
+    # across shops) first, then cheapest.
     groups = {}
     for d in deals:
         groups.setdefault((d["retailer"], d.get("cat") or d["t"]), []).append(d)
     kept = []
     for (_shop, _sec), items in groups.items():
-        items.sort(key=lambda d: (-((d.get("was") or d["p"]) - d["p"]) / (d.get("was") or d["p"]), d["p"]))
+        items.sort(key=lambda d: (0 if model_keys(d.get("cat"), d["title"])[0] else 1, d["p"]))
         for rank, d in enumerate(items[:FEED_CAP], 1):
             if d["t"] == "part":
-                d["rank"], d["rank_by"] = rank, "Biggest saving"
+                d["rank"], d["rank_by"] = rank, "Shop feed"
             kept.append(d)
     INFO[src["name"]] = {"note": "Found %d matching products from %d shops in the feed, kept up to %d per shop and section." % (
         len(deals), len({g[0] for g in groups}), FEED_CAP)}
