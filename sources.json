@@ -401,7 +401,8 @@
       "retailer": "",
       "enabled": true,
       "parts": true,
-      "note": "One Awin feed can hold every shop you joined (Currys, Scan, Overclockers, CCL, Laptops Direct...). Paste its address into the GitHub secret named in url_env."
+      "note": "One Awin feed can hold every shop you joined (Currys, Scan, Overclockers, CCL, Laptops Direct...). Paste its address into the GitHub secret named in url_env.",
+      "hourly": true
     },
     {
       "name": "Awin feed 2",
@@ -410,7 +411,8 @@
       "retailer": "",
       "enabled": true,
       "parts": true,
-      "note": "One Awin feed can hold every shop you joined (Currys, Scan, Overclockers, CCL, Laptops Direct...). Paste its address into the GitHub secret named in url_env."
+      "note": "One Awin feed can hold every shop you joined (Currys, Scan, Overclockers, CCL, Laptops Direct...). Paste its address into the GitHub secret named in url_env.",
+      "hourly": true
     },
     {
       "name": "Webgains feed",
@@ -419,7 +421,8 @@
       "retailer": "",
       "parts": true,
       "enabled": true,
-      "note": "Ebuyer's affiliate programme is on Webgains. Paste the Webgains CSV feed link into the WEBGAINS_FEED secret."
+      "note": "Ebuyer's affiliate programme is on Webgains. Paste the Webgains CSV feed link into the WEBGAINS_FEED secret.",
+      "hourly": true
     },
     {
       "name": "Scan DIY bundles",
