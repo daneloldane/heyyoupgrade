@@ -240,24 +240,6 @@
       "top": 10,
       "pages": [
         {
-          "url": "https://www.cclonline.com/pc-components/cpu-processors/",
-          "cat": "cpu",
-          "retailer": "CCL",
-          "rank_by": "Recommended"
-        },
-        {
-          "url": "https://www.cclonline.com/pc-components/memory/desktop-memory/",
-          "cat": "memory",
-          "retailer": "CCL",
-          "rank_by": "Recommended"
-        },
-        {
-          "url": "https://www.cclonline.com/pc-components/cases/",
-          "cat": "case",
-          "retailer": "CCL",
-          "rank_by": "Recommended"
-        },
-        {
           "url": "https://box.co.uk/graphic-cards",
           "cat": "gpu",
           "retailer": "Box",
@@ -276,45 +258,15 @@
           "rank_by": "Most Popular"
         },
         {
-          "url": "https://www.cclonline.com/pc-components/fans-cooling/cpu-coolers/",
-          "cat": "cooling",
-          "retailer": "CCL",
-          "rank_by": "Recommended"
-        },
-        {
-          "url": "https://www.cclonline.com/pc-components/graphics-cards/",
-          "cat": "gpu",
-          "retailer": "CCL",
-          "rank_by": "Recommended"
-        },
-        {
-          "url": "https://www.cclonline.com/pc-components/motherboards/",
-          "cat": "motherboard",
-          "retailer": "CCL",
-          "rank_by": "Recommended"
-        },
-        {
           "url": "https://box.co.uk/memory",
           "cat": "memory",
           "retailer": "Box",
           "rank_by": "Most Popular"
         },
         {
-          "url": "https://www.cclonline.com/pc-components/power-supplies/",
-          "cat": "psu",
-          "retailer": "CCL",
-          "rank_by": "Recommended"
-        },
-        {
           "url": "https://box.co.uk/motherboards",
           "cat": "motherboard",
           "retailer": "Box",
-          "rank_by": "Most Popular"
-        },
-        {
-          "url": "https://www.ebuyer.com/computing/components/graphics-cards",
-          "cat": "gpu",
-          "retailer": "Ebuyer",
           "rank_by": "Most Popular"
         },
         {
@@ -327,42 +279,6 @@
           "url": "https://box.co.uk/cooling",
           "cat": "cooling",
           "retailer": "Box",
-          "rank_by": "Most Popular"
-        },
-        {
-          "url": "https://www.ebuyer.com/computing/components/processors",
-          "cat": "cpu",
-          "retailer": "Ebuyer",
-          "rank_by": "Most Popular"
-        },
-        {
-          "url": "https://www.ebuyer.com/computing/components/memory-pc",
-          "cat": "memory",
-          "retailer": "Ebuyer",
-          "rank_by": "Most Popular"
-        },
-        {
-          "url": "https://www.ebuyer.com/computing/components/motherboards",
-          "cat": "motherboard",
-          "retailer": "Ebuyer",
-          "rank_by": "Most Popular"
-        },
-        {
-          "url": "https://www.ebuyer.com/computing/components/power-supplies",
-          "cat": "psu",
-          "retailer": "Ebuyer",
-          "rank_by": "Most Popular"
-        },
-        {
-          "url": "https://www.ebuyer.com/computing/components/computer-cases",
-          "cat": "case",
-          "retailer": "Ebuyer",
-          "rank_by": "Most Popular"
-        },
-        {
-          "url": "https://www.ebuyer.com/computing/components/pc-cooling-and-modding",
-          "cat": "cooling",
-          "retailer": "Ebuyer",
           "rank_by": "Most Popular"
         },
         {
@@ -412,12 +328,6 @@
           "cat": "deals",
           "retailer": "Overclockers",
           "rank_by": "Featured"
-        },
-        {
-          "url": "https://www.ebuyer.com/computing/desktop-pcs",
-          "cat": "deals",
-          "retailer": "Ebuyer",
-          "rank_by": "Most Popular"
         },
         {
           "url": "https://box.co.uk/gaming-pcs",
@@ -489,14 +399,27 @@
       "type": "awin_csv",
       "url_env": "AWIN_FEED_1",
       "retailer": "",
-      "enabled": true
+      "enabled": true,
+      "parts": true,
+      "note": "One Awin feed can hold every shop you joined (Currys, Scan, Overclockers, CCL, Laptops Direct...). Paste its address into the GitHub secret named in url_env."
     },
     {
       "name": "Awin feed 2",
       "type": "awin_csv",
       "url_env": "AWIN_FEED_2",
       "retailer": "",
-      "enabled": true
+      "enabled": true,
+      "parts": true,
+      "note": "One Awin feed can hold every shop you joined (Currys, Scan, Overclockers, CCL, Laptops Direct...). Paste its address into the GitHub secret named in url_env."
+    },
+    {
+      "name": "Webgains feed",
+      "type": "awin_csv",
+      "url_env": "WEBGAINS_FEED",
+      "retailer": "",
+      "parts": true,
+      "enabled": true,
+      "note": "Ebuyer's affiliate programme is on Webgains. Paste the Webgains CSV feed link into the WEBGAINS_FEED secret."
     },
     {
       "name": "Scan DIY bundles",

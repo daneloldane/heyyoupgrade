@@ -109,68 +109,38 @@ To force a steady 10 minutes, use a free outside timer to start the workflow:
 - **Basket box.** The box on the right of every page lists what you have pinned, with a total.
   On narrower screens it opens from the Basket button in the corner.
 
-## Getting more retailers (Currys, Overclockers and small UK shops)
+## Getting Currys, Scan and other big shops
 
-**Why some tabs are thin.** The site can only read what a shop lets automated visitors read.
-GitHub's servers are refused by some shops (CCL answers HTTP 403 to them), and the lists for
-those shops are then the last copy that was saved. The page marks them "Price checked 5d ago".
-Pretending to be a normal browser to get past that is not something this site does.
+Big shops (Currys, Scan, CCL, Ebuyer) block automatic page reading from GitHub. Instead they give
+approved partners a product file called a **feed**, with every price, stock level and picture,
+updated daily. Price comparison sites get their data this way, and you earn commission on sales.
 
-**Best route for big shops: affiliate product feeds.** Currys and Overclockers both run
-affiliate programmes (check Awin first, then Impact, CJ and Partnerize). A feed is the
-retailer's own catalogue file, so it is allowed, complete and has images. Apply, wait for
-approval, create a CSV feed, and put its URL in the `AWIN_FEED_1` secret. To let a feed fill
-the part tabs too, add `"parts": true` to that source in `sources.json`.
+1. Sign up as a publisher at https://www.awin.com. It costs £1, refunded with your first payment.
+   Describe the site as "UK PC parts price comparison" and give your site address.
+2. In Awin, apply to each shop: **Currys** (ID 1599), **Scan** (15473), **Overclockers** (28821),
+   **CCL**, **Laptops Direct** (74730). Each shop approves you separately.
+3. When some approve you, open **Create-a-Feed** in Awin. Tick every approved shop, pick the
+   computer component and desktop PC categories, choose **CSV**, and copy the feed link.
+4. In GitHub open **Settings, Secrets and variables, Actions, New repository secret**.
+   Name: `AWIN_FEED_1`. Value: the feed link. Never put this link in a normal file.
+5. Open **Actions, Update deals, Run workflow**.
 
-**Best route for small shops: Shopify.** Many small UK PC shops run on Shopify, which publishes
-each collection as JSON at `https://SHOP/collections/NAME/products.json`. Test one by opening
-that address in your browser. If you see product data, add the shop to `sources.json`:
+One feed holds all your Awin shops. Each shop fills the part tabs with up to 30 products per tab,
+and **Where prices come from** shows how many it found. When a new shop approves you, edit the feed
+in Awin to tick it. The link stays the same.
 
-```json
-{
-  "name": "Small shops",
-  "type": "shopify_json",
-  "enabled": true,
-  "top": 10,
-  "shops": [
-    {
-      "retailer": "Shop name",
-      "base": "https://www.example-shop.co.uk",
-      "collections": [
-        { "handle": "graphics-cards", "cat": "gpu", "rank_by": "Shop order" },
-        { "handle": "gaming-pcs", "cat": "deals" }
-      ]
-    }
-  ]
-}
-```
+**Ebuyer** is on Webgains, not Awin. Sign up at https://www.webgains.com, apply to Ebuyer, create a
+CSV product feed and save its link as a secret named `WEBGAINS_FEED`.
 
-`cat` is one of gpu, cpu, memory, motherboard, psu, case, cooling, or `deals` for complete PCs
-and bundles. After a run, **Where prices come from** shows whether each shop answered.
+**Amazon** only opens its price data to partners with 10 sales in the last 30 days, so leave it for later.
 
-**Other routes.** Email a shop and ask for a product feed or partner access. Many small
-shops say yes. Price comparison networks (Kelkoo, Idealo) also offer partner data.
+**Small shops on Shopify.** Many small UK PC shops publish their catalogue at
+`https://SHOP/collections/NAME/products.json`. If that address shows product data in your browser,
+add the shop to `sources.json` (type `shopify_json`; there is an example in the fetcher's code comments).
 
-## Adding more sources
-
-**Any RSS or Atom feed.** Open `sources.json` on GitHub, click the pencil icon and add:
-
-```json
-{ "name": "My feed", "type": "rss", "url": "https://example.com/feed.rss", "enabled": true }
-```
-
-The fetcher keeps posts that look like a gaming PC or a parts bundle and have a
-price in pounds.
-
-**Retailer product feeds through Awin (the reliable route to many retailers).**
-1. Apply as a publisher at https://www.awin.com (free).
-2. Apply to each retailer's programme you want. Each one approves you separately.
-3. In Awin use **Create-a-Feed** for that retailer, choose CSV, and copy the feed URL.
-4. In GitHub go to **Settings, Secrets and variables, Actions, New repository secret**.
-   Name it `AWIN_FEED_1` and paste the URL as the value.
-   Use `AWIN_FEED_2` for a second feed. Never put these URLs in a normal file,
-   because they contain your private key.
-5. Run the workflow again from the **Actions** tab.
+**Prices at other shops.** Each part card compares the same product's price at every shop the site
+reads, and shows "Cheapest of N shops" on the cheapest. More shops means more matches.
+A shop page that keeps failing has its saved prices removed after 7 days, so old prices never show as current.
 
 ## Things to know
 

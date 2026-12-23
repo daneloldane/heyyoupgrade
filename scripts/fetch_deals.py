@@ -33,7 +33,8 @@ from urllib.parse import urlparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USER_AGENT = "HeyYoUpgradeBot/1.0 (UK gaming PC deal finder)"
 KEEP_DAYS = 14      # community posts older than this are dropped
-MAX_DEALS = 600
+MAX_DEALS = 2000
+STALE_DAYS = 7     # a shop page that keeps failing: its last saved prices are dropped after this
 
 # Rough relative performance, RTX 5060 = 100. Indicative only, not benchmarks.
 GPU_PERF = {
@@ -375,6 +376,83 @@ def perf_and_tier(gpu, cpu):
     return round(perf, 1), tier
 
 
+# ---------------------------------------------------------------- matching the same part across shops
+# Each part gets a model key so the page can show every shop's price side by side.
+#   mk  = what kind of part it is (GPU chip + memory, CPU model, RAM kit, PSU size): "RTX 5060 Ti 8GB"
+#   xk  = the exact product, where titles are clear enough to tell (CPUs, and GPUs by brand + range)
+GPU_BRANDS = ("asus", "msi", "gigabyte", "zotac", "palit", "gainward", "pny", "inno3d", "sapphire", "powercolor",
+              "xfx", "asrock", "acer", "sparkle", "yeston", "galax", "kfa2", "biostar")
+GPU_LINES = {"dual", "prime", "tuf", "rog", "strix", "astral", "ventus", "trio", "suprim", "inspire", "shadow", "gaming",
+             "windforce", "max", "eagle", "aorus", "master", "elite", "aero", "twin", "edge", "solid", "amp", "extreme",
+             "trinity", "infinity", "pulse", "nitro", "pure", "reaper", "hellhound", "red", "devil", "challenger", "steel",
+             "legend", "taichi", "phantom", "mercury", "swift", "quicksilver", "ex", "jetstream", "phoenix", "ghost",
+             "gamerock", "sakura", "white", "oc", "verto", "epic", "sff", "lp", "mini", "itx", "ice", "stealth", "expert",
+             "armor", "mech", "spirit", "aqua", "liquid", "waterforce", "arctic", "storm", "x", "xt"}
+
+
+def norm_cpu_full(text):
+    """norm_cpu, plus "Plus" models and Ryzen names written without the 5/7/9 tier ("Ryzen 9800X3D")."""
+    c = norm_cpu(text)
+    if c is None:
+        m = re.search(r"\bryzen\s*(\d)(\d)(\d{2})\s*(x3d|xt|x|f|g|gt)?(?![a-z0-9])", text, re.I)
+        if m:
+            tier = {"9": "9", "8": "7", "7": "7", "6": "5", "5": "5", "4": "5"}.get(m.group(2), "3")
+            c = "Ryzen %s %s%s%s%s" % (tier, m.group(1), m.group(2), m.group(3), (m.group(4) or "").upper())
+    if c and c.startswith("Core Ultra") and re.search(re.escape(c.split()[-1]) + r"\s*plus\b", text, re.I):
+        c += " Plus"
+    return c
+
+
+def model_keys(cat, title):
+    """Returns (mk, label, xk). Any of them can be None when the title is not clear enough."""
+    t = re.sub("[\u2122\u00ae]", "", title or "")
+    low = t.lower()
+    if cat == "cpu":
+        c = norm_cpu_full(t)
+        return (c, c, c) if c else (None, None, None)
+    if cat == "gpu":
+        chip = norm_gpu(t)
+        if not chip:
+            return None, None, None
+        m = re.search(r"\b(\d{1,2})\s?gb\b", low)
+        mk = "%s %sGB" % (chip, m.group(1)) if m else chip
+        brand = next((b for b in GPU_BRANDS if re.search(r"\b%s\b" % b, low)), None)
+        rest = re.sub(r"(for gaming|gaming graphics card|graphics card|edition|pci[- ]?express)", " ", low)
+        rest = rest.replace(chip.lower(), " ")
+        words = set(re.findall(r"[a-z0-9]+", rest))
+        line = sorted(w for w in words if w in GPU_LINES or re.fullmatch(r"[23]x", w))
+        xk = "%s|%s|%s" % (brand, mk, " ".join(line)) if brand and line else None
+        return mk, mk, xk
+    if cat == "memory":
+        kind = re.search(r"\b(ddr[45])\b", low)
+        kit = re.search(r"(\d{1,3})\s?gb\s*\(\s*(\d)\s*x\s*(\d{1,3})\s?gb\s*\)", low) or re.search(r"(\d{1,3})\s?gb\s*(\d)\s*x\s*(\d{1,3})\s?gb", low)
+        speed = re.search(r"\b(\d{4})\s?(?:mhz|mt/s)", low)
+        if not (kind and kit and speed):
+            return None, None, None
+        label = "%sGB (%sx%sGB) %s-%s" % (kit.group(1), kit.group(2), kit.group(3), kind.group(1).upper(), speed.group(1))
+        return label, label, None
+    if cat == "psu":
+        w = re.search(r"\b(\d{3,4})\s?w\b", low)
+        r = re.search(r"\b(bronze|gold|platinum|titanium)\b", low)
+        if not (w and r):
+            return None, None, None
+        label = "%sW %s" % (w.group(1), r.group(1).capitalize())
+        return label, label, None
+    return None, None, None
+
+
+def add_model_keys(d):
+    for k in ("mk", "mkl", "xk"):
+        d.pop(k, None)
+    if d.get("t") != "part":
+        return
+    mk, label, xk = model_keys(d.get("cat"), d.get("title", ""))
+    if mk:
+        d["mk"], d["mkl"] = mk, label
+    if xk:
+        d["xk"] = xk
+
+
 def build_deal(source, key, title, body, url, thread, posted, retailer, extra=None, parts=False):
     kind = classify(title) or (classify(body[:300]) if body else None)
     specs = extract_specs(title)
@@ -490,8 +568,9 @@ def run_awin_csv(src):
         cat = row.get("merchant_category") or row.get("category_name") or ""
         if (row.get("currency") or "GBP").upper() != "GBP":
             continue
-        link = row.get("aw_deep_link") or row.get("merchant_deep_link") or row.get("link") or ""
-        pid = row.get("aw_product_id") or row.get("merchant_product_id") or link or title
+        # Column names differ by network: Awin (aw_deep_link, search_price...) and Webgains (deeplink, price, program_name...)
+        link = row.get("aw_deep_link") or row.get("merchant_deep_link") or row.get("deeplink") or row.get("link") or ""
+        pid = row.get("aw_product_id") or row.get("merchant_product_id") or row.get("product_id") or link or title
         price_text = "£%s" % (row.get("search_price") or row.get("store_price") or row.get("price") or "").replace("£", "")
         img = ""
         for col in ("merchant_image_url", "aw_image_url", "large_image", "alternate_image", "image_url"):
@@ -499,11 +578,11 @@ def run_awin_csv(src):
                 img = row[col].strip()
                 break
         deal = build_deal(src["name"], pid, "%s %s" % (title, price_text), "%s %s" % (cat, desc), link, None, stamp,
-                          src.get("retailer") or row.get("merchant_name") or "", {"img": img or None}, parts=src.get("parts", False))
+                          src.get("retailer") or row.get("merchant_name") or row.get("program_name") or "", {"img": img or None}, parts=src.get("parts", False))
         if not deal:
             continue
         try:
-            rrp = float(row.get("rrp_price") or 0)
+            rrp = float(row.get("rrp_price") or row.get("normal_price") or row.get("rrp") or 0)
         except ValueError:
             rrp = 0
         if rrp > deal["p"]:
@@ -518,8 +597,23 @@ def run_awin_csv(src):
         elif stock in ("0", "false", "no", "out of stock", "out_of_stock"):
             continue
         deal["snapshot"] = True
+        deal["verified"] = iso(stamp)
         deals.append(deal)
-    return deals
+    # One Awin feed can hold many shops (Currys, Scan, Overclockers...). Keep each shop's best
+    # 30 per section, biggest saving first, so no single shop floods a tab.
+    groups = {}
+    for d in deals:
+        groups.setdefault((d["retailer"], d.get("cat") or d["t"]), []).append(d)
+    kept = []
+    for (_shop, _sec), items in groups.items():
+        items.sort(key=lambda d: (-((d.get("was") or d["p"]) - d["p"]) / (d.get("was") or d["p"]), d["p"]))
+        for rank, d in enumerate(items[:FEED_CAP], 1):
+            if d["t"] == "part":
+                d["rank"], d["rank_by"] = rank, "Biggest saving"
+            kept.append(d)
+    INFO[src["name"]] = {"note": "Found %d matching products from %d shops in the feed, kept up to %d per shop and section." % (
+        len(deals), len({g[0] for g in groups}), FEED_CAP)}
+    return kept
 
 
 
@@ -778,6 +872,11 @@ def itemlist_products(node, out):
                 itemlist_products(v, out)
 
 
+# Shops put promos at the top of part lists (bundles, cables, GPU sag brackets). These are
+# not the part the tab is about, so part lists skip them.
+NOT_A_PART = re.compile(r"\b(bundle|combo|cable|extension|adapter|bracket|riser|wireview|anti[-\s]?sag|gift card|warranty)\b", re.I)
+
+
 def run_category_pages(src):
     """Top N products from each retailer's component category page, in the shop's own
     order (Recommended / Most Popular). A page that cannot be read keeps its previous
@@ -813,37 +912,62 @@ def run_category_pages(src):
                     continue
                 if re.search(r"laptop|sodimm|notebook", name, re.I):
                     continue
+                if cat != "deals" and NOT_A_PART.search(name):
+                    continue
                 if link.startswith("/"):
                     u = urlparse(url)
                     link = "%s://%s%s" % (u.scheme, u.netloc, link)
                 img = prod.get("image")
                 img = img[0] if isinstance(img, list) and img else img
                 img = img.get("url") if isinstance(img, dict) else img
-                got.append((name, price, link, img))
+                stock = stock_from(str(offers.get("availability") or ""))
+                got.append((name, price, link, img, stock if stock != "unknown" else "in", _text(prod.get("description"))))
             if not got:
                 raise RuntimeError("no products readable (page may be built by JavaScript)")
             read += 1
-            for rank, (name, price, link, img) in enumerate(got[:top], 1):
+            if cat == "deals":
+                # Complete gaming PCs: read specs from the name and description like any other deal.
+                kept = 0
+                for name, price, link, img, stock, desc in got:
+                    if kept >= top:
+                        break
+                    deal = build_deal(src["name"], link, "%s \u00a3%s" % (name, price), desc[:400], link, None, now(),
+                                      pg.get("retailer") or retailer_from_url(link), {"img": img})
+                    if not deal:
+                        continue
+                    kept += 1
+                    deal["id"] = hashlib.sha1(link.encode()).hexdigest()[:12]
+                    deal["p"] = round(price, 2)
+                    deal["title"] = re.sub(r"\s+", " ", name).strip()
+                    deal["was"] = PREV.get(deal["id"], {}).get("was")
+                    deal.update(stock=stock, snapshot=True, page=url, verified=iso(now()))
+                    deals.append(deal)
+                continue
+            for rank, (name, price, link, img, stock, _desc) in enumerate(got[:top], 1):
                 did = hashlib.sha1(link.encode()).hexdigest()[:12]
                 prior = PREV.get(did, {})
                 deals.append({
                     "id": did, "source": src["name"], "retailer": pg.get("retailer") or retailer_from_url(link) or "Unknown retailer",
                     "url": link, "thread": None, "t": "part", "cat": cat, "title": re.sub(r"\s+", " ", name).strip(),
                     "cpu": None, "gpu": None, "ram": None, "sto": None, "p": round(price, 2), "was": prior.get("was"),
-                    "del": None, "stock": "in", "fin": None, "posted": iso(now()), "perf": None, "tier": None,
+                    "del": None, "stock": stock, "fin": None, "posted": iso(now()), "perf": None, "tier": None,
                     "img": img or prior.get("img"), "note": "", "snapshot": True,
                     "rank": rank, "rank_by": pg.get("rank_by") or "Recommended", "page": url, "verified": iso(now()),
                 })
         except Exception as exc:
-            problems.append("%s %s (%s)" % (host_of(url), cat, str(exc)[:45]))
+            problems.append((host_of(url), cat, str(exc)[:45]))
             deals.extend(d for d in PREV.values() if d.get("source") == src["name"] and d.get("page") == url)
         finally:
             if n < len(pages) - 1:
                 time.sleep(1.5)
+    by_host = {}
+    for host, cat, err in problems:
+        by_host.setdefault(host, [err, []])[1].append(cat)
+    summary = "; ".join("%s %s (%s)" % (h, ", ".join(c), e) for h, (e, c) in by_host.items())
     if pages and not read:
-        INFO[src["name"]] = {"note": "No page could be read yet. Showing the last saved lists. Problems: %s." % "; ".join(problems[:3])}
+        INFO[src["name"]] = {"note": "No page could be read yet. Showing the last saved lists for up to %d days. Problems: %s." % (STALE_DAYS, summary)}
     else:
-        INFO[src["name"]] = {"note": "Read %d of %d category pages.%s" % (read, len(pages), (" Could not read: %s." % "; ".join(problems[:4])) if problems else "")}
+        INFO[src["name"]] = {"note": "Read %d of %d category pages.%s" % (read, len(pages), (" Could not read: %s. Their last saved prices stay for up to %d days." % (summary, STALE_DAYS)) if problems else "")}
     return deals
 
 
@@ -1352,6 +1476,8 @@ def main():
 
     for d in fetched:
         prior = old.get(d["id"])
+        if not d.get("verified") and d is not prior:
+            d["verified"] = iso(stamp)   # freshly read this run (saved copies kept from a failed page are the same object as prior)
         if prior:
             d["first_seen"] = prior.get("first_seen") or prior.get("posted")
             if prior["p"] > d["p"]:
@@ -1370,11 +1496,16 @@ def main():
             d["first_seen"] = iso(stamp)
         merged[d["id"]] = d
 
+    stale_cut = stamp - timedelta(days=STALE_DAYS)
+    for k in [k for k, d in merged.items() if d.get("snapshot") and (parse_date(d.get("verified") or d.get("first_seen") or d.get("posted")) or stamp) < stale_cut]:
+        del merged[k]
+
     today = stamp.strftime("%Y-%m-%d")
     keep_from = (stamp - timedelta(days=90)).strftime("%Y-%m-%d")
     fetched_ids = {f["id"] for f in fetched}
     for d in merged.values():
         ensure_perf(d)
+        add_model_keys(d)
         hist = [list(x) for x in (old.get(d["id"], {}).get("ph") or d.get("ph") or []) if x[0] >= keep_from]
         if d["id"] in fetched_ids or not hist:
             last = hist[-1] if hist else None

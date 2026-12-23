@@ -377,6 +377,18 @@ details.phist summary::-webkit-details-marker { display: none; }
 details.phist summary::before { content: "\25B8"; font-size: 11px; transition: transform .15s; }
 details.phist[open] summary::before { transform: rotate(90deg); }
 .phbody { margin-top: 8px; }
+.cmpline { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.cmpline b { color: var(--good); }
+.cmpline a { color: var(--accent); font-weight: 600; }
+.cmptab { width: 100%; min-width: 0; max-width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+.cmptab td { overflow-wrap: anywhere; }
+.cmptab th { width: auto; letter-spacing: 0; text-transform: none; text-align: left; font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--muted); padding: 8px 6px 4px; border-bottom: 1px solid var(--line); }
+.cmptab td { padding: 6px; font-size: 13px; border-bottom: 1px dashed var(--line); vertical-align: top; }
+.cmptab td.cp { white-space: nowrap; font-weight: 700; text-align: right; }
+.cmptab td.cv { white-space: nowrap; text-align: right; }
+.cmptab td.ct { color: var(--muted); font-size: 12px; }
+.cmptab tr.me td { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.cmptab tr.low td.cp { color: var(--good); }
 .phsvg { width: 100%; height: auto; display: block; max-width: 620px; }
 .phsvg .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
 .phsvg .area { fill: color-mix(in srgb, var(--accent) 14%, transparent); }
@@ -824,7 +836,7 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
   }
 
   function recentDrop(d) { return d.dropped_at && Date.now() - Date.parse(d.dropped_at) < 48 * 36e5; }
-  function isHot(d) { return d.save >= 15 || recentDrop(d) || histLabel(d) === "30-day low"; }
+  function isHot(d) { return d.save >= 15 || recentDrop(d) || histLabel(d) === "30-day low" || d.gapPct >= 10; }
 
   function sortList(out, s) {
     out = out.slice();
@@ -882,6 +894,66 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     return '<span class="pill">Check stock</span>';
   }
 
+  /* Same part at other shops. The fetcher gives each part a model key: xk = the exact product,
+     mk = the same kind of part (GPU chip and memory, CPU model, RAM kit, PSU size). Prices not
+     re-checked in the last 48 hours are left out so an old price never "wins". */
+  var GX = {}, GM = {};
+  function freshPrice(d) { var vt = Date.parse(d.verified || d.first_seen || d.posted) || 0; return Date.now() - vt < 48 * 36e5; }
+  function buildGroups() {
+    GX = {}; GM = {};
+    DEALS.forEach(function (d) {
+      if (!isPart(d) || d.stock === "out" || !freshPrice(d)) return;
+      if (d.xk) (GX[d.xk] = GX[d.xk] || []).push(d);
+      if (d.mk) (GM[d.mk] = GM[d.mk] || []).push(d);
+    });
+    [GX, GM].forEach(function (g) { Object.keys(g).forEach(function (k) { g[k].sort(function (a, b) { return a.p - b.p; }); }); });
+    DEALS.forEach(function (d) { delete d.gapPct; });
+    Object.keys(GX).forEach(function (k) {
+      var g = GX[k], c = g[0], next = g.filter(function (x) { return x.retailer !== c.retailer; })[0];
+      if (next) c.gapPct = Math.round((next.p - c.p) / next.p * 100);
+    });
+  }
+  function shopCount(list) { var r = {}; list.forEach(function (x) { r[x.retailer] = 1; }); return Object.keys(r).length; }
+  function cmpInfo(d) {
+    if (!isPart(d)) return null;
+    var same = d.xk && GX[d.xk] && shopCount(GX[d.xk]) > 1 ? GX[d.xk] : null;
+    var kind = d.mk && GM[d.mk] && shopCount(GM[d.mk]) > 1 ? GM[d.mk] : null;
+    if (!same && !kind) return null;
+    var info = { same: same, kind: kind, pill: "", line: "" };
+    if (same) {
+      var others = same.filter(function (x) { return x.retailer !== d.retailer; });
+      var best = others[0];
+      if (d.p <= best.p) {
+        info.pill = '<span class="pill good">Cheapest of ' + shopCount(same) + " shops</span>";
+        var gap = best.p - d.p;
+        if (gap >= 1) info.line = "<b>" + gbp(+gap.toFixed(2)) + " (" + Math.round(gap / best.p * 100) + "%) cheaper</b> than any other UK shop we track for this exact product.";
+      } else {
+        info.line = "Same product is <b>" + gbp(+(d.p - best.p).toFixed(2)) + " cheaper</b> at " + '<a href="' + esc(safeUrl(best.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(best.retailer) + "</a> (" + gbp(best.p) + ").";
+      }
+    } else if (kind[0].id === d.id) {
+      info.pill = '<span class="pill good">Cheapest ' + esc(d.mkl || d.mk) + "</span>";
+    }
+    return info;
+  }
+  function cmpTableHTML(d, info) {
+    var seen = {}, rows = [];
+    function add(list, label) {
+      list.forEach(function (x) { if (!seen[x.id]) { seen[x.id] = 1; rows.push([x, label]); } });
+    }
+    if (info.same) add(info.same, "Same product");
+    if (info.kind) add(info.kind.slice(0, 12), "Similar: " + (d.mkl || d.mk));
+    var low = rows.reduce(function (a, r) { return Math.min(a, r[0].p); }, Infinity), last = "";
+    var body = rows.map(function (r) {
+      var x = r[0], head = r[1] !== last ? '<tr><th colspan="3">' + esc(r[1]) + "</th></tr>" : "";
+      last = r[1];
+      return head + '<tr class="' + (x.id === d.id ? "me" : "") + (x.p === low ? " low" : "") + '"><td><strong>' + esc(x.retailer) + '</strong><div class="ct">' + esc(x.title.slice(0, 80)) + "</div></td>" +
+        '<td class="cp">' + gbp(x.p) + '</td><td class="cv">' + (x.id === d.id ? "This one" : '<a href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener noreferrer">View</a>') + "</td></tr>";
+    }).join("");
+    var n = rows.length - 1;
+    return '<details class="phist" data-ph="c:' + esc(d.id) + '"' + (state.open["c:" + d.id] ? " open" : "") + "><summary>Prices at other shops (" + n + ")</summary>" +
+      '<table class="cmptab"><colgroup><col><col style="width:86px"><col style="width:64px"></colgroup>' + body + "</table></details>";
+  }
+
   function dealHTML(d, bestId) {
     var r = retailerInfo(d.retailer, d.url), v = state.votes[d.id] || 0, h = heatOf(d);
     var specs = [["CPU", d.cpu], ["GPU", d.gpu || (d.t === "bundle" ? "Not included" : null)], ["RAM", d.ram], ["Storage", d.sto || (d.t === "bundle" ? "Not included" : null)]]
@@ -905,10 +977,11 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     var rankPill = part && d.rank ? '<span class="pill rank">#' + d.rank + (d.rank_by ? " " + esc(d.rank_by) : "") + "</span>" : "";
     var commPill = part && !d.rank ? '<span class="pill">Community deal</span>' : "";
     var secPill = state.tab === "basket" || searching() ? '<span class="pill type">' + esc(tabOf(secOf(d)).t) + "</span>" : "";
+    var cx = cmpInfo(d);
     return '<article class="deal' + (part ? " part" : "") + (img ? "" : " noimg") + (pinned ? " pinned" : "") + '" data-id="' + esc(d.id) + '">' + pic +
       '<div class="main"><button type="button" class="pinbtn" data-act="pin" aria-pressed="' + pinned + '" aria-label="' + (pinned ? "Remove from Bundle Basket" : "Pin to top and add to Bundle Basket") + '" title="' + (pinned ? "Unpin" : "Pin and add to Bundle Basket") + '">' + PIN + '</button><div class="meta">' + (pinned ? '<span class="pill pin">Pinned</span>' : "") + fresh + drop + '<span class="pill type">' + (d.t === "bundle" ? "Parts bundle" : part ? "Component" : "Pre-built") + '</span>' +
-      '<strong>' + esc(d.retailer) + '</strong>' + stale + hotPill + histPill + rankPill + commPill + secPill + (part ? "" : '<span>' + agoMs(Date.now() - d.ts) + '</span>') + stockPill(d.stock) + (d.fin ? '<span class="pill">Finance</span>' : "") + '</div>' +
-      '<h2>' + esc(d.title) + '</h2>' + (part ? "" : '<dl class="specs">' + specs + '</dl>') + (d.note ? '<div class="note">' + esc(d.note) + '</div>' : "") +
+      '<strong>' + esc(d.retailer) + '</strong>' + stale + (cx ? cx.pill : "") + hotPill + histPill + rankPill + commPill + secPill + (part ? "" : '<span>' + agoMs(Date.now() - d.ts) + '</span>') + stockPill(d.stock) + (d.fin ? '<span class="pill">Finance</span>' : "") + '</div>' +
+      '<h2>' + esc(d.title) + '</h2>' + (part ? "" : '<dl class="specs">' + specs + '</dl>') + (d.note ? '<div class="note">' + esc(d.note) + '</div>' : "") + (cx && cx.line ? '<div class="cmpline">' + cx.line + "</div>" : "") + (cx ? cmpTableHTML(d, cx) : "") +
       '<details class="phist" data-ph="' + esc(d.id) + '"' + (state.open[d.id] ? " open" : "") + '><summary>Price history</summary><div class="phbody">' + phChartHTML(d) + '</div></details></div>' +
       '<div class="buy"><div><div class="price">' + gbp(d.p) + '</div>' + was + '<div class="total">' + delv + '</div>' + score + '</div>' +
       '<div class="actions"><a class="cta" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">View at ' + esc(d.retailer) + '</a>' +
@@ -1136,6 +1209,7 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     fresh.forEach(function (d) { state.newIds[d.id] = 1; });
     notifyDrops(fresh.concat(drops));
     DEALS = list;
+    buildGroups();
     renderAll();
     if (fresh.length && !META.sample) showNewBar(fresh.length);
   }
