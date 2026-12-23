@@ -237,7 +237,7 @@
       "name": "Top 10 by category",
       "type": "category_pages",
       "enabled": true,
-      "top": 10,
+      "top": 100,
       "pages": [
         {
           "url": "https://box.co.uk/graphic-cards",
@@ -285,49 +285,73 @@
           "url": "https://www.overclockers.co.uk/pc-components/graphics-cards",
           "cat": "gpu",
           "retailer": "Overclockers",
-          "rank_by": "Featured"
+          "rank_by": "Featured",
+          "all_pages": true,
+          "page_param": "page",
+          "max_pages": 30
         },
         {
           "url": "https://www.overclockers.co.uk/pc-components/processors",
           "cat": "cpu",
           "retailer": "Overclockers",
-          "rank_by": "Featured"
+          "rank_by": "Featured",
+          "all_pages": true,
+          "page_param": "page",
+          "max_pages": 30
         },
         {
           "url": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
           "cat": "memory",
           "retailer": "Overclockers",
-          "rank_by": "Featured"
+          "rank_by": "Featured",
+          "all_pages": true,
+          "page_param": "page",
+          "max_pages": 30
         },
         {
           "url": "https://www.overclockers.co.uk/pc-components/motherboards",
           "cat": "motherboard",
           "retailer": "Overclockers",
-          "rank_by": "Featured"
+          "rank_by": "Featured",
+          "all_pages": true,
+          "page_param": "page",
+          "max_pages": 30
         },
         {
           "url": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
           "cat": "psu",
           "retailer": "Overclockers",
-          "rank_by": "Featured"
+          "rank_by": "Featured",
+          "all_pages": true,
+          "page_param": "page",
+          "max_pages": 30
         },
         {
           "url": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
           "cat": "case",
           "retailer": "Overclockers",
-          "rank_by": "Featured"
+          "rank_by": "Featured",
+          "all_pages": true,
+          "page_param": "page",
+          "max_pages": 30
         },
         {
           "url": "https://www.overclockers.co.uk/air-cooling/coolers",
           "cat": "cooling",
           "retailer": "Overclockers",
-          "rank_by": "Featured"
+          "rank_by": "Featured",
+          "all_pages": true,
+          "page_param": "page",
+          "max_pages": 30
         },
         {
           "url": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
           "cat": "deals",
           "retailer": "Overclockers",
-          "rank_by": "Featured"
+          "rank_by": "Featured",
+          "all_pages": true,
+          "page_param": "page",
+          "max_pages": 30
         },
         {
           "url": "https://box.co.uk/gaming-pcs",
@@ -341,7 +365,9 @@
           "retailer": "Wired2Fire",
           "rank_by": "Shop order"
         }
-      ]
+      ],
+      "deep_every_minutes": 120,
+      "note": "Page 1 of each category is read every run. Pages with all_pages are read to the end every deep_every_minutes."
     },
     {
       "name": "r/buildapcsalesuk (official API)",
@@ -410,7 +436,8 @@
       "enabled": true,
       "parts": true,
       "note": "One Awin feed can hold every shop you joined (Currys, Scan, Overclockers, CCL, Laptops Direct...). Paste its address into the GitHub secret named in url_env.",
-      "hourly": true
+      "hourly": true,
+      "cap": 5000
     },
     {
       "name": "Awin feed 2",
@@ -420,7 +447,8 @@
       "enabled": true,
       "parts": true,
       "note": "One Awin feed can hold every shop you joined (Currys, Scan, Overclockers, CCL, Laptops Direct...). Paste its address into the GitHub secret named in url_env.",
-      "hourly": true
+      "hourly": true,
+      "cap": 5000
     },
     {
       "name": "Webgains feed",
@@ -430,7 +458,8 @@
       "parts": true,
       "enabled": true,
       "note": "Ebuyer's affiliate programme is on Webgains. Paste the Webgains CSV feed link into the WEBGAINS_FEED secret.",
-      "hourly": true
+      "hourly": true,
+      "cap": 5000
     },
     {
       "name": "Scan DIY bundles",
@@ -451,7 +480,7 @@
       "type": "woocommerce",
       "enabled": true,
       "hourly": true,
-      "top": 10,
+      "top": 2000,
       "note": "Shops on WooCommerce publish products at /wp-json/wc/store/v1/products. Add a shop with its base address and category slugs.",
       "shops": [
         {
@@ -492,7 +521,8 @@
             }
           ]
         }
-      ]
+      ],
+      "max_pages": 10
     },
     {
       "name": "Retailer feeds",

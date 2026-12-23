@@ -9,10 +9,11 @@ in your web browser. It takes about 15 minutes.
 | File | What it does |
 | --- | --- |
 | `index.html` | The website |
-| `deals.json` | The list of deals the website shows. The fetcher rewrites it |
+| `deals.json` | Starting copy of the deals list. The live copy (with price history) is kept in GitHub's Actions cache and on the site, not committed every run |
 | `sources.json` | Where the fetcher looks for deals. You can edit it |
 | `scripts/fetch_deals.py` | The fetcher |
 | `update.yml` | The schedule that runs the fetcher every 10 minutes |
+| `scripts/pick_state.py` | Starts each run from the newest saved prices (cache, live site, or repository copy) |
 
 ## Step 1: Make a free GitHub account
 
@@ -79,6 +80,17 @@ Open the site and scroll to **Where prices come from**. Each source shows
 **Working**, **Failing** or **Not set up**, with the reason. A green "Live" bar at
 the top means real deals are loaded. A yellow "Example listings" bar means no real
 deals have been found yet.
+
+## Full catalogues
+
+The site reads every product it can from each shop, not just a top 10:
+- **Overclockers:** every page of each category (`"all_pages": true` in `sources.json`). Page 1 is read every run;
+  the deeper pages every 2 hours (`deep_every_minutes`), so the shop is not hit with hundreds of requests every 10 minutes.
+- **Box:** the 24 products its category pages carry. The rest load by script from an address Box asks bots not to use,
+  so the full Box range will come through its Awin feed once Box approves you.
+- **Awin and Webgains feeds, WooCommerce shops:** everything relevant in the feed or catalogue.
+
+Each tab shows 40 at a time with a **Show more** button, plus model buttons (RTX 5070, RX 9070 XT...) to narrow the list.
 
 ## Sections and Bundle Basket
 

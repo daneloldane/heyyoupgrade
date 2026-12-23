@@ -389,6 +389,12 @@ details.phist summary::before { content: "\25B8"; font-size: 11px; transition: t
 details.phist[open] summary::before { transform: rotate(90deg); }
 .phbody { margin-top: 8px; }
 .cmpline { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.more { display: block; width: 100%; margin: 14px 0 4px; padding: 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--surface); color: var(--accent); font-weight: 700; font-size: 15px; cursor: pointer; }
+.more:hover { background: var(--accent); color: var(--accent-ink); }
+.mkchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.mkchips button { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.mkchips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.mkchips button span { opacity: .7; margin-left: 4px; }
 .cmpline b { color: var(--good); }
 .cmpline a { color: var(--accent); font-weight: 600; }
 .cmptab { width: 100%; min-width: 0; max-width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
@@ -638,7 +644,7 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
   var META = { deals: [], sources: [], sample: false, updated: null };
   var DEALS = [];
   var known = {};
-  var state = { open: {}, tab: "deals", type: "all", budget: 3000, maxP: null, minScore: 0, tier: "any", inStock: false, fin: false, q: "", sort: "new", rs: {}, cmp: [], votes: {}, newIds: {} };
+  var state = { limit: 40, limitKey: "", mk: "", open: {}, tab: "deals", type: "all", budget: 3000, maxP: null, minScore: 0, tier: "any", inStock: false, fin: false, q: "", sort: "new", rs: {}, cmp: [], votes: {}, newIds: {} };
   try { state.votes = JSON.parse(localStorage.getItem("rigdeals-votes") || "{}") || {}; } catch (e) { state.votes = {}; }
   state.pins = {};
   try { (JSON.parse(localStorage.getItem("heyyoupgrade-pins") || "[]") || []).forEach(function (id) { state.pins[id] = 1; }); } catch (e) {}
@@ -761,13 +767,22 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     return out;
   }
   function searching() { return state.q.trim().length > 0; }
+  function mkChipsHTML() {
+    var counts = {};
+    DEALS.forEach(function (d) { if (d.mk && inTab(d)) counts[d.mk] = (counts[d.mk] || 0) + 1; });
+    var top = Object.keys(counts).filter(function (k) { return counts[k] > 1; }).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); }).slice(0, 14);
+    if (!top.length) return "";
+    if (state.mk && top.indexOf(state.mk) < 0) top.unshift(state.mk);
+    return '<div class="mkchips" role="group" aria-label="Filter by model"><button type="button" data-mk="" aria-pressed="' + (!state.mk) + '">All</button>' +
+      top.map(function (k) { return '<button type="button" data-mk="' + esc(k) + '" aria-pressed="' + (state.mk === k) + '">' + esc(k) + "<span>" + (counts[k] || 0) + "</span></button>"; }).join("") + "</div>";
+  }
   function renderTabHead() {
     var t = tabOf(state.tab), note = t.note, title = t.t;
     if (searching()) { title = "Search results"; note = "Matches for “" + state.q.trim() + "” across every section."; }
     else if (state.tab === "deals") title = "";
     else if (!note) {
       var rs = rankSources(state.tab);
-      note = "Each shop's own top 10 for this part, in the order that shop lists it" + (rs.length ? " (" + rs.join(", ") + ")" : "") + ". That is popularity, not a guaranteed bargain, so check the price and saving before you buy.";
+      note = "Every listing we can read from UK shops, with the same part's price at other shops shown on each card. Shop ranking follows each shop's own order" + (rs.length ? " (" + rs.join(", ") + ")" : "") + ". Pick a model below to narrow it down.";
     }
     $("tabhead").innerHTML = title ? "<h1>" + esc(title) + "</h1><p>" + esc(note) + "</p>" : "";
   }
@@ -786,7 +801,7 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     var k = (location.hash || "").replace("#", "");
     state.tab = PAGES.indexOf(k) >= 0 ? k : tabOf(k).k === k ? k : "deals";
     state.sort = state.tab === "retailers" || state.tab === "about" ? "save" : "";
-    state.maxP = null; state.minScore = 0; state.rs = {}; state.type = "all"; state.tier = "any"; state.inStock = false; state.fin = false;
+    state.maxP = null; state.minScore = 0; state.rs = {}; state.type = "all"; state.tier = "any"; state.inStock = false; state.fin = false; state.mk = "";
     if (PAGES.indexOf(state.tab) < 0) ensureSort();
     renderAll2();
     window.scrollTo(0, 0);
@@ -879,7 +894,7 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     out = out.slice();
     out.sort(function (a, b) {
       if (s === "new") return b.ts - a.ts;
-      if (s === "rank") return (a.rank || 99) - (b.rank || 99) || a.retailer.localeCompare(b.retailer) || a.total - b.total;
+      if (s === "rank") return (a.rank || 1e6) - (b.rank || 1e6) || a.retailer.localeCompare(b.retailer) || a.total - b.total;
       if (s === "group") return tabIdx(secOf(a)) - tabIdx(secOf(b)) || a.total - b.total;
       if (s === "low") return a.total - b.total;
       if (s === "save") return b.save - a.save || a.total - b.total;
@@ -914,6 +929,7 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
       if (state.minScore > 0 && (d.vs == null || d.vs < state.minScore)) return false;
       if (state.inStock && d.stock !== "in") return false;
       if (deals && state.fin && !d.fin) return false;
+      if (state.mk && d.mk !== state.mk) return false;
       return true;
     });
     list = sortList(list, state.sort);
@@ -1011,8 +1027,8 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     var pic = img ? '<div class="pic"><img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.deal\').classList.add(\'noimg\');this.parentNode.remove()"></div>' : "";
     var thread = d.thread ? ' <a class="disc" href="' + esc(safeUrl(d.thread)) + '" target="_blank" rel="noopener noreferrer">Discussion</a>' : "";
     var pinned = !!state.pins[d.id];
-    var rankPill = part && d.rank ? '<span class="pill rank">#' + d.rank + (d.rank_by ? " " + esc(d.rank_by) : "") + "</span>" : "";
-    var commPill = part && !d.rank ? '<span class="pill">Community deal</span>' : "";
+    var rankPill = part && d.rank && d.rank <= 10 ? '<span class="pill rank">#' + d.rank + (d.rank_by ? " " + esc(d.rank_by) : "") + "</span>" : "";
+    var commPill = part && d.thread ? '<span class="pill">Community deal</span>' : "";
     var secPill = state.tab === "basket" || searching() ? '<span class="pill type">' + esc(tabOf(secOf(d)).t) + "</span>" : "";
     var cx = cmpInfo(d);
     return '<article class="deal' + (part ? " part" : "") + (img ? "" : " noimg") + (pinned ? " pinned" : "") + '" data-id="' + esc(d.id) + '">' + pic +
@@ -1058,12 +1074,17 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     var count = basket ? list.length + " item" + (list.length === 1 ? "" : "s") + " in your basket" : list.length + (searching() ? " result" : " " + unit) + (list.length === 1 ? "" : "s") + (np ? ", " + np + " pinned" : "");
     var emptyMsg = searching() ? "Nothing matches that search." : basket ? "Your Bundle Basket is empty. Press the pumpkin on any deal or part to add it here." :
       DEALS.some(function (d) { return inTab(d); }) ? "Nothing matches these filters. Try raising the price or lowering the value score." : "Nothing here yet. The fetcher fills each section on its next run.";
+    if (!basket && !searching() && state.tab !== "deals") html += mkChipsHTML();
     html += '<div class="bar"><div class="count">' + esc(count) + "</div>" + sortSelect(searching() ? "search" : state.tab) + "</div>";
     if (basket && list.length) {
       var tot = list.reduce(function (a, d) { return a + d.p; }, 0);
       html += '<div class="basket-bar"><span>Total of everything here at listed prices: <b>' + gbp(tot) + '</b><br><small>Delivery not included. If you pinned the same part from two shops, only buy one.</small></span><button type="button" id="clearBasket">Clear basket</button></div>';
     }
-    html += '<div class="feed">' + (list.length ? list.map(function (d) { return dealHTML(d, bestId); }).join("") : '<div class="empty">' + emptyMsg + "</div>") + "</div>";
+    var key = [state.tab, state.q, state.sort, state.maxP, state.minScore, JSON.stringify(state.rs), state.type, state.tier, state.inStock, state.fin, state.mk].join("|");
+    if (key !== state.limitKey) { state.limitKey = key; state.limit = 40; }
+    var shown = list.slice(0, state.limit), left = list.length - shown.length;
+    html += '<div class="feed">' + (list.length ? shown.map(function (d) { return dealHTML(d, bestId); }).join("") : '<div class="empty">' + emptyMsg + "</div>") + "</div>";
+    if (left > 0) html += '<button type="button" class="more" data-more>Show ' + Math.min(40, left) + " more (" + left.toLocaleString("en-GB") + " left)</button>";
     view.innerHTML = html;
     renderTray();
     renderNav();
@@ -1361,6 +1382,10 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
   }, true);
   $("q").addEventListener("input", function (e) { state.q = e.target.value; ensureSort(); if (searching()) state.sort = "save"; renderAll2(); });
   document.addEventListener("click", function (e) {
+    var more = e.target.closest("[data-more]");
+    if (more) { state.limit += 40; var y = window.scrollY; renderFeed(); window.scrollTo(0, y); return; }
+    var mk = e.target.closest("[data-mk]");
+    if (mk) { state.mk = mk.getAttribute("data-mk"); renderFeed(); return; }
     var j = e.target.closest("[data-jump]");
     if (j) { e.preventDefault(); var t = document.getElementById(j.getAttribute("data-jump")); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
   });

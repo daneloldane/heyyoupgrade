@@ -33,7 +33,7 @@ from urllib.parse import urlparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USER_AGENT = "HeyYoUpgradeBot/1.0 (UK gaming PC deal finder)"
 KEEP_DAYS = 14      # community posts older than this are dropped
-MAX_DEALS = 2000
+MAX_DEALS = 30000
 STALE_DAYS = 7     # a shop page that keeps failing: its last saved prices are dropped after this
 
 # Rough relative performance, RTX 5060 = 100. Indicative only, not benchmarks.
@@ -632,18 +632,16 @@ def run_awin_csv(src):
     kept = []
     for (_shop, _sec), items in groups.items():
         items.sort(key=lambda d: (0 if model_keys(d.get("cat"), d["title"])[0] else 1, d["p"]))
-        for rank, d in enumerate(items[:FEED_CAP], 1):
-            if d["t"] == "part":
-                d["rank"], d["rank_by"] = rank, "Shop feed"
-            kept.append(d)
-    INFO[src["name"]] = {"note": "Found %d matching products from %d shops in the feed, kept up to %d per shop and section." % (
-        len(deals), len({g[0] for g in groups}), FEED_CAP)}
+        cap = int(src.get("cap", 5000))
+        kept.extend(items[:cap])
+    INFO[src["name"]] = {"note": "Found %d matching products from %d shops in the feed." % (len(deals), len({g[0] for g in groups}))}
     return kept
 
 
 
 # ---------------------------------------------------------------- tracked product pages
 PREV = {}
+PREV_STATUS = {}
 ROBOTS = {}
 
 
@@ -902,83 +900,113 @@ def itemlist_products(node, out):
 NOT_A_PART = re.compile(r"\b(bundle|combo|cable|extension|adapter|bracket|riser|wireview|anti[-\s]?sag|gift card|warranty)\b", re.I)
 
 
+def listing_products(html, url, cat):
+    """Products from a shop's listing page (schema.org ItemList / Product markup), in page order."""
+    found = []
+    for raw in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html, flags=re.S | re.I):
+        try:
+            itemlist_products(json.loads(raw.strip()), found)
+        except ValueError:
+            continue
+    got = []
+    for prod in found:
+        offers = prod.get("offers") or {}
+        if isinstance(offers, list):
+            offers = offers[0] if offers else {}
+        price = to_price(offers.get("price") or offers.get("lowPrice"))
+        link = prod.get("url") or offers.get("url")
+        name = prod.get("name") or ""
+        if not (price and link and name):
+            continue
+        if (offers.get("priceCurrency") or "GBP").upper() != "GBP":
+            continue
+        if re.search(r"OutOfStock|Discontinued", str(offers.get("availability") or "")):
+            continue
+        if re.search(r"laptop|sodimm|notebook", name, re.I):
+            continue
+        if cat != "deals" and NOT_A_PART.search(name):
+            continue
+        if link.startswith("/"):
+            u = urlparse(url)
+            link = "%s://%s%s" % (u.scheme, u.netloc, link)
+        img = prod.get("image")
+        img = img[0] if isinstance(img, list) and img else img
+        img = img.get("url") if isinstance(img, dict) else img
+        stock = stock_from(str(offers.get("availability") or ""))
+        got.append((name, price, link, img, stock if stock != "unknown" else "in", _text(prod.get("description"))))
+    return got
+
+
+def page_n_url(url, n, param):
+    return "%s%s%s=%d" % (url, "&" if "?" in url else "?", param, n)
+
+
 def run_category_pages(src):
-    """Top N products from each retailer's component category page, in the shop's own
-    order (Recommended / Most Popular). A page that cannot be read keeps its previous
-    results, so a tab never goes empty because one shop had a bad minute."""
-    top = int(src.get("top", 10))
-    deals, problems, read = [], [], 0
+    """Every product from each retailer's category pages, in the shop's own order.
+    Page 1 of each category is read on every run. Pages marked "all_pages" are also read
+    page by page to the end, every "deep_every_minutes" (so a full crawl is polite); between
+    full crawls the deeper pages keep their last saved results. A page that cannot be read
+    keeps its previous results, so a tab never goes empty because one shop had a bad minute."""
+    top = int(src.get("top", 100))
+    deep_every = int(src.get("deep_every_minutes", 120))
+    last_deep = parse_date(PREV_STATUS.get(src["name"], {}).get("deep_checked"))
+    deep_due = not last_deep or now() - last_deep >= timedelta(minutes=deep_every)
+    deals, problems, read, extra_pages = [], [], 0, 0
     pages = src.get("pages", [])
     for n, pg in enumerate(pages):
         url, cat = pg["url"], pg["cat"]
+        retailer = pg.get("retailer")
         try:
             if not robots_allows(url):
                 raise RuntimeError("robots.txt")
-            html = fetch(url).decode("utf-8", errors="replace")
-            found = []
-            for raw in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html, flags=re.S | re.I):
-                try:
-                    itemlist_products(json.loads(raw.strip()), found)
-                except ValueError:
-                    continue
-            got = []
-            for prod in found:
-                offers = prod.get("offers") or {}
-                if isinstance(offers, list):
-                    offers = offers[0] if offers else {}
-                price = to_price(offers.get("price") or offers.get("lowPrice"))
-                link = prod.get("url") or offers.get("url")
-                name = prod.get("name") or ""
-                if not (price and link and name):
-                    continue
-                if (offers.get("priceCurrency") or "GBP").upper() != "GBP":
-                    continue
-                if re.search(r"OutOfStock|Discontinued", str(offers.get("availability") or "")):
-                    continue
-                if re.search(r"laptop|sodimm|notebook", name, re.I):
-                    continue
-                if cat != "deals" and NOT_A_PART.search(name):
-                    continue
-                if link.startswith("/"):
-                    u = urlparse(url)
-                    link = "%s://%s%s" % (u.scheme, u.netloc, link)
-                img = prod.get("image")
-                img = img[0] if isinstance(img, list) and img else img
-                img = img.get("url") if isinstance(img, dict) else img
-                stock = stock_from(str(offers.get("availability") or ""))
-                got.append((name, price, link, img, stock if stock != "unknown" else "in", _text(prod.get("description"))))
+            got = listing_products(fetch(url).decode("utf-8", errors="replace"), url, cat)
             if not got:
                 raise RuntimeError("no products readable (page may be built by JavaScript)")
             read += 1
-            if cat == "deals":
-                # Complete gaming PCs: read specs from the name and description like any other deal.
-                kept = 0
-                for name, price, link, img, stock, desc in got:
-                    if kept >= top:
-                        break
-                    deal = build_deal(src["name"], link, "%s \u00a3%s" % (name, price), desc[:400], link, None, now(),
-                                      pg.get("retailer") or retailer_from_url(link), {"img": img})
-                    if not deal:
-                        continue
-                    kept += 1
-                    deal["id"] = hashlib.sha1(link.encode()).hexdigest()[:12]
-                    deal["p"] = round(price, 2)
-                    deal["title"] = re.sub(r"\s+", " ", name).strip()
-                    deal["was"] = PREV.get(deal["id"], {}).get("was")
-                    deal.update(stock=stock, snapshot=True, page=url, verified=iso(now()))
-                    deals.append(deal)
-                continue
-            for rank, (name, price, link, img, stock, _desc) in enumerate(got[:top], 1):
+            got = got[:top]
+            seen = {g[2] for g in got}
+            carried = []
+            if pg.get("all_pages"):
+                if deep_due:
+                    for pn in range(2, int(pg.get("max_pages", 30)) + 1):
+                        purl = page_n_url(url, pn, pg.get("page_param", "page"))
+                        if not robots_allows(purl):
+                            break
+                        time.sleep(1.5)
+                        try:
+                            more = listing_products(fetch(purl).decode("utf-8", errors="replace"), url, cat)
+                        except Exception:
+                            break
+                        new = [g for g in more if g[2] not in seen]
+                        extra_pages += 1
+                        if not new:
+                            break
+                        seen.update(g[2] for g in new)
+                        got.extend(new)
+                else:
+                    ids = {hashlib.sha1(g[2].encode()).hexdigest()[:12] for g in got}
+                    carried = [d for d in PREV.values() if d.get("source") == src["name"] and d.get("page") == url
+                               and d.get("deep") and d["id"] not in ids]
+            for rank, (name, price, link, img, stock, desc) in enumerate(got, 1):
                 did = hashlib.sha1(link.encode()).hexdigest()[:12]
                 prior = PREV.get(did, {})
-                deals.append({
-                    "id": did, "source": src["name"], "retailer": pg.get("retailer") or retailer_from_url(link) or "Unknown retailer",
-                    "url": link, "thread": None, "t": "part", "cat": cat, "title": re.sub(r"\s+", " ", name).strip(),
-                    "cpu": None, "gpu": None, "ram": None, "sto": None, "p": round(price, 2), "was": prior.get("was"),
-                    "del": None, "stock": stock, "fin": None, "posted": iso(now()), "perf": None, "tier": None,
-                    "img": img or prior.get("img"), "note": "", "snapshot": True,
-                    "rank": rank, "rank_by": pg.get("rank_by") or "Recommended", "page": url, "verified": iso(now()),
-                })
+                if cat == "deals":
+                    deal = build_deal(src["name"], link, "%s \u00a3%s" % (name, price), desc[:400], link, None, now(),
+                                      retailer or retailer_from_url(link), {"img": img})
+                    if not deal:
+                        continue
+                    deal.update(id=did, p=round(price, 2), title=re.sub(r"\s+", " ", name).strip(), was=prior.get("was"), stock=stock)
+                else:
+                    deal = {"id": did, "source": src["name"], "retailer": retailer or retailer_from_url(link) or "Unknown retailer",
+                            "url": link, "thread": None, "t": "part", "cat": cat, "title": re.sub(r"\s+", " ", name).strip(),
+                            "cpu": None, "gpu": None, "ram": None, "sto": None, "p": round(price, 2), "was": prior.get("was"),
+                            "del": None, "stock": stock, "fin": None, "posted": iso(now()), "perf": None, "tier": None,
+                            "img": img or prior.get("img"), "note": "", "rank": rank, "rank_by": pg.get("rank_by") or "Recommended"}
+                deal.update(snapshot=True, page=url, verified=iso(now()))
+                if pg.get("all_pages"):
+                    deal["deep"] = True
+                deals.append(deal)
+            deals.extend(carried)
         except Exception as exc:
             problems.append((host_of(url), cat, str(exc)[:45]))
             deals.extend(d for d in PREV.values() if d.get("source") == src["name"] and d.get("page") == url)
@@ -989,10 +1017,14 @@ def run_category_pages(src):
     for host, cat, err in problems:
         by_host.setdefault(host, [err, []])[1].append(cat)
     summary = "; ".join("%s %s (%s)" % (h, ", ".join(c), e) for h, (e, c) in by_host.items())
+    info = {"deep_checked": iso(now()) if deep_due else (iso(last_deep) if last_deep else None)}
     if pages and not read:
-        INFO[src["name"]] = {"note": "No page could be read yet. Showing the last saved lists for up to %d days. Problems: %s." % (STALE_DAYS, summary)}
+        info["note"] = "No page could be read yet. Showing the last saved lists for up to %d days. Problems: %s." % (STALE_DAYS, summary)
     else:
-        INFO[src["name"]] = {"note": "Read %d of %d category pages.%s" % (read, len(pages), (" Could not read: %s. Their last saved prices stay for up to %d days." % (summary, STALE_DAYS)) if problems else "")}
+        info["note"] = "Read %d of %d categories%s.%s" % (
+            read, len(pages), (", plus %d further pages for the full catalogue" % extra_pages) if deep_due else " (full catalogue pages: last saved copy, next full read within %d minutes)" % deep_every,
+            (" Could not read: %s. Their last saved prices stay for up to %d days." % (summary, STALE_DAYS)) if problems else "")
+    INFO[src["name"]] = info
     return deals
 
 
@@ -1229,7 +1261,7 @@ def run_woocommerce(src):
     jobs = [(shop, col) for shop in src.get("shops", []) for col in shop.get("categories", [])]
     for n, (shop, col) in enumerate(jobs):
         base = shop["base"].rstrip("/")
-        api = "%s/wp-json/wc/store/v1/products?per_page=40&category=%s" % (base, urllib.parse.quote(col["slug"]))
+        api = "%s/wp-json/wc/store/v1/products?per_page=100&category=%s" % (base, urllib.parse.quote(col["slug"]))
         page = "%s/product-category/%s/" % (base, col["slug"])
         try:
             if not robots_allows(api):
@@ -1237,6 +1269,14 @@ def run_woocommerce(src):
             products = json.loads(fetch(api).decode("utf-8", errors="replace"))
             if not isinstance(products, list) or not products:
                 raise RuntimeError("no products in reply")
+            pn = 1
+            while len(products) == 100 * pn and pn < int(src.get("max_pages", 10)):
+                pn += 1
+                time.sleep(1.5)
+                more = json.loads(fetch("%s&page=%d" % (api, pn)).decode("utf-8", errors="replace"))
+                if not isinstance(more, list) or not more:
+                    break
+                products.extend(more)
             read += 1
             rank = 0
             for pr in products:
@@ -1545,6 +1585,7 @@ def main():
     old = {} if was_sample else {d["id"]: d for d in previous.get("deals", [])}
     PREV.update(old)
     prev_status = {s["name"]: s for s in previous.get("sources", [])}
+    PREV_STATUS.update(prev_status)
     configured = {s["name"] for s in conf.get("sources", []) if s.get("enabled", True)}
 
     status, fetched, refreshed = [], [], set()
@@ -1654,8 +1695,10 @@ def main():
         write_feed(out["deals"], os.path.join(os.path.dirname(os.path.abspath(args.out)), "feed.xml"))
     except Exception as exc:
         print("feed.xml not written: %s" % exc)
+    # Compact: no indentation and no empty fields, so thousands of products stay a small download.
+    out["deals"] = [{k: v for k, v in d.items() if v is not None and v != ""} for d in out["deals"]]
     with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=1, ensure_ascii=False)
+        json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write("\n")
     print("Wrote %d deals." % len(out["deals"]))
     return 0

@@ -8,7 +8,8 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
+  actions: write
   pages: write
   id-token: write
 
@@ -29,6 +30,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Restore saved prices
+        uses: actions/cache/restore@v4
+        with:
+          path: state/deals.json
+          key: deals-state-${{ github.run_id }}
+          restore-keys: deals-state-
+
+      - name: Pick the newest saved prices
+        run: |
+          python scripts/pick_state.py
+          sha256sum deals.json > /tmp/before.sha
+
       - name: Fetch deals
         env:
           AWIN_FEED_1: ${{ secrets.AWIN_FEED_1 }}
@@ -38,24 +51,22 @@ jobs:
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
         run: python scripts/fetch_deals.py
 
-      - name: Save changes
+      - name: Check for changes
         id: save
         run: |
-          git config user.name "rigdeals-bot"
-          git config user.email "rigdeals-bot@users.noreply.github.com"
-          git add deals.json
-          if git diff --cached --quiet; then
+          if sha256sum -c /tmp/before.sha --quiet 2>/dev/null; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Update deals"
-            if git push; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"
-            else
-              # another run saved newer prices first; keep those and publish them
-              git fetch origin main && git reset --hard origin/main
-              echo "changed=false" >> "$GITHUB_OUTPUT"
-            fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+          mkdir -p state && cp deals.json state/deals.json
+          ls -la deals.json
+
+      - name: Save prices for the next run
+        uses: actions/cache/save@v4
+        with:
+          path: state/deals.json
+          key: deals-state-${{ github.run_id }}
 
       - name: Collect site files
         if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
