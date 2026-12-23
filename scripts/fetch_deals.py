@@ -651,6 +651,11 @@ def run_awin_csv(src):
         # as a saving. Real price drops still show up through the price history.
         deal["title"] = re.sub(r"\s+", " ", title).strip()
         deal["was"], deal["no_was"] = None, True
+        ean = re.sub(r"\D", "", row.get("ean") or row.get("product_GTIN") or row.get("gtin") or "")
+        if 12 <= len(ean) <= 14:
+            deal["ean"] = ean
+        if (row.get("mpn") or "").strip():
+            deal["mpn"] = row["mpn"].strip()[:40]
         try:
             deal["del"] = float(row.get("delivery_cost")) if row.get("delivery_cost") not in (None, "") else None
         except ValueError:

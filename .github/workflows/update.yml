@@ -68,14 +68,11 @@ jobs:
           path: state/deals.json
           key: deals-state-${{ github.run_id }}
 
-      - name: Collect site files
+      - name: Build site files
         if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
         run: |
-          mkdir _site
-          cp index.html deals.json _site/
-          cp feed.xml _site/ 2>/dev/null || true
-          cp robots.txt og-image.png _site/ 2>/dev/null || true
-          printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://upgrady.co.uk/</loc><lastmod>%s</lastmod><changefreq>hourly</changefreq></url></urlset>\n' "$(date -u +%Y-%m-%d)" > _site/sitemap.xml
+          # If this fails, nothing is published and the site stays as it was.
+          python scripts/build_site.py _site
 
       - uses: actions/configure-pages@v5
         if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'
