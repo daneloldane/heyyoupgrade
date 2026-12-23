@@ -1,6 +1,6 @@
 {
  "sample": false,
- "updated": "2026-12-23T14:11:17Z",
+ "updated": "2026-12-23T14:21:43Z",
  "sources": [
   {
    "name": "Tracked product pages",
@@ -15,7 +15,7 @@
    "ok": true,
    "count": 160,
    "error": "",
-   "checked": "2026-12-23T14:10:42Z",
+   "checked": "2026-12-23T14:21:22Z",
    "note": "Read 16 of 16 category pages."
   },
   {
@@ -64,157 +64,159 @@
    "ok": true,
    "count": 0,
    "error": "",
-   "checked": "2026-12-23T14:11:17Z",
+   "checked": "2026-12-23T14:21:43Z",
    "seen": 0,
    "examples": []
   }
  ],
  "deals": [
   {
-   "id": "d816082a765a",
+   "id": "301f71925a25",
    "source": "Top 10 by category",
    "retailer": "Overclockers",
-   "url": "https://www.overclockers.co.uk/lian-li-o11-dynamic-mini-v2-flow-midi-tower-case-black/CAS-LIA-05356.html",
+   "url": "https://www.overclockers.co.uk/lian-li-vector-v100r-mini-argb-matx-tower-case-black/CAS-LIA-06780.html",
    "thread": null,
    "t": "part",
    "cat": "case",
-   "title": "Lian Li O11 Dynamic Mini V2 Flow Midi-Tower Case - Black",
+   "title": "Lian Li Vector V100R Mini ARGB mATX Tower Case - Black",
    "cpu": null,
    "gpu": null,
    "ram": null,
    "sto": null,
-   "p": 83.99,
+   "p": 59.99,
    "was": null,
    "del": null,
-   "stock": "preorder",
+   "stock": "in",
    "fin": null,
-   "posted": "2026-12-23T14:10:35Z",
-   "perf": 60,
+   "posted": "2026-12-23T14:21:16Z",
+   "perf": 50,
    "tier": null,
-   "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dwd19322be/images/data/product/1d/25273c/c95fee18f36a0aecad78d8fb330749e776d2110b.jpg?sw=500",
+   "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dwa5a414de/images/data/product/4f/f6cc1a/7d31bbe9ab64558764739cb0286418d0ef5de7d9.jpg?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 7,
+   "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-23T14:10:35Z",
-   "first_seen": "2026-12-23T14:11:17Z",
+   "verified": "2026-12-23T14:21:16Z",
+   "first_seen": "2026-12-23T14:21:43Z",
    "ph": [
     [
      "2026-12-23",
-     83.99
+     59.99
     ]
    ]
   },
   {
-   "id": "2bb5b30b1dbc",
+   "id": "d99779a74f21",
    "source": "Top 10 by category",
    "retailer": "Overclockers",
-   "url": "https://www.overclockers.co.uk/asus-rog-strix-eq-1200w-atx-3.1-pcie-5.1-80-plus-platinum-modular-power-supply/POW-ASU-08458.html",
+   "url": "https://www.overclockers.co.uk/lian-li-rs-1000w-rs-hub-atx-3.1-pcie-5.1-80-plus-gold-modular-power-supply/POW-LIA-06176.html",
    "thread": null,
    "t": "part",
    "cat": "psu",
-   "title": "Asus ROG STRIX EQ 1200W ATX 3.1 PCIe 5.1 80 Plus Platinum Modular Power Supply",
+   "title": "Lian Li RS 1000W RS Hub ATX 3.1 PCIe 5.1 80 Plus Gold Modular Power Supply",
    "cpu": null,
    "gpu": null,
    "ram": null,
    "sto": null,
-   "p": 239.99,
+   "p": 109.99,
    "was": null,
    "del": null,
-   "stock": "preorder",
+   "stock": "in",
    "fin": null,
-   "posted": "2026-12-23T14:10:33Z",
-   "perf": 277.2,
-   "tier": null,
-   "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dwf26b37be/images/data/product/b5/9fad05/995d4342bdba8b288840cf576a9630511d806402.jpg?sw=500",
-   "note": "",
-   "snapshot": true,
-   "rank": 1,
-   "rank_by": "Featured",
-   "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-23T14:10:33Z",
-   "first_seen": "2026-12-23T14:11:17Z",
-   "mk": "1200W Platinum",
-   "mkl": "1200W Platinum",
-   "ph": [
-    [
-     "2026-12-23",
-     239.99
-    ]
-   ]
-  },
-  {
-   "id": "839fc9ba168c",
-   "source": "Top 10 by category",
-   "retailer": "Overclockers",
-   "url": "https://www.overclockers.co.uk/gigabyte-aorus-elite-p1000w-atx-3.1-pcie-5.1-80-plus-platinum-modular-power-supply/POW-GIG-06997.html",
-   "thread": null,
-   "t": "part",
-   "cat": "psu",
-   "title": "Gigabyte AORUS ELITE P1000W ATX 3.1 PCIe 5.1 80 Plus Platinum Modular Power Supply",
-   "cpu": null,
-   "gpu": null,
-   "ram": null,
-   "sto": null,
-   "p": 115.0,
-   "was": null,
-   "del": null,
-   "stock": "preorder",
-   "fin": null,
-   "posted": "2026-12-23T14:10:33Z",
-   "perf": 231.0,
-   "tier": null,
-   "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw0a2459e5/images/data/product/86/7a6a6e/bafe36d110ee73e287984f51353d228ca9d62e0c.jpg?sw=500",
-   "note": "",
-   "snapshot": true,
-   "rank": 5,
-   "rank_by": "Featured",
-   "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-23T14:10:33Z",
-   "first_seen": "2026-12-23T14:11:17Z",
-   "ph": [
-    [
-     "2026-12-23",
-     115.0
-    ]
-   ]
-  },
-  {
-   "id": "fc4e65fb857b",
-   "source": "Top 10 by category",
-   "retailer": "Overclockers",
-   "url": "https://www.overclockers.co.uk/asus-tuf-gaming-1000w-atx-3.1-pcie-5.0-80-plus-gold-modular-power-supply/CA-05Z-AS.html",
-   "thread": null,
-   "t": "part",
-   "cat": "psu",
-   "title": "Asus TUF Gaming 1000W ATX 3.1 PCIe 5.0 80 Plus Gold Modular Power Supply",
-   "cpu": null,
-   "gpu": null,
-   "ram": null,
-   "sto": null,
-   "p": 134.99,
-   "was": null,
-   "del": null,
-   "stock": "preorder",
-   "fin": null,
-   "posted": "2026-12-23T14:10:33Z",
+   "posted": "2026-12-23T14:21:14Z",
    "perf": 210.0,
    "tier": null,
-   "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw62180a14/images/data/product/30/2027d6/27d25a69cf1955902b8ecaf2fbaf2da8bad2576f.png?sw=500",
+   "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw111d6942/images/data/product/14/66d53c/93227018a368902ec687acdf14d5cbe5642ba87e.jpg?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 8,
+   "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-23T14:10:33Z",
-   "first_seen": "2026-12-23T14:11:17Z",
+   "verified": "2026-12-23T14:21:14Z",
+   "first_seen": "2026-12-23T14:21:43Z",
    "mk": "1000W Gold",
    "mkl": "1000W Gold",
    "ph": [
     [
      "2026-12-23",
-     134.99
+     109.99
+    ]
+   ]
+  },
+  {
+   "id": "aa623e6bbf24",
+   "source": "Top 10 by category",
+   "retailer": "Overclockers",
+   "url": "https://www.overclockers.co.uk/corsair-sf-series-sf750-750w-atx-3.1-pcie-5.1-80-plus-platinum-modular-sfx-power-supply/POW-CRS-02468.html",
+   "thread": null,
+   "t": "part",
+   "cat": "psu",
+   "title": "Corsair SF Series SF750 750W ATX 3.1 PCIe 5.1 80 Plus Platinum Modular SFX Power Supply",
+   "cpu": null,
+   "gpu": null,
+   "ram": null,
+   "sto": null,
+   "p": 144.95,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-23T14:21:14Z",
+   "perf": 173.3,
+   "tier": null,
+   "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw039949b3/images/data/product/06/74b647/42d287294f6ab9aa0103efd44a155f0799378e25.png?sw=500",
+   "note": "",
+   "snapshot": true,
+   "rank": 9,
+   "rank_by": "Featured",
+   "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
+   "verified": "2026-12-23T14:21:14Z",
+   "first_seen": "2026-12-23T14:21:43Z",
+   "mk": "750W Platinum",
+   "mkl": "750W Platinum",
+   "ph": [
+    [
+     "2026-12-23",
+     144.95
+    ]
+   ]
+  },
+  {
+   "id": "2209c5c38386",
+   "source": "Top 10 by category",
+   "retailer": "Overclockers",
+   "url": "https://www.overclockers.co.uk/corsair-rm850e-850w-atx-3.1-pcie-5.1-cybenetics-platinum-modular-power-supply/POW-CRS-09285.html",
+   "thread": null,
+   "t": "part",
+   "cat": "psu",
+   "title": "Corsair RM850e 850W ATX 3.1 PCIe 5.1 Cybenetics Platinum Modular Power Supply",
+   "cpu": null,
+   "gpu": null,
+   "ram": null,
+   "sto": null,
+   "p": 124.99,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-23T14:21:14Z",
+   "perf": 196.4,
+   "tier": null,
+   "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw67835755/images/data/product/2e/08d177/bdf8cb45d0bef1b264c098549c7f1de81cb47b53.jpg?sw=500",
+   "note": "",
+   "snapshot": true,
+   "rank": 10,
+   "rank_by": "Featured",
+   "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
+   "verified": "2026-12-23T14:21:14Z",
+   "first_seen": "2026-12-23T14:21:43Z",
+   "mk": "850W Platinum",
+   "mkl": "850W Platinum",
+   "ph": [
+    [
+     "2026-12-23",
+     124.99
     ]
    ]
   },
@@ -246,14 +248,14 @@
    "rank": 1,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (2x8GB) DDR4-3600",
-   "mkl": "16GB (2x8GB) DDR4-3600",
    "ph": [
     [
      "2026-12-23",
      83.98
     ]
-   ]
+   ],
+   "mk": "16GB (2x8GB) DDR4-3600",
+   "mkl": "16GB (2x8GB) DDR4-3600"
   },
   {
    "id": "8adbf1efa3d0",
@@ -283,14 +285,14 @@
    "rank": 2,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      100.91
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "9373db898077",
@@ -320,14 +322,14 @@
    "rank": 3,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2666",
-   "mkl": "16GB (1x16GB) DDR4-2666",
    "ph": [
     [
      "2026-12-23",
      114.86
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2666",
+   "mkl": "16GB (1x16GB) DDR4-2666"
   },
   {
    "id": "e4e1758655b8",
@@ -357,14 +359,14 @@
    "rank": 4,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "63724295a64e",
@@ -394,14 +396,14 @@
    "rank": 5,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2666",
-   "mkl": "16GB (1x16GB) DDR4-2666",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2666",
+   "mkl": "16GB (1x16GB) DDR4-2666"
   },
   {
    "id": "930569dbb33b",
@@ -431,14 +433,14 @@
    "rank": 6,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "d2a12943900b",
@@ -468,14 +470,14 @@
    "rank": 7,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2133",
-   "mkl": "16GB (1x16GB) DDR4-2133",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2133",
+   "mkl": "16GB (1x16GB) DDR4-2133"
   },
   {
    "id": "2d145226ec89",
@@ -505,14 +507,14 @@
    "rank": 8,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "fc7b725ca9ad",
@@ -542,14 +544,14 @@
    "rank": 9,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "66d6d453f78f",
@@ -579,14 +581,14 @@
    "rank": 10,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2133",
-   "mkl": "16GB (1x16GB) DDR4-2133",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2133",
+   "mkl": "16GB (1x16GB) DDR4-2133"
   },
   {
    "id": "ac6e6c515e51",
@@ -616,14 +618,14 @@
    "rank": 11,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "178f0a567036",
@@ -653,14 +655,14 @@
    "rank": 12,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2666",
-   "mkl": "16GB (1x16GB) DDR4-2666",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2666",
+   "mkl": "16GB (1x16GB) DDR4-2666"
   },
   {
    "id": "0a827f2097c9",
@@ -690,14 +692,14 @@
    "rank": 13,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2133",
-   "mkl": "16GB (1x16GB) DDR4-2133",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2133",
+   "mkl": "16GB (1x16GB) DDR4-2133"
   },
   {
    "id": "4d3661dd4993",
@@ -727,14 +729,14 @@
    "rank": 14,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "2ee9828a8476",
@@ -764,14 +766,14 @@
    "rank": 15,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "1963a29bb260",
@@ -801,14 +803,14 @@
    "rank": 16,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "85cc68079518",
@@ -838,14 +840,14 @@
    "rank": 17,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "8420ce13cce0",
@@ -875,14 +877,14 @@
    "rank": 18,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2666",
-   "mkl": "16GB (1x16GB) DDR4-2666",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2666",
+   "mkl": "16GB (1x16GB) DDR4-2666"
   },
   {
    "id": "79187021e0b9",
@@ -912,14 +914,14 @@
    "rank": 19,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "4ede0e3099af",
@@ -949,14 +951,14 @@
    "rank": 20,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "da4e6120400e",
@@ -986,14 +988,14 @@
    "rank": 21,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "efc6c5fdaac4",
@@ -1023,14 +1025,14 @@
    "rank": 22,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "9aeb66703c07",
@@ -1060,14 +1062,14 @@
    "rank": 23,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2133",
-   "mkl": "16GB (1x16GB) DDR4-2133",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2133",
+   "mkl": "16GB (1x16GB) DDR4-2133"
   },
   {
    "id": "f7858a4d92ff",
@@ -1097,14 +1099,14 @@
    "rank": 24,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2666",
-   "mkl": "16GB (1x16GB) DDR4-2666",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2666",
+   "mkl": "16GB (1x16GB) DDR4-2666"
   },
   {
    "id": "032a0d38ee96",
@@ -1134,14 +1136,14 @@
    "rank": 25,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "f3560db921bb",
@@ -1171,14 +1173,14 @@
    "rank": 26,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "4fc863cd8742",
@@ -1208,14 +1210,14 @@
    "rank": 27,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2133",
-   "mkl": "16GB (1x16GB) DDR4-2133",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2133",
+   "mkl": "16GB (1x16GB) DDR4-2133"
   },
   {
    "id": "b05bf487ca2c",
@@ -1245,14 +1247,14 @@
    "rank": 28,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      133.69
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "0aaa8e4a5833",
@@ -1282,14 +1284,14 @@
    "rank": 29,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      133.69
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "8d510a3a9e89",
@@ -1319,14 +1321,14 @@
    "rank": 30,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (2x8GB) DDR4-3200",
-   "mkl": "16GB (2x8GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      136.52
     ]
-   ]
+   ],
+   "mk": "16GB (2x8GB) DDR4-3200",
+   "mkl": "16GB (2x8GB) DDR4-3200"
   },
   {
    "id": "9009659cf01b",
@@ -1356,14 +1358,14 @@
    "rank": 1,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (2x8GB) DDR4-3600",
-   "mkl": "16GB (2x8GB) DDR4-3600",
    "ph": [
     [
      "2026-12-23",
      83.98
     ]
-   ]
+   ],
+   "mk": "16GB (2x8GB) DDR4-3600",
+   "mkl": "16GB (2x8GB) DDR4-3600"
   },
   {
    "id": "841667a228cc",
@@ -1393,14 +1395,14 @@
    "rank": 2,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      100.91
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "5c5b1ea30d46",
@@ -1430,14 +1432,14 @@
    "rank": 3,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      100.91
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "4cbaf17b96bf",
@@ -1467,14 +1469,14 @@
    "rank": 4,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2666",
-   "mkl": "16GB (1x16GB) DDR4-2666",
    "ph": [
     [
      "2026-12-23",
      114.86
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2666",
+   "mkl": "16GB (1x16GB) DDR4-2666"
   },
   {
    "id": "43aeda2274ff",
@@ -1504,14 +1506,14 @@
    "rank": 5,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "0e4f1a8c91e0",
@@ -1541,14 +1543,14 @@
    "rank": 6,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2666",
-   "mkl": "16GB (1x16GB) DDR4-2666",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2666",
+   "mkl": "16GB (1x16GB) DDR4-2666"
   },
   {
    "id": "53db3adc4599",
@@ -1578,14 +1580,14 @@
    "rank": 7,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "e9cba7b4cf2e",
@@ -1615,14 +1617,14 @@
    "rank": 8,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "18e01ffa17bf",
@@ -1652,14 +1654,14 @@
    "rank": 9,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "232fb5c95982",
@@ -1689,14 +1691,14 @@
    "rank": 10,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "16cf5be828ca",
@@ -1726,14 +1728,14 @@
    "rank": 11,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "eaed2be1f989",
@@ -1763,14 +1765,14 @@
    "rank": 12,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2133",
-   "mkl": "16GB (1x16GB) DDR4-2133",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2133",
+   "mkl": "16GB (1x16GB) DDR4-2133"
   },
   {
    "id": "cf413a7104cb",
@@ -1800,14 +1802,14 @@
    "rank": 13,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "b489d6cdbf5a",
@@ -1837,14 +1839,14 @@
    "rank": 14,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "1672714d3a1b",
@@ -1874,14 +1876,14 @@
    "rank": 15,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2133",
-   "mkl": "16GB (1x16GB) DDR4-2133",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2133",
+   "mkl": "16GB (1x16GB) DDR4-2133"
   },
   {
    "id": "ba8ad9edf50e",
@@ -1911,14 +1913,14 @@
    "rank": 16,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2133",
-   "mkl": "16GB (1x16GB) DDR4-2133",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2133",
+   "mkl": "16GB (1x16GB) DDR4-2133"
   },
   {
    "id": "9f97861b9c06",
@@ -1948,14 +1950,14 @@
    "rank": 17,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2133",
-   "mkl": "16GB (1x16GB) DDR4-2133",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2133",
+   "mkl": "16GB (1x16GB) DDR4-2133"
   },
   {
    "id": "152e109b76d7",
@@ -1985,14 +1987,14 @@
    "rank": 18,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2666",
-   "mkl": "16GB (1x16GB) DDR4-2666",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2666",
+   "mkl": "16GB (1x16GB) DDR4-2666"
   },
   {
    "id": "a902acf10a7f",
@@ -2022,14 +2024,14 @@
    "rank": 19,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2133",
-   "mkl": "16GB (1x16GB) DDR4-2133",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2133",
+   "mkl": "16GB (1x16GB) DDR4-2133"
   },
   {
    "id": "ac07c3c0132f",
@@ -2059,14 +2061,14 @@
    "rank": 20,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2666",
-   "mkl": "16GB (1x16GB) DDR4-2666",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2666",
+   "mkl": "16GB (1x16GB) DDR4-2666"
   },
   {
    "id": "c461bc912d2d",
@@ -2096,14 +2098,14 @@
    "rank": 21,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2666",
-   "mkl": "16GB (1x16GB) DDR4-2666",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2666",
+   "mkl": "16GB (1x16GB) DDR4-2666"
   },
   {
    "id": "68aa6b5becae",
@@ -2133,14 +2135,14 @@
    "rank": 22,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "3002d9f5e223",
@@ -2170,14 +2172,14 @@
    "rank": 23,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "6a77fcb53ce1",
@@ -2207,14 +2209,14 @@
    "rank": 24,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "1fe08a60f985",
@@ -2244,14 +2246,14 @@
    "rank": 25,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "207e4c0a2095",
@@ -2281,14 +2283,14 @@
    "rank": 26,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "63168ae55a76",
@@ -2318,14 +2320,14 @@
    "rank": 27,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "15980fc4c6d0",
@@ -2355,14 +2357,14 @@
    "rank": 28,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-2400",
-   "mkl": "16GB (1x16GB) DDR4-2400",
    "ph": [
     [
      "2026-12-23",
      119.21
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-2400",
+   "mkl": "16GB (1x16GB) DDR4-2400"
   },
   {
    "id": "58ff738d01f8",
@@ -2392,14 +2394,14 @@
    "rank": 29,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      133.69
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "367db09c53c0",
@@ -2429,14 +2431,14 @@
    "rank": 30,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "16GB (1x16GB) DDR4-3200",
-   "mkl": "16GB (1x16GB) DDR4-3200",
    "ph": [
     [
      "2026-12-23",
      133.69
     ]
-   ]
+   ],
+   "mk": "16GB (1x16GB) DDR4-3200",
+   "mkl": "16GB (1x16GB) DDR4-3200"
   },
   {
    "id": "014fa54b6b4c",
@@ -3621,15 +3623,15 @@
    "rank": 1,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 3 3200G",
-   "mkl": "Ryzen 3 3200G",
-   "xk": "Ryzen 3 3200G",
    "ph": [
     [
      "2026-12-23",
      62.47
     ]
-   ]
+   ],
+   "mk": "Ryzen 3 3200G",
+   "mkl": "Ryzen 3 3200G",
+   "xk": "Ryzen 3 3200G"
   },
   {
    "id": "312136614d37",
@@ -3659,15 +3661,15 @@
    "rank": 3,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i3 14100F",
-   "mkl": "Core i3 14100F",
-   "xk": "Core i3 14100F",
    "ph": [
     [
      "2026-12-23",
      87.89
     ]
-   ]
+   ],
+   "mk": "Core i3 14100F",
+   "mkl": "Core i3 14100F",
+   "xk": "Core i3 14100F"
   },
   {
    "id": "72d9cdcea8fe",
@@ -3697,15 +3699,15 @@
    "rank": 5,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 5500F",
-   "mkl": "Ryzen 5 5500F",
-   "xk": "Ryzen 5 5500F",
    "ph": [
     [
      "2026-12-23",
      95.33
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 5500F",
+   "mkl": "Ryzen 5 5500F",
+   "xk": "Ryzen 5 5500F"
   },
   {
    "id": "00f829eababa",
@@ -3735,15 +3737,15 @@
    "rank": 6,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 3600",
-   "mkl": "Ryzen 5 3600",
-   "xk": "Ryzen 5 3600",
    "ph": [
     [
      "2026-12-23",
      96.94
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 3600",
+   "mkl": "Ryzen 5 3600",
+   "xk": "Ryzen 5 3600"
   },
   {
    "id": "41e1756233f0",
@@ -3773,15 +3775,15 @@
    "rank": 8,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 8400F",
-   "mkl": "Ryzen 5 8400F",
-   "xk": "Ryzen 5 8400F",
    "ph": [
     [
      "2026-12-23",
      103.74
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 8400F",
+   "mkl": "Ryzen 5 8400F",
+   "xk": "Ryzen 5 8400F"
   },
   {
    "id": "592b2c6b5d6f",
@@ -3811,15 +3813,15 @@
    "rank": 9,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i3 14100F",
-   "mkl": "Core i3 14100F",
-   "xk": "Core i3 14100F",
    "ph": [
     [
      "2026-12-23",
      105.28
     ]
-   ]
+   ],
+   "mk": "Core i3 14100F",
+   "mkl": "Core i3 14100F",
+   "xk": "Core i3 14100F"
   },
   {
    "id": "a2c1d00bbcf9",
@@ -3849,15 +3851,15 @@
    "rank": 10,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i3 10100",
-   "mkl": "Core i3 10100",
-   "xk": "Core i3 10100",
    "ph": [
     [
      "2026-12-23",
      106.79
     ]
-   ]
+   ],
+   "mk": "Core i3 10100",
+   "mkl": "Core i3 10100",
+   "xk": "Core i3 10100"
   },
   {
    "id": "f8dac713b1be",
@@ -3887,15 +3889,15 @@
    "rank": 12,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i5 12400F",
-   "mkl": "Core i5 12400F",
-   "xk": "Core i5 12400F",
    "ph": [
     [
      "2026-12-23",
      114.13
     ]
-   ]
+   ],
+   "mk": "Core i5 12400F",
+   "mkl": "Core i5 12400F",
+   "xk": "Core i5 12400F"
   },
   {
    "id": "91bb9da6411d",
@@ -3925,15 +3927,15 @@
    "rank": 13,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i3 13100",
-   "mkl": "Core i3 13100",
-   "xk": "Core i3 13100",
    "ph": [
     [
      "2026-12-23",
      116.87
     ]
-   ]
+   ],
+   "mk": "Core i3 13100",
+   "mkl": "Core i3 13100",
+   "xk": "Core i3 13100"
   },
   {
    "id": "a6a6123ceb3b",
@@ -3963,15 +3965,15 @@
    "rank": 14,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i3 13100F",
-   "mkl": "Core i3 13100F",
-   "xk": "Core i3 13100F",
    "ph": [
     [
      "2026-12-23",
      118.98
     ]
-   ]
+   ],
+   "mk": "Core i3 13100F",
+   "mkl": "Core i3 13100F",
+   "xk": "Core i3 13100F"
   },
   {
    "id": "d1cdde0e9646",
@@ -4001,15 +4003,15 @@
    "rank": 15,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 8500G",
-   "mkl": "Ryzen 5 8500G",
-   "xk": "Ryzen 5 8500G",
    "ph": [
     [
      "2026-12-23",
      120.7
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 8500G",
+   "mkl": "Ryzen 5 8500G",
+   "xk": "Ryzen 5 8500G"
   },
   {
    "id": "047b7dec0373",
@@ -4039,15 +4041,15 @@
    "rank": 16,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 3 4300G",
-   "mkl": "Ryzen 3 4300G",
-   "xk": "Ryzen 3 4300G",
    "ph": [
     [
      "2026-12-23",
      120.84
     ]
-   ]
+   ],
+   "mk": "Ryzen 3 4300G",
+   "mkl": "Ryzen 3 4300G",
+   "xk": "Ryzen 3 4300G"
   },
   {
    "id": "41a2cb095e74",
@@ -4077,15 +4079,15 @@
    "rank": 18,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i3 12100",
-   "mkl": "Core i3 12100",
-   "xk": "Core i3 12100",
    "ph": [
     [
      "2026-12-23",
      126.8
     ]
-   ]
+   ],
+   "mk": "Core i3 12100",
+   "mkl": "Core i3 12100",
+   "xk": "Core i3 12100"
   },
   {
    "id": "c0bdb465292d",
@@ -4115,15 +4117,15 @@
    "rank": 19,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 7500F",
-   "mkl": "Ryzen 5 7500F",
-   "xk": "Ryzen 5 7500F",
    "ph": [
     [
      "2026-12-23",
      130.0
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 7500F",
+   "mkl": "Ryzen 5 7500F",
+   "xk": "Ryzen 5 7500F"
   },
   {
    "id": "7a6e5e322010",
@@ -4153,15 +4155,15 @@
    "rank": 20,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 7400",
-   "mkl": "Ryzen 5 7400",
-   "xk": "Ryzen 5 7400",
    "ph": [
     [
      "2026-12-23",
      134.92
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 7400",
+   "mkl": "Ryzen 5 7400",
+   "xk": "Ryzen 5 7400"
   },
   {
    "id": "6b33facad432",
@@ -4191,15 +4193,15 @@
    "rank": 21,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 8400F",
-   "mkl": "Ryzen 5 8400F",
-   "xk": "Ryzen 5 8400F",
    "ph": [
     [
      "2026-12-23",
      140.14
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 8400F",
+   "mkl": "Ryzen 5 8400F",
+   "xk": "Ryzen 5 8400F"
   },
   {
    "id": "96032ea77cb5",
@@ -4229,15 +4231,15 @@
    "rank": 22,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i5 13400",
-   "mkl": "Core i5 13400",
-   "xk": "Core i5 13400",
    "ph": [
     [
      "2026-12-23",
      141.37
     ]
-   ]
+   ],
+   "mk": "Core i5 13400",
+   "mkl": "Core i5 13400",
+   "xk": "Core i5 13400"
   },
   {
    "id": "ab40ce00e560",
@@ -4267,15 +4269,15 @@
    "rank": 23,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i5 12400",
-   "mkl": "Core i5 12400",
-   "xk": "Core i5 12400",
    "ph": [
     [
      "2026-12-23",
      141.37
     ]
-   ]
+   ],
+   "mk": "Core i5 12400",
+   "mkl": "Core i5 12400",
+   "xk": "Core i5 12400"
   },
   {
    "id": "7006c0ad9e85",
@@ -4305,15 +4307,15 @@
    "rank": 24,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 7400F",
-   "mkl": "Ryzen 5 7400F",
-   "xk": "Ryzen 5 7400F",
    "ph": [
     [
      "2026-12-23",
      144.85
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 7400F",
+   "mkl": "Ryzen 5 7400F",
+   "xk": "Ryzen 5 7400F"
   },
   {
    "id": "34a5362d411a",
@@ -4343,15 +4345,15 @@
    "rank": 25,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i5 12400F",
-   "mkl": "Core i5 12400F",
-   "xk": "Core i5 12400F",
    "ph": [
     [
      "2026-12-23",
      145.73
     ]
-   ]
+   ],
+   "mk": "Core i5 12400F",
+   "mkl": "Core i5 12400F",
+   "xk": "Core i5 12400F"
   },
   {
    "id": "5c3fdbe8c185",
@@ -4381,15 +4383,15 @@
    "rank": 26,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core Ultra 5 225F",
-   "mkl": "Core Ultra 5 225F",
-   "xk": "Core Ultra 5 225F",
    "ph": [
     [
      "2026-12-23",
      145.73
     ]
-   ]
+   ],
+   "mk": "Core Ultra 5 225F",
+   "mkl": "Core Ultra 5 225F",
+   "xk": "Core Ultra 5 225F"
   },
   {
    "id": "64ca974d23d7",
@@ -4419,15 +4421,15 @@
    "rank": 27,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 5600XT",
-   "mkl": "Ryzen 5 5600XT",
-   "xk": "Ryzen 5 5600XT",
    "ph": [
     [
      "2026-12-23",
      146.5
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 5600XT",
+   "mkl": "Ryzen 5 5600XT",
+   "xk": "Ryzen 5 5600XT"
   },
   {
    "id": "f52c2fef26f9",
@@ -4457,15 +4459,15 @@
    "rank": 29,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i5 12600KF",
-   "mkl": "Core i5 12600KF",
-   "xk": "Core i5 12600KF",
    "ph": [
     [
      "2026-12-23",
      148.99
     ]
-   ]
+   ],
+   "mk": "Core i5 12600KF",
+   "mkl": "Core i5 12600KF",
+   "xk": "Core i5 12600KF"
   },
   {
    "id": "6227cbfaaa58",
@@ -4495,15 +4497,15 @@
    "rank": 30,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i5 14400F",
-   "mkl": "Core i5 14400F",
-   "xk": "Core i5 14400F",
    "ph": [
     [
      "2026-12-23",
      149.74
     ]
-   ]
+   ],
+   "mk": "Core i5 14400F",
+   "mkl": "Core i5 14400F",
+   "xk": "Core i5 14400F"
   },
   {
    "id": "0faafd0d0902",
@@ -4533,14 +4535,14 @@
    "rank": 1,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Bronze",
-   "mkl": "650W Bronze",
    "ph": [
     [
      "2026-12-23",
      45.78
     ]
-   ]
+   ],
+   "mk": "650W Bronze",
+   "mkl": "650W Bronze"
   },
   {
    "id": "03e19caa39aa",
@@ -4570,14 +4572,14 @@
    "rank": 2,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Bronze",
-   "mkl": "750W Bronze",
    "ph": [
     [
      "2026-12-23",
      48.4
     ]
-   ]
+   ],
+   "mk": "750W Bronze",
+   "mkl": "750W Bronze"
   },
   {
    "id": "30a05c12ab73",
@@ -4607,14 +4609,14 @@
    "rank": 3,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Bronze",
-   "mkl": "850W Bronze",
    "ph": [
     [
      "2026-12-23",
      50.29
     ]
-   ]
+   ],
+   "mk": "850W Bronze",
+   "mkl": "850W Bronze"
   },
   {
    "id": "089781283df0",
@@ -4644,14 +4646,14 @@
    "rank": 4,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Bronze",
-   "mkl": "850W Bronze",
    "ph": [
     [
      "2026-12-23",
      51.6
     ]
-   ]
+   ],
+   "mk": "850W Bronze",
+   "mkl": "850W Bronze"
   },
   {
    "id": "1579ba41ac22",
@@ -4681,14 +4683,14 @@
    "rank": 5,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      61.48
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "627e3904e404",
@@ -4718,14 +4720,14 @@
    "rank": 6,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Gold",
-   "mkl": "850W Gold",
    "ph": [
     [
      "2026-12-23",
      67.06
     ]
-   ]
+   ],
+   "mk": "850W Gold",
+   "mkl": "850W Gold"
   },
   {
    "id": "e1207540d576",
@@ -4755,14 +4757,14 @@
    "rank": 7,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Bronze",
-   "mkl": "650W Bronze",
    "ph": [
     [
      "2026-12-23",
      75.86
     ]
-   ]
+   ],
+   "mk": "650W Bronze",
+   "mkl": "650W Bronze"
   },
   {
    "id": "6c749bd0157f",
@@ -4792,14 +4794,14 @@
    "rank": 8,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Bronze",
-   "mkl": "650W Bronze",
    "ph": [
     [
      "2026-12-23",
      81.0
     ]
-   ]
+   ],
+   "mk": "650W Bronze",
+   "mkl": "650W Bronze"
   },
   {
    "id": "fcb1ef000ae8",
@@ -4829,14 +4831,14 @@
    "rank": 9,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Bronze",
-   "mkl": "750W Bronze",
    "ph": [
     [
      "2026-12-23",
      81.64
     ]
-   ]
+   ],
+   "mk": "750W Bronze",
+   "mkl": "750W Bronze"
   },
   {
    "id": "b87cb3368369",
@@ -4866,14 +4868,14 @@
    "rank": 11,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Gold",
-   "mkl": "650W Gold",
    "ph": [
     [
      "2026-12-23",
      83.08
     ]
-   ]
+   ],
+   "mk": "650W Gold",
+   "mkl": "650W Gold"
   },
   {
    "id": "c45dcaecf687",
@@ -4903,14 +4905,14 @@
    "rank": 12,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Bronze",
-   "mkl": "750W Bronze",
    "ph": [
     [
      "2026-12-23",
      85.88
     ]
-   ]
+   ],
+   "mk": "750W Bronze",
+   "mkl": "750W Bronze"
   },
   {
    "id": "e9332d4f5dd0",
@@ -4940,14 +4942,14 @@
    "rank": 13,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "450W Bronze",
-   "mkl": "450W Bronze",
    "ph": [
     [
      "2026-12-23",
      89.16
     ]
-   ]
+   ],
+   "mk": "450W Bronze",
+   "mkl": "450W Bronze"
   },
   {
    "id": "45585a17cf57",
@@ -4977,14 +4979,14 @@
    "rank": 14,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Bronze",
-   "mkl": "750W Bronze",
    "ph": [
     [
      "2026-12-23",
      89.18
     ]
-   ]
+   ],
+   "mk": "750W Bronze",
+   "mkl": "750W Bronze"
   },
   {
    "id": "a394146963cd",
@@ -5014,14 +5016,14 @@
    "rank": 15,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "600W Bronze",
-   "mkl": "600W Bronze",
    "ph": [
     [
      "2026-12-23",
      95.63
     ]
-   ]
+   ],
+   "mk": "600W Bronze",
+   "mkl": "600W Bronze"
   },
   {
    "id": "3ea7111a372e",
@@ -5051,14 +5053,14 @@
    "rank": 16,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Gold",
-   "mkl": "850W Gold",
    "ph": [
     [
      "2026-12-23",
      99.55
     ]
-   ]
+   ],
+   "mk": "850W Gold",
+   "mkl": "850W Gold"
   },
   {
    "id": "430ee6f631e3",
@@ -5088,14 +5090,14 @@
    "rank": 17,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      102.18
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "484359818bde",
@@ -5125,14 +5127,14 @@
    "rank": 18,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Gold",
-   "mkl": "650W Gold",
    "ph": [
     [
      "2026-12-23",
      110.11
     ]
-   ]
+   ],
+   "mk": "650W Gold",
+   "mkl": "650W Gold"
   },
   {
    "id": "0482caa1029e",
@@ -5162,14 +5164,14 @@
    "rank": 19,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      110.15
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "e65ad77b98f7",
@@ -5199,14 +5201,14 @@
    "rank": 20,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      113.23
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "781fa0886ea5",
@@ -5236,14 +5238,14 @@
    "rank": 21,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      113.59
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "ce96d0fea8f8",
@@ -5273,14 +5275,14 @@
    "rank": 22,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Gold",
-   "mkl": "850W Gold",
    "ph": [
     [
      "2026-12-23",
      119.36
     ]
-   ]
+   ],
+   "mk": "850W Gold",
+   "mkl": "850W Gold"
   },
   {
    "id": "a906d6db6569",
@@ -5310,14 +5312,14 @@
    "rank": 23,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      119.9
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "3f89abab6133",
@@ -5347,14 +5349,14 @@
    "rank": 24,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "500W Gold",
-   "mkl": "500W Gold",
    "ph": [
     [
      "2026-12-23",
      133.27
     ]
-   ]
+   ],
+   "mk": "500W Gold",
+   "mkl": "500W Gold"
   },
   {
    "id": "221081ea552a",
@@ -5384,14 +5386,14 @@
    "rank": 25,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "700W Gold",
-   "mkl": "700W Gold",
    "ph": [
     [
      "2026-12-23",
      138.89
     ]
-   ]
+   ],
+   "mk": "700W Gold",
+   "mkl": "700W Gold"
   },
   {
    "id": "318f14ac1307",
@@ -5421,14 +5423,14 @@
    "rank": 26,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "1300W Platinum",
-   "mkl": "1300W Platinum",
    "ph": [
     [
      "2026-12-23",
      140.15
     ]
-   ]
+   ],
+   "mk": "1300W Platinum",
+   "mkl": "1300W Platinum"
   },
   {
    "id": "c9c9dd2b96fa",
@@ -5458,14 +5460,14 @@
    "rank": 27,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "1000W Gold",
-   "mkl": "1000W Gold",
    "ph": [
     [
      "2026-12-23",
      147.08
     ]
-   ]
+   ],
+   "mk": "1000W Gold",
+   "mkl": "1000W Gold"
   },
   {
    "id": "9d9de6eee1cd",
@@ -5495,14 +5497,14 @@
    "rank": 28,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Platinum",
-   "mkl": "850W Platinum",
    "ph": [
     [
      "2026-12-23",
      156.14
     ]
-   ]
+   ],
+   "mk": "850W Platinum",
+   "mkl": "850W Platinum"
   },
   {
    "id": "9404a8e3aa14",
@@ -5532,14 +5534,14 @@
    "rank": 29,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Gold",
-   "mkl": "650W Gold",
    "ph": [
     [
      "2026-12-23",
      163.09
     ]
-   ]
+   ],
+   "mk": "650W Gold",
+   "mkl": "650W Gold"
   },
   {
    "id": "716869cee691",
@@ -5569,14 +5571,14 @@
    "rank": 30,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Platinum",
-   "mkl": "750W Platinum",
    "ph": [
     [
      "2026-12-23",
      166.52
     ]
-   ]
+   ],
+   "mk": "750W Platinum",
+   "mkl": "750W Platinum"
   },
   {
    "id": "ba0c4ab6b7f8",
@@ -5606,14 +5608,14 @@
    "rank": 1,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "500W Bronze",
-   "mkl": "500W Bronze",
    "ph": [
     [
      "2026-12-23",
      39.77
     ]
-   ]
+   ],
+   "mk": "500W Bronze",
+   "mkl": "500W Bronze"
   },
   {
    "id": "ef0fbf3c63ae",
@@ -5643,14 +5645,14 @@
    "rank": 2,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Bronze",
-   "mkl": "650W Bronze",
    "ph": [
     [
      "2026-12-23",
      45.78
     ]
-   ]
+   ],
+   "mk": "650W Bronze",
+   "mkl": "650W Bronze"
   },
   {
    "id": "ca83066030af",
@@ -5680,14 +5682,14 @@
    "rank": 3,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Bronze",
-   "mkl": "750W Bronze",
    "ph": [
     [
      "2026-12-23",
      48.4
     ]
-   ]
+   ],
+   "mk": "750W Bronze",
+   "mkl": "750W Bronze"
   },
   {
    "id": "19e12168c9fc",
@@ -5717,14 +5719,14 @@
    "rank": 5,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Bronze",
-   "mkl": "850W Bronze",
    "ph": [
     [
      "2026-12-23",
      51.6
     ]
-   ]
+   ],
+   "mk": "850W Bronze",
+   "mkl": "850W Bronze"
   },
   {
    "id": "983a29eba0b4",
@@ -5754,14 +5756,14 @@
    "rank": 6,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      61.48
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "aa429110dddc",
@@ -5791,14 +5793,14 @@
    "rank": 7,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Gold",
-   "mkl": "850W Gold",
    "ph": [
     [
      "2026-12-23",
      67.06
     ]
-   ]
+   ],
+   "mk": "850W Gold",
+   "mkl": "850W Gold"
   },
   {
    "id": "8bf05b219fc5",
@@ -5828,14 +5830,14 @@
    "rank": 8,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Bronze",
-   "mkl": "650W Bronze",
    "ph": [
     [
      "2026-12-23",
      75.92
     ]
-   ]
+   ],
+   "mk": "650W Bronze",
+   "mkl": "650W Bronze"
   },
   {
    "id": "6d89eb5d9c55",
@@ -5865,14 +5867,14 @@
    "rank": 9,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Bronze",
-   "mkl": "650W Bronze",
    "ph": [
     [
      "2026-12-23",
      81.29
     ]
-   ]
+   ],
+   "mk": "650W Bronze",
+   "mkl": "650W Bronze"
   },
   {
    "id": "218f36396102",
@@ -5902,14 +5904,14 @@
    "rank": 10,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Bronze",
-   "mkl": "750W Bronze",
    "ph": [
     [
      "2026-12-23",
      81.89
     ]
-   ]
+   ],
+   "mk": "750W Bronze",
+   "mkl": "750W Bronze"
   },
   {
    "id": "10bc14af92cb",
@@ -5939,14 +5941,14 @@
    "rank": 11,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "550W Bronze",
-   "mkl": "550W Bronze",
    "ph": [
     [
      "2026-12-23",
      82.22
     ]
-   ]
+   ],
+   "mk": "550W Bronze",
+   "mkl": "550W Bronze"
   },
   {
    "id": "fc0bfe66fffa",
@@ -5976,14 +5978,14 @@
    "rank": 12,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Gold",
-   "mkl": "650W Gold",
    "ph": [
     [
      "2026-12-23",
      83.81
     ]
-   ]
+   ],
+   "mk": "650W Gold",
+   "mkl": "650W Gold"
   },
   {
    "id": "5bfe17f9cc64",
@@ -6013,14 +6015,14 @@
    "rank": 13,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Bronze",
-   "mkl": "750W Bronze",
    "ph": [
     [
      "2026-12-23",
      86.2
     ]
-   ]
+   ],
+   "mk": "750W Bronze",
+   "mkl": "750W Bronze"
   },
   {
    "id": "859dfca32264",
@@ -6050,14 +6052,14 @@
    "rank": 15,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "450W Bronze",
-   "mkl": "450W Bronze",
    "ph": [
     [
      "2026-12-23",
      89.24
     ]
-   ]
+   ],
+   "mk": "450W Bronze",
+   "mkl": "450W Bronze"
   },
   {
    "id": "8dc50f95e44d",
@@ -6087,14 +6089,14 @@
    "rank": 16,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "600W Bronze",
-   "mkl": "600W Bronze",
    "ph": [
     [
      "2026-12-23",
      94.38
     ]
-   ]
+   ],
+   "mk": "600W Bronze",
+   "mkl": "600W Bronze"
   },
   {
    "id": "818055d2b75f",
@@ -6124,14 +6126,14 @@
    "rank": 17,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Gold",
-   "mkl": "850W Gold",
    "ph": [
     [
      "2026-12-23",
      99.65
     ]
-   ]
+   ],
+   "mk": "850W Gold",
+   "mkl": "850W Gold"
   },
   {
    "id": "a7978e6b883b",
@@ -6161,14 +6163,14 @@
    "rank": 18,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      102.28
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "b7f190c2e47b",
@@ -6198,14 +6200,14 @@
    "rank": 19,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      110.15
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "a4cac49e066d",
@@ -6235,14 +6237,14 @@
    "rank": 20,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "650W Gold",
-   "mkl": "650W Gold",
    "ph": [
     [
      "2026-12-23",
      110.22
     ]
-   ]
+   ],
+   "mk": "650W Gold",
+   "mkl": "650W Gold"
   },
   {
    "id": "023f0754e0f3",
@@ -6272,14 +6274,14 @@
    "rank": 21,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      113.59
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "fb98b5826f75",
@@ -6309,14 +6311,14 @@
    "rank": 22,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      113.66
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "8347aa150a9f",
@@ -6346,14 +6348,14 @@
    "rank": 23,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Gold",
-   "mkl": "850W Gold",
    "ph": [
     [
      "2026-12-23",
      119.36
     ]
-   ]
+   ],
+   "mk": "850W Gold",
+   "mkl": "850W Gold"
   },
   {
    "id": "87f77c0b629b",
@@ -6383,14 +6385,14 @@
    "rank": 24,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "750W Gold",
-   "mkl": "750W Gold",
    "ph": [
     [
      "2026-12-23",
      120.02
     ]
-   ]
+   ],
+   "mk": "750W Gold",
+   "mkl": "750W Gold"
   },
   {
    "id": "2e8c3c3c55f6",
@@ -6420,14 +6422,14 @@
    "rank": 25,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Gold",
-   "mkl": "850W Gold",
    "ph": [
     [
      "2026-12-23",
      127.92
     ]
-   ]
+   ],
+   "mk": "850W Gold",
+   "mkl": "850W Gold"
   },
   {
    "id": "2307854dccb1",
@@ -6457,14 +6459,14 @@
    "rank": 26,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "500W Gold",
-   "mkl": "500W Gold",
    "ph": [
     [
      "2026-12-23",
      133.38
     ]
-   ]
+   ],
+   "mk": "500W Gold",
+   "mkl": "500W Gold"
   },
   {
    "id": "ad8519132f6d",
@@ -6494,14 +6496,14 @@
    "rank": 27,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Platinum",
-   "mkl": "850W Platinum",
    "ph": [
     [
      "2026-12-23",
      137.36
     ]
-   ]
+   ],
+   "mk": "850W Platinum",
+   "mkl": "850W Platinum"
   },
   {
    "id": "badc7d3cb1b5",
@@ -6531,14 +6533,14 @@
    "rank": 28,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "700W Gold",
-   "mkl": "700W Gold",
    "ph": [
     [
      "2026-12-23",
      138.89
     ]
-   ]
+   ],
+   "mk": "700W Gold",
+   "mkl": "700W Gold"
   },
   {
    "id": "0b334980fed3",
@@ -6568,14 +6570,14 @@
    "rank": 29,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "1300W Platinum",
-   "mkl": "1300W Platinum",
    "ph": [
     [
      "2026-12-23",
      140.64
     ]
-   ]
+   ],
+   "mk": "1300W Platinum",
+   "mkl": "1300W Platinum"
   },
   {
    "id": "2a3efc975f2d",
@@ -6605,14 +6607,14 @@
    "rank": 30,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "850W Gold",
-   "mkl": "850W Gold",
    "ph": [
     [
      "2026-12-23",
      144.95
     ]
-   ]
+   ],
+   "mk": "850W Gold",
+   "mkl": "850W Gold"
   },
   {
    "id": "e6f72549ff10",
@@ -7410,15 +7412,15 @@
    "rank": 1,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 3 3200G",
-   "mkl": "Ryzen 3 3200G",
-   "xk": "Ryzen 3 3200G",
    "ph": [
     [
      "2026-12-23",
      62.47
     ]
-   ]
+   ],
+   "mk": "Ryzen 3 3200G",
+   "mkl": "Ryzen 3 3200G",
+   "xk": "Ryzen 3 3200G"
   },
   {
    "id": "5d6e8d412fe1",
@@ -7448,15 +7450,15 @@
    "rank": 2,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i3 14100F",
-   "mkl": "Core i3 14100F",
-   "xk": "Core i3 14100F",
    "ph": [
     [
      "2026-12-23",
      87.89
     ]
-   ]
+   ],
+   "mk": "Core i3 14100F",
+   "mkl": "Core i3 14100F",
+   "xk": "Core i3 14100F"
   },
   {
    "id": "593c69f4c004",
@@ -7486,15 +7488,15 @@
    "rank": 4,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 3 4100",
-   "mkl": "Ryzen 3 4100",
-   "xk": "Ryzen 3 4100",
    "ph": [
     [
      "2026-12-23",
      91.42
     ]
-   ]
+   ],
+   "mk": "Ryzen 3 4100",
+   "mkl": "Ryzen 3 4100",
+   "xk": "Ryzen 3 4100"
   },
   {
    "id": "255752464d83",
@@ -7524,15 +7526,15 @@
    "rank": 5,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 3600",
-   "mkl": "Ryzen 5 3600",
-   "xk": "Ryzen 5 3600",
    "ph": [
     [
      "2026-12-23",
      96.82
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 3600",
+   "mkl": "Ryzen 5 3600",
+   "xk": "Ryzen 5 3600"
   },
   {
    "id": "a6d867879e40",
@@ -7562,15 +7564,15 @@
    "rank": 10,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 8500G",
-   "mkl": "Ryzen 5 8500G",
-   "xk": "Ryzen 5 8500G",
    "ph": [
     [
      "2026-12-23",
      120.7
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 8500G",
+   "mkl": "Ryzen 5 8500G",
+   "xk": "Ryzen 5 8500G"
   },
   {
    "id": "1bc51b30ad3c",
@@ -7600,15 +7602,15 @@
    "rank": 12,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 7500F",
-   "mkl": "Ryzen 5 7500F",
-   "xk": "Ryzen 5 7500F",
    "ph": [
     [
      "2026-12-23",
      130.0
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 7500F",
+   "mkl": "Ryzen 5 7500F",
+   "xk": "Ryzen 5 7500F"
   },
   {
    "id": "42879f2e84b4",
@@ -7638,15 +7640,15 @@
    "rank": 14,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 7400F",
-   "mkl": "Ryzen 5 7400F",
-   "xk": "Ryzen 5 7400F",
    "ph": [
     [
      "2026-12-23",
      144.85
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 7400F",
+   "mkl": "Ryzen 5 7400F",
+   "xk": "Ryzen 5 7400F"
   },
   {
    "id": "ed2f2b70fc80",
@@ -7676,15 +7678,15 @@
    "rank": 15,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 5600XT",
-   "mkl": "Ryzen 5 5600XT",
-   "xk": "Ryzen 5 5600XT",
    "ph": [
     [
      "2026-12-23",
      146.46
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 5600XT",
+   "mkl": "Ryzen 5 5600XT",
+   "xk": "Ryzen 5 5600XT"
   },
   {
    "id": "68cb44647b53",
@@ -7714,15 +7716,15 @@
    "rank": 17,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 8400F",
-   "mkl": "Ryzen 5 8400F",
-   "xk": "Ryzen 5 8400F",
    "ph": [
     [
      "2026-12-23",
      159.11
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 8400F",
+   "mkl": "Ryzen 5 8400F",
+   "xk": "Ryzen 5 8400F"
   },
   {
    "id": "4d7d233fcb76",
@@ -7752,15 +7754,15 @@
    "rank": 20,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i3 14100T",
-   "mkl": "Core i3 14100T",
-   "xk": "Core i3 14100T",
    "ph": [
     [
      "2026-12-23",
      183.41
     ]
-   ]
+   ],
+   "mk": "Core i3 14100T",
+   "mkl": "Core i3 14100T",
+   "xk": "Core i3 14100T"
   },
   {
    "id": "1d38d11b5ae0",
@@ -7790,15 +7792,15 @@
    "rank": 21,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 7500F",
-   "mkl": "Ryzen 5 7500F",
-   "xk": "Ryzen 5 7500F",
    "ph": [
     [
      "2026-12-23",
      183.53
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 7500F",
+   "mkl": "Ryzen 5 7500F",
+   "xk": "Ryzen 5 7500F"
   },
   {
    "id": "f45967e975d1",
@@ -7828,15 +7830,15 @@
    "rank": 22,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Core i3 13100T",
-   "mkl": "Core i3 13100T",
-   "xk": "Core i3 13100T",
    "ph": [
     [
      "2026-12-23",
      193.66
     ]
-   ]
+   ],
+   "mk": "Core i3 13100T",
+   "mkl": "Core i3 13100T",
+   "xk": "Core i3 13100T"
   },
   {
    "id": "0ae0050c821f",
@@ -7866,15 +7868,15 @@
    "rank": 23,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 7500",
-   "mkl": "Ryzen 5 7500",
-   "xk": "Ryzen 5 7500",
    "ph": [
     [
      "2026-12-23",
      200.8
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 7500",
+   "mkl": "Ryzen 5 7500",
+   "xk": "Ryzen 5 7500"
   },
   {
    "id": "a0b837598600",
@@ -7904,15 +7906,15 @@
    "rank": 26,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 7 9700X",
-   "mkl": "Ryzen 7 9700X",
-   "xk": "Ryzen 7 9700X",
    "ph": [
     [
      "2026-12-23",
      222.6
     ]
-   ]
+   ],
+   "mk": "Ryzen 7 9700X",
+   "mkl": "Ryzen 7 9700X",
+   "xk": "Ryzen 7 9700X"
   },
   {
    "id": "2dc98e414a11",
@@ -7942,15 +7944,15 @@
    "rank": 27,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 9600",
-   "mkl": "Ryzen 5 9600",
-   "xk": "Ryzen 5 9600",
    "ph": [
     [
      "2026-12-23",
      225.17
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 9600",
+   "mkl": "Ryzen 5 9600",
+   "xk": "Ryzen 5 9600"
   },
   {
    "id": "4fd66002447c",
@@ -7980,15 +7982,15 @@
    "rank": 28,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 7600X",
-   "mkl": "Ryzen 5 7600X",
-   "xk": "Ryzen 5 7600X",
    "ph": [
     [
      "2026-12-23",
      226.72
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 7600X",
+   "mkl": "Ryzen 5 7600X",
+   "xk": "Ryzen 5 7600X"
   },
   {
    "id": "721411fac9f4",
@@ -8018,15 +8020,15 @@
    "rank": 29,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Ryzen 5 8600G",
-   "mkl": "Ryzen 5 8600G",
-   "xk": "Ryzen 5 8600G",
    "ph": [
     [
      "2026-12-23",
      229.37
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 8600G",
+   "mkl": "Ryzen 5 8600G",
+   "xk": "Ryzen 5 8600G"
   },
   {
    "id": "7158536f30d5",
@@ -8581,14 +8583,14 @@
    "rank": 1,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RX 6300 2GB",
-   "mkl": "RX 6300 2GB",
    "ph": [
     [
      "2026-12-23",
      299.15
     ]
-   ]
+   ],
+   "mk": "RX 6300 2GB",
+   "mkl": "RX 6300 2GB"
   },
   {
    "id": "e26b98a8c9f9",
@@ -8618,15 +8620,15 @@
    "rank": 4,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "Arc B570 10GB",
-   "mkl": "Arc B570 10GB",
-   "xk": "asrock|Arc B570 10GB|challenger oc",
    "ph": [
     [
      "2026-12-23",
      323.06
     ]
-   ]
+   ],
+   "mk": "Arc B570 10GB",
+   "mkl": "Arc B570 10GB",
+   "xk": "asrock|Arc B570 10GB|challenger oc"
   },
   {
    "id": "df48365c3c77",
@@ -8656,15 +8658,15 @@
    "rank": 6,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 3050 6GB",
-   "mkl": "RTX 3050 6GB",
-   "xk": "asus|RTX 3050 6GB|lp oc",
    "ph": [
     [
      "2026-12-23",
      349.94
     ]
-   ]
+   ],
+   "mk": "RTX 3050 6GB",
+   "mkl": "RTX 3050 6GB",
+   "xk": "asus|RTX 3050 6GB|lp oc"
   },
   {
    "id": "0d9e9c26feff",
@@ -8694,15 +8696,15 @@
    "rank": 7,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 3050 8GB",
-   "mkl": "RTX 3050 8GB",
-   "xk": "gigabyte|RTX 3050 8GB|oc windforce",
    "ph": [
     [
      "2026-12-23",
      353.86
     ]
-   ]
+   ],
+   "mk": "RTX 3050 8GB",
+   "mkl": "RTX 3050 8GB",
+   "xk": "gigabyte|RTX 3050 8GB|oc windforce"
   },
   {
    "id": "d028d3033554",
@@ -8732,15 +8734,15 @@
    "rank": 8,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 3050 8GB",
-   "mkl": "RTX 3050 8GB",
-   "xk": "zotac|RTX 3050 8GB|gaming",
    "ph": [
     [
      "2026-12-23",
      383.15
     ]
-   ]
+   ],
+   "mk": "RTX 3050 8GB",
+   "mkl": "RTX 3050 8GB",
+   "xk": "zotac|RTX 3050 8GB|gaming"
   },
   {
    "id": "cbdecd04488e",
@@ -8770,15 +8772,15 @@
    "rank": 9,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 3050 8GB",
-   "mkl": "RTX 3050 8GB",
-   "xk": "zotac|RTX 3050 8GB|gaming",
    "ph": [
     [
      "2026-12-23",
      418.81
     ]
-   ]
+   ],
+   "mk": "RTX 3050 8GB",
+   "mkl": "RTX 3050 8GB",
+   "xk": "zotac|RTX 3050 8GB|gaming"
   },
   {
    "id": "33b45b62e481",
@@ -8808,15 +8810,15 @@
    "rank": 13,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 3050 8GB",
-   "mkl": "RTX 3050 8GB",
-   "xk": "asus|RTX 3050 8GB|dual",
    "ph": [
     [
      "2026-12-23",
      455.54
     ]
-   ]
+   ],
+   "mk": "RTX 3050 8GB",
+   "mkl": "RTX 3050 8GB",
+   "xk": "asus|RTX 3050 8GB|dual"
   },
   {
    "id": "d48d16bd821e",
@@ -8846,15 +8848,15 @@
    "rank": 14,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 3060 12GB",
-   "mkl": "RTX 3060 12GB",
-   "xk": "asus|RTX 3060 12GB|dual",
    "ph": [
     [
      "2026-12-23",
      492.34
     ]
-   ]
+   ],
+   "mk": "RTX 3060 12GB",
+   "mkl": "RTX 3060 12GB",
+   "xk": "asus|RTX 3060 12GB|dual"
   },
   {
    "id": "9f7c7115a988",
@@ -8884,15 +8886,15 @@
    "rank": 15,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 3060 12GB",
-   "mkl": "RTX 3060 12GB",
-   "xk": "pny|RTX 3060 12GB|dual",
    "ph": [
     [
      "2026-12-23",
      518.84
     ]
-   ]
+   ],
+   "mk": "RTX 3060 12GB",
+   "mkl": "RTX 3060 12GB",
+   "xk": "pny|RTX 3060 12GB|dual"
   },
   {
    "id": "bbfd66c6fd61",
@@ -8922,14 +8924,14 @@
    "rank": 16,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RX 7600 8GB",
-   "mkl": "RX 7600 8GB",
    "ph": [
     [
      "2026-12-23",
      519.95
     ]
-   ]
+   ],
+   "mk": "RX 7600 8GB",
+   "mkl": "RX 7600 8GB"
   },
   {
    "id": "17a82f3dca3c",
@@ -8959,14 +8961,14 @@
    "rank": 18,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RX 7600 8GB",
-   "mkl": "RX 7600 8GB",
    "ph": [
     [
      "2026-12-23",
      536.54
     ]
-   ]
+   ],
+   "mk": "RX 7600 8GB",
+   "mkl": "RX 7600 8GB"
   },
   {
    "id": "7e40ccd58ddd",
@@ -8996,15 +8998,15 @@
    "rank": 19,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5050 8GB",
-   "mkl": "RTX 5050 8GB",
-   "xk": "asus|RTX 5050 8GB|dual",
    "ph": [
     [
      "2026-12-23",
      557.16
     ]
-   ]
+   ],
+   "mk": "RTX 5050 8GB",
+   "mkl": "RTX 5050 8GB",
+   "xk": "asus|RTX 5050 8GB|dual"
   },
   {
    "id": "8565c446a7ed",
@@ -9034,15 +9036,15 @@
    "rank": 21,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RX 7600 8GB",
-   "mkl": "RX 7600 8GB",
-   "xk": "powercolor|RX 7600 8GB|hellhound oc",
    "ph": [
     [
      "2026-12-23",
      595.61
     ]
-   ]
+   ],
+   "mk": "RX 7600 8GB",
+   "mkl": "RX 7600 8GB",
+   "xk": "powercolor|RX 7600 8GB|hellhound oc"
   },
   {
    "id": "a1f9841f6cff",
@@ -9072,15 +9074,15 @@
    "rank": 22,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti",
-   "mkl": "RTX 5060 Ti",
-   "xk": "gigabyte|RTX 5060 Ti|gaming oc",
    "ph": [
     [
      "2026-12-23",
      599.64
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti",
+   "mkl": "RTX 5060 Ti",
+   "xk": "gigabyte|RTX 5060 Ti|gaming oc"
   },
   {
    "id": "655223b36475",
@@ -9110,15 +9112,15 @@
    "rank": 24,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 8GB",
-   "mkl": "RTX 5060 8GB",
-   "xk": "gainward|RTX 5060 8GB|ghost",
    "ph": [
     [
      "2026-12-23",
      620.18
     ]
-   ]
+   ],
+   "mk": "RTX 5060 8GB",
+   "mkl": "RTX 5060 8GB",
+   "xk": "gainward|RTX 5060 8GB|ghost"
   },
   {
    "id": "36fb7d702cfc",
@@ -9148,15 +9150,15 @@
    "rank": 25,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 3060 12GB",
-   "mkl": "RTX 3060 12GB",
-   "xk": "zotac|RTX 3060 12GB|edge twin",
    "ph": [
     [
      "2026-12-23",
      624.84
     ]
-   ]
+   ],
+   "mk": "RTX 3060 12GB",
+   "mkl": "RTX 3060 12GB",
+   "xk": "zotac|RTX 3060 12GB|edge twin"
   },
   {
    "id": "58e20d3aee3e",
@@ -9186,15 +9188,15 @@
    "rank": 26,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "zotac|RTX 5060 Ti 8GB|edge gaming oc twin",
    "ph": [
     [
      "2026-12-23",
      628.92
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "zotac|RTX 5060 Ti 8GB|edge gaming oc twin"
   },
   {
    "id": "734ba0c2871b",
@@ -9224,15 +9226,15 @@
    "rank": 27,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RX 9060 XT 8GB",
-   "mkl": "RX 9060 XT 8GB",
-   "xk": "gigabyte|RX 9060 XT 8GB|gaming oc",
    "ph": [
     [
      "2026-12-23",
      639.47
     ]
-   ]
+   ],
+   "mk": "RX 9060 XT 8GB",
+   "mkl": "RX 9060 XT 8GB",
+   "xk": "gigabyte|RX 9060 XT 8GB|gaming oc"
   },
   {
    "id": "ba94fe90aa23",
@@ -9262,15 +9264,15 @@
    "rank": 28,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "palit|RTX 5060 Ti 8GB|dual oc",
    "ph": [
     [
      "2026-12-23",
      641.57
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "palit|RTX 5060 Ti 8GB|dual oc"
   },
   {
    "id": "2bd25c8301d0",
@@ -9300,15 +9302,15 @@
    "rank": 29,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "zotac|RTX 5060 Ti 8GB|edge gaming twin",
    "ph": [
     [
      "2026-12-23",
      647.29
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "zotac|RTX 5060 Ti 8GB|edge gaming twin"
   },
   {
    "id": "91095dce3007",
@@ -9338,15 +9340,15 @@
    "rank": 30,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "zotac|RTX 5060 Ti 8GB|amp gaming",
    "ph": [
     [
      "2026-12-23",
      648.34
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "zotac|RTX 5060 Ti 8GB|amp gaming"
   },
   {
    "id": "56b2ea19e053",
@@ -9376,15 +9378,15 @@
    "rank": 5,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 3050 8GB",
-   "mkl": "RTX 3050 8GB",
-   "xk": "zotac|RTX 3050 8GB|gaming",
    "ph": [
     [
      "2026-12-23",
      382.75
     ]
-   ]
+   ],
+   "mk": "RTX 3050 8GB",
+   "mkl": "RTX 3050 8GB",
+   "xk": "zotac|RTX 3050 8GB|gaming"
   },
   {
    "id": "98687d6e2ec0",
@@ -9414,15 +9416,15 @@
    "rank": 6,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 3050 8GB",
-   "mkl": "RTX 3050 8GB",
-   "xk": "zotac|RTX 3050 8GB|gaming",
    "ph": [
     [
      "2026-12-23",
      419.11
     ]
-   ]
+   ],
+   "mk": "RTX 3050 8GB",
+   "mkl": "RTX 3050 8GB",
+   "xk": "zotac|RTX 3050 8GB|gaming"
   },
   {
    "id": "d145a7344cb7",
@@ -9452,15 +9454,15 @@
    "rank": 11,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RX 7600 8GB",
-   "mkl": "RX 7600 8GB",
-   "xk": "powercolor|RX 7600 8GB|hellhound oc",
    "ph": [
     [
      "2026-12-23",
      594.97
     ]
-   ]
+   ],
+   "mk": "RX 7600 8GB",
+   "mkl": "RX 7600 8GB",
+   "xk": "powercolor|RX 7600 8GB|hellhound oc"
   },
   {
    "id": "e6b658b6cec2",
@@ -9490,15 +9492,15 @@
    "rank": 13,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 8GB",
-   "mkl": "RTX 5060 8GB",
-   "xk": "gainward|RTX 5060 8GB|ghost",
    "ph": [
     [
      "2026-12-23",
      619.5
     ]
-   ]
+   ],
+   "mk": "RTX 5060 8GB",
+   "mkl": "RTX 5060 8GB",
+   "xk": "gainward|RTX 5060 8GB|ghost"
   },
   {
    "id": "e58fbf6c98e0",
@@ -9528,15 +9530,15 @@
    "rank": 16,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "palit|RTX 5060 Ti 8GB|dual oc",
    "ph": [
     [
      "2026-12-23",
      641.57
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "palit|RTX 5060 Ti 8GB|dual oc"
   },
   {
    "id": "3dc882e8361b",
@@ -9566,15 +9568,15 @@
    "rank": 17,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "palit|RTX 5060 Ti 8GB|oc",
    "ph": [
     [
      "2026-12-23",
      646.52
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "palit|RTX 5060 Ti 8GB|oc"
   },
   {
    "id": "9a351f4a51b9",
@@ -9604,15 +9606,15 @@
    "rank": 18,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "zotac|RTX 5060 Ti 8GB|edge gaming twin",
    "ph": [
     [
      "2026-12-23",
      646.6
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "zotac|RTX 5060 Ti 8GB|edge gaming twin"
   },
   {
    "id": "ef4774b482a9",
@@ -9642,15 +9644,15 @@
    "rank": 19,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "zotac|RTX 5060 Ti 8GB|amp gaming",
    "ph": [
     [
      "2026-12-23",
      647.28
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "zotac|RTX 5060 Ti 8GB|amp gaming"
   },
   {
    "id": "e4d40de68833",
@@ -9680,15 +9682,15 @@
    "rank": 20,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "palit|RTX 5060 Ti 8GB|oc white",
    "ph": [
     [
      "2026-12-23",
      708.71
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "palit|RTX 5060 Ti 8GB|oc white"
   },
   {
    "id": "8265396f8ffd",
@@ -9718,15 +9720,15 @@
    "rank": 21,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RX 9070 GRE 12GB",
-   "mkl": "RX 9070 GRE 12GB",
-   "xk": "asrock|RX 9070 GRE 12GB|challenger",
    "ph": [
     [
      "2026-12-23",
      726.46
     ]
-   ]
+   ],
+   "mk": "RX 9070 GRE 12GB",
+   "mkl": "RX 9070 GRE 12GB",
+   "xk": "asrock|RX 9070 GRE 12GB|challenger"
   },
   {
    "id": "b4a229d8b3e7",
@@ -9756,15 +9758,15 @@
    "rank": 23,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RX 9060 XT 16GB",
-   "mkl": "RX 9060 XT 16GB",
-   "xk": "asrock|RX 9060 XT 16GB|challenger oc",
    "ph": [
     [
      "2026-12-23",
      894.83
     ]
-   ]
+   ],
+   "mk": "RX 9060 XT 16GB",
+   "mkl": "RX 9060 XT 16GB",
+   "xk": "asrock|RX 9060 XT 16GB|challenger oc"
   },
   {
    "id": "0d81f096bff9",
@@ -9794,15 +9796,15 @@
    "rank": 25,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RX 9070 16GB",
-   "mkl": "RX 9070 16GB",
-   "xk": "asrock|RX 9070 16GB|legend oc steel",
    "ph": [
     [
      "2026-12-23",
      909.28
     ]
-   ]
+   ],
+   "mk": "RX 9070 16GB",
+   "mkl": "RX 9070 16GB",
+   "xk": "asrock|RX 9070 16GB|legend oc steel"
   },
   {
    "id": "c95d0b85380b",
@@ -9832,15 +9834,15 @@
    "rank": 26,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5060 Ti 16GB",
-   "mkl": "RTX 5060 Ti 16GB",
-   "xk": "zotac|RTX 5060 Ti 16GB|edge gaming oc twin",
    "ph": [
     [
      "2026-12-23",
      933.64
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 16GB",
+   "mkl": "RTX 5060 Ti 16GB",
+   "xk": "zotac|RTX 5060 Ti 16GB|edge gaming oc twin"
   },
   {
    "id": "82a60e8236c9",
@@ -9870,15 +9872,15 @@
    "rank": 27,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5070 12GB",
-   "mkl": "RTX 5070 12GB",
-   "xk": "palit|RTX 5070 12GB|infinity",
    "ph": [
     [
      "2026-12-23",
      936.91
     ]
-   ]
+   ],
+   "mk": "RTX 5070 12GB",
+   "mkl": "RTX 5070 12GB",
+   "xk": "palit|RTX 5070 12GB|infinity"
   },
   {
    "id": "8bfd666dbf14",
@@ -9908,15 +9910,15 @@
    "rank": 30,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:57:26Z",
-   "mk": "RTX 5070 12GB",
-   "mkl": "RTX 5070 12GB",
-   "xk": "zotac|RTX 5070 12GB|gaming oc solid",
    "ph": [
     [
      "2026-12-23",
      1014.86
     ]
-   ]
+   ],
+   "mk": "RTX 5070 12GB",
+   "mkl": "RTX 5070 12GB",
+   "xk": "zotac|RTX 5070 12GB|gaming oc solid"
   },
   {
    "id": "11e52ec58a2c",
@@ -10891,15 +10893,15 @@
    "rank": 2,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Ryzen 3 3200G",
-   "mkl": "Ryzen 3 3200G",
-   "xk": "Ryzen 3 3200G",
    "ph": [
     [
      "2026-12-23",
      64.52
     ]
-   ]
+   ],
+   "mk": "Ryzen 3 3200G",
+   "mkl": "Ryzen 3 3200G",
+   "xk": "Ryzen 3 3200G"
   },
   {
    "id": "100a8b7bdb21",
@@ -10929,15 +10931,15 @@
    "rank": 4,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Core i5 10400F",
-   "mkl": "Core i5 10400F",
-   "xk": "Core i5 10400F",
    "ph": [
     [
      "2026-12-23",
      89.18
     ]
-   ]
+   ],
+   "mk": "Core i5 10400F",
+   "mkl": "Core i5 10400F",
+   "xk": "Core i5 10400F"
   },
   {
    "id": "c46e604efe0f",
@@ -10967,15 +10969,15 @@
    "rank": 7,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Core i3 12100F",
-   "mkl": "Core i3 12100F",
-   "xk": "Core i3 12100F",
    "ph": [
     [
      "2026-12-23",
      102.84
     ]
-   ]
+   ],
+   "mk": "Core i3 12100F",
+   "mkl": "Core i3 12100F",
+   "xk": "Core i3 12100F"
   },
   {
    "id": "2a8b2dbe83d9",
@@ -11005,15 +11007,15 @@
    "rank": 11,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Core i3 12100",
-   "mkl": "Core i3 12100",
-   "xk": "Core i3 12100",
    "ph": [
     [
      "2026-12-23",
      112.49
     ]
-   ]
+   ],
+   "mk": "Core i3 12100",
+   "mkl": "Core i3 12100",
+   "xk": "Core i3 12100"
   },
   {
    "id": "70b034512c46",
@@ -11043,15 +11045,15 @@
    "rank": 17,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Core i3 14100",
-   "mkl": "Core i3 14100",
-   "xk": "Core i3 14100",
    "ph": [
     [
      "2026-12-23",
      124.1
     ]
-   ]
+   ],
+   "mk": "Core i3 14100",
+   "mkl": "Core i3 14100",
+   "xk": "Core i3 14100"
   },
   {
    "id": "e0fb69c7e33f",
@@ -11081,15 +11083,15 @@
    "rank": 28,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Ryzen 5 8500G",
-   "mkl": "Ryzen 5 8500G",
-   "xk": "Ryzen 5 8500G",
    "ph": [
     [
      "2026-12-23",
      147.62
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 8500G",
+   "mkl": "Ryzen 5 8500G",
+   "xk": "Ryzen 5 8500G"
   },
   {
    "id": "e92ee45a3e1c",
@@ -11119,14 +11121,14 @@
    "rank": 10,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "550W Bronze",
-   "mkl": "550W Bronze",
    "ph": [
     [
      "2026-12-23",
      82.15
     ]
-   ]
+   ],
+   "mk": "550W Bronze",
+   "mkl": "550W Bronze"
   },
   {
    "id": "f27e4daec616",
@@ -11156,14 +11158,14 @@
    "rank": 4,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "850W Bronze",
-   "mkl": "850W Bronze",
    "ph": [
     [
      "2026-12-23",
      50.29
     ]
-   ]
+   ],
+   "mk": "850W Bronze",
+   "mkl": "850W Bronze"
   },
   {
    "id": "3350a655a7b2",
@@ -11193,14 +11195,14 @@
    "rank": 14,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "750W Bronze",
-   "mkl": "750W Bronze",
    "ph": [
     [
      "2026-12-23",
      89.18
     ]
-   ]
+   ],
+   "mk": "750W Bronze",
+   "mkl": "750W Bronze"
   },
   {
    "id": "45e9ad2a749a",
@@ -11230,15 +11232,15 @@
    "rank": 3,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Core i5 10400F",
-   "mkl": "Core i5 10400F",
-   "xk": "Core i5 10400F",
    "ph": [
     [
      "2026-12-23",
      89.18
     ]
-   ]
+   ],
+   "mk": "Core i5 10400F",
+   "mkl": "Core i5 10400F",
+   "xk": "Core i5 10400F"
   },
   {
    "id": "2046b10ff0d5",
@@ -11268,15 +11270,15 @@
    "rank": 6,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Ryzen 5 8400F",
-   "mkl": "Ryzen 5 8400F",
-   "xk": "Ryzen 5 8400F",
    "ph": [
     [
      "2026-12-23",
      103.74
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 8400F",
+   "mkl": "Ryzen 5 8400F",
+   "xk": "Ryzen 5 8400F"
   },
   {
    "id": "6077346e3caa",
@@ -11306,15 +11308,15 @@
    "rank": 7,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Ryzen 5 5600",
-   "mkl": "Ryzen 5 5600",
-   "xk": "Ryzen 5 5600",
    "ph": [
     [
      "2026-12-23",
      114.13
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 5600",
+   "mkl": "Ryzen 5 5600",
+   "xk": "Ryzen 5 5600"
   },
   {
    "id": "a97b607ba80d",
@@ -11344,15 +11346,15 @@
    "rank": 8,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Core i5 12400F",
-   "mkl": "Core i5 12400F",
-   "xk": "Core i5 12400F",
    "ph": [
     [
      "2026-12-23",
      114.13
     ]
-   ]
+   ],
+   "mk": "Core i5 12400F",
+   "mkl": "Core i5 12400F",
+   "xk": "Core i5 12400F"
   },
   {
    "id": "75059e25ee21",
@@ -11382,15 +11384,15 @@
    "rank": 9,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Core i3 13100F",
-   "mkl": "Core i3 13100F",
-   "xk": "Core i3 13100F",
    "ph": [
     [
      "2026-12-23",
      118.87
     ]
-   ]
+   ],
+   "mk": "Core i3 13100F",
+   "mkl": "Core i3 13100F",
+   "xk": "Core i3 13100F"
   },
   {
    "id": "072e335d12c5",
@@ -11420,15 +11422,15 @@
    "rank": 11,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Ryzen 3 4300G",
-   "mkl": "Ryzen 3 4300G",
-   "xk": "Ryzen 3 4300G",
    "ph": [
     [
      "2026-12-23",
      120.72
     ]
-   ]
+   ],
+   "mk": "Ryzen 3 4300G",
+   "mkl": "Ryzen 3 4300G",
+   "xk": "Ryzen 3 4300G"
   },
   {
    "id": "ad88b6663636",
@@ -11458,15 +11460,15 @@
    "rank": 13,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Ryzen 7 5700X",
-   "mkl": "Ryzen 7 5700X",
-   "xk": "Ryzen 7 5700X",
    "ph": [
     [
      "2026-12-23",
      143.54
     ]
-   ]
+   ],
+   "mk": "Ryzen 7 5700X",
+   "mkl": "Ryzen 7 5700X",
+   "xk": "Ryzen 7 5700X"
   },
   {
    "id": "0574add4ce74",
@@ -11496,15 +11498,15 @@
    "rank": 16,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Ryzen 5 8600G",
-   "mkl": "Ryzen 5 8600G",
-   "xk": "Ryzen 5 8600G",
    "ph": [
     [
      "2026-12-23",
      158.78
     ]
-   ]
+   ],
+   "mk": "Ryzen 5 8600G",
+   "mkl": "Ryzen 5 8600G",
+   "xk": "Ryzen 5 8600G"
   },
   {
    "id": "0119290fb101",
@@ -11534,15 +11536,15 @@
    "rank": 18,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Ryzen 7 7700",
-   "mkl": "Ryzen 7 7700",
-   "xk": "Ryzen 7 7700",
    "ph": [
     [
      "2026-12-23",
      172.94
     ]
-   ]
+   ],
+   "mk": "Ryzen 7 7700",
+   "mkl": "Ryzen 7 7700",
+   "xk": "Ryzen 7 7700"
   },
   {
    "id": "e090f38ab149",
@@ -11572,15 +11574,15 @@
    "rank": 19,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Core i5 13400",
-   "mkl": "Core i5 13400",
-   "xk": "Core i5 13400",
    "ph": [
     [
      "2026-12-23",
      181.04
     ]
-   ]
+   ],
+   "mk": "Core i5 13400",
+   "mkl": "Core i5 13400",
+   "xk": "Core i5 13400"
   },
   {
    "id": "229425807730",
@@ -11610,15 +11612,15 @@
    "rank": 24,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Core i5 13400T",
-   "mkl": "Core i5 13400T",
-   "xk": "Core i5 13400T",
    "ph": [
     [
      "2026-12-23",
      212.35
     ]
-   ]
+   ],
+   "mk": "Core i5 13400T",
+   "mkl": "Core i5 13400T",
+   "xk": "Core i5 13400T"
   },
   {
    "id": "e70aa071d35e",
@@ -11648,15 +11650,15 @@
    "rank": 25,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Ryzen 7 8700F",
-   "mkl": "Ryzen 7 8700F",
-   "xk": "Ryzen 7 8700F",
    "ph": [
     [
      "2026-12-23",
      217.58
     ]
-   ]
+   ],
+   "mk": "Ryzen 7 8700F",
+   "mkl": "Ryzen 7 8700F",
+   "xk": "Ryzen 7 8700F"
   },
   {
    "id": "ef0ae3bb540f",
@@ -11686,15 +11688,15 @@
    "rank": 30,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "Core i7 12700K",
-   "mkl": "Core i7 12700K",
-   "xk": "Core i7 12700K",
    "ph": [
     [
      "2026-12-23",
      246.5
     ]
-   ]
+   ],
+   "mk": "Core i7 12700K",
+   "mkl": "Core i7 12700K",
+   "xk": "Core i7 12700K"
   },
   {
    "id": "9d566c586dc4",
@@ -12249,15 +12251,15 @@
    "rank": 2,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 3050 6GB",
-   "mkl": "RTX 3050 6GB",
-   "xk": "msi|RTX 3050 6GB|lp oc",
    "ph": [
     [
      "2026-12-23",
      315.43
     ]
-   ]
+   ],
+   "mk": "RTX 3050 6GB",
+   "mkl": "RTX 3050 6GB",
+   "xk": "msi|RTX 3050 6GB|lp oc"
   },
   {
    "id": "ce4cc52ffd73",
@@ -12287,15 +12289,15 @@
    "rank": 3,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 3050 6GB",
-   "mkl": "RTX 3050 6GB",
-   "xk": "msi|RTX 3050 6GB|2x oc ventus",
    "ph": [
     [
      "2026-12-23",
      315.43
     ]
-   ]
+   ],
+   "mk": "RTX 3050 6GB",
+   "mkl": "RTX 3050 6GB",
+   "xk": "msi|RTX 3050 6GB|2x oc ventus"
   },
   {
    "id": "315c1b702d00",
@@ -12325,15 +12327,15 @@
    "rank": 5,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 3050 6GB",
-   "mkl": "RTX 3050 6GB",
-   "xk": "asus|RTX 3050 6GB|dual",
    "ph": [
     [
      "2026-12-23",
      336.24
     ]
-   ]
+   ],
+   "mk": "RTX 3050 6GB",
+   "mkl": "RTX 3050 6GB",
+   "xk": "asus|RTX 3050 6GB|dual"
   },
   {
    "id": "7baee933b16e",
@@ -12363,15 +12365,15 @@
    "rank": 10,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 5050",
-   "mkl": "RTX 5050",
-   "xk": "gigabyte|RTX 5050|oc",
    "ph": [
     [
      "2026-12-23",
      418.88
     ]
-   ]
+   ],
+   "mk": "RTX 5050",
+   "mkl": "RTX 5050",
+   "xk": "gigabyte|RTX 5050|oc"
   },
   {
    "id": "2866b27d6238",
@@ -12401,15 +12403,15 @@
    "rank": 11,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 3060 8GB",
-   "mkl": "RTX 3060 8GB",
-   "xk": "gigabyte|RTX 3060 8GB|gaming oc",
    "ph": [
     [
      "2026-12-23",
      451.28
     ]
-   ]
+   ],
+   "mk": "RTX 3060 8GB",
+   "mkl": "RTX 3060 8GB",
+   "xk": "gigabyte|RTX 3060 8GB|gaming oc"
   },
   {
    "id": "ec4289bc9dd0",
@@ -12439,15 +12441,15 @@
    "rank": 12,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RX 7600 8GB",
-   "mkl": "RX 7600 8GB",
-   "xk": "asus|RX 7600 8GB|dual",
    "ph": [
     [
      "2026-12-23",
      451.28
     ]
-   ]
+   ],
+   "mk": "RX 7600 8GB",
+   "mkl": "RX 7600 8GB",
+   "xk": "asus|RX 7600 8GB|dual"
   },
   {
    "id": "80fed09f5b77",
@@ -12477,15 +12479,15 @@
    "rank": 17,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 5060",
-   "mkl": "RTX 5060",
-   "xk": "gigabyte|RTX 5060|eagle ice oc",
    "ph": [
     [
      "2026-12-23",
      533.98
     ]
-   ]
+   ],
+   "mk": "RTX 5060",
+   "mkl": "RTX 5060",
+   "xk": "gigabyte|RTX 5060|eagle ice oc"
   },
   {
    "id": "bad3890392fe",
@@ -12515,15 +12517,15 @@
    "rank": 20,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "asus|RTX 5060 Ti 8GB|dual",
    "ph": [
     [
      "2026-12-23",
      561.16
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "asus|RTX 5060 Ti 8GB|dual"
   },
   {
    "id": "8e2a7963461a",
@@ -12553,15 +12555,15 @@
    "rank": 23,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 5060 8GB",
-   "mkl": "RTX 5060 8GB",
-   "xk": "palit|RTX 5060 8GB|oc white",
    "ph": [
     [
      "2026-12-23",
      604.68
     ]
-   ]
+   ],
+   "mk": "RTX 5060 8GB",
+   "mkl": "RTX 5060 8GB",
+   "xk": "palit|RTX 5060 8GB|oc white"
   },
   {
    "id": "fc39c4d697ee",
@@ -12591,14 +12593,14 @@
    "rank": 1,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RX 6300 2GB",
-   "mkl": "RX 6300 2GB",
    "ph": [
     [
      "2026-12-23",
      299.15
     ]
-   ]
+   ],
+   "mk": "RX 6300 2GB",
+   "mkl": "RX 6300 2GB"
   },
   {
    "id": "221b37f6ef6c",
@@ -12628,15 +12630,15 @@
    "rank": 2,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 3050 6GB",
-   "mkl": "RTX 3050 6GB",
-   "xk": "msi|RTX 3050 6GB|2x oc ventus",
    "ph": [
     [
      "2026-12-23",
      315.43
     ]
-   ]
+   ],
+   "mk": "RTX 3050 6GB",
+   "mkl": "RTX 3050 6GB",
+   "xk": "msi|RTX 3050 6GB|2x oc ventus"
   },
   {
    "id": "75bed8124487",
@@ -12666,15 +12668,15 @@
    "rank": 3,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 3050 6GB",
-   "mkl": "RTX 3050 6GB",
-   "xk": "msi|RTX 3050 6GB|lp oc",
    "ph": [
     [
      "2026-12-23",
      315.43
     ]
-   ]
+   ],
+   "mk": "RTX 3050 6GB",
+   "mkl": "RTX 3050 6GB",
+   "xk": "msi|RTX 3050 6GB|lp oc"
   },
   {
    "id": "1ccee72dade0",
@@ -12704,15 +12706,15 @@
    "rank": 4,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 3050 6GB",
-   "mkl": "RTX 3050 6GB",
-   "xk": "asus|RTX 3050 6GB|lp oc",
    "ph": [
     [
      "2026-12-23",
      349.58
     ]
-   ]
+   ],
+   "mk": "RTX 3050 6GB",
+   "mkl": "RTX 3050 6GB",
+   "xk": "asus|RTX 3050 6GB|lp oc"
   },
   {
    "id": "bed6e634ea3c",
@@ -12742,15 +12744,15 @@
    "rank": 7,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RX 7600 8GB",
-   "mkl": "RX 7600 8GB",
-   "xk": "asus|RX 7600 8GB|dual",
    "ph": [
     [
      "2026-12-23",
      451.28
     ]
-   ]
+   ],
+   "mk": "RX 7600 8GB",
+   "mkl": "RX 7600 8GB",
+   "xk": "asus|RX 7600 8GB|dual"
   },
   {
    "id": "ee4e0781754e",
@@ -12780,15 +12782,15 @@
    "rank": 8,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 3060 8GB",
-   "mkl": "RTX 3060 8GB",
-   "xk": "gigabyte|RTX 3060 8GB|gaming oc",
    "ph": [
     [
      "2026-12-23",
      451.28
     ]
-   ]
+   ],
+   "mk": "RTX 3060 8GB",
+   "mkl": "RTX 3060 8GB",
+   "xk": "gigabyte|RTX 3060 8GB|gaming oc"
   },
   {
    "id": "f3014f255e50",
@@ -12818,14 +12820,14 @@
    "rank": 9,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RX 7600 8GB",
-   "mkl": "RX 7600 8GB",
    "ph": [
     [
      "2026-12-23",
      506.28
     ]
-   ]
+   ],
+   "mk": "RX 7600 8GB",
+   "mkl": "RX 7600 8GB"
   },
   {
    "id": "76984355c6fa",
@@ -12855,15 +12857,15 @@
    "rank": 10,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 3060 12GB",
-   "mkl": "RTX 3060 12GB",
-   "xk": "pny|RTX 3060 12GB|dual",
    "ph": [
     [
      "2026-12-23",
      518.29
     ]
-   ]
+   ],
+   "mk": "RTX 3060 12GB",
+   "mkl": "RTX 3060 12GB",
+   "xk": "pny|RTX 3060 12GB|dual"
   },
   {
    "id": "bfcba571a581",
@@ -12893,15 +12895,15 @@
    "rank": 12,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 5060 8GB",
-   "mkl": "RTX 5060 8GB",
-   "xk": "palit|RTX 5060 8GB|oc white",
    "ph": [
     [
      "2026-12-23",
      604.04
     ]
-   ]
+   ],
+   "mk": "RTX 5060 8GB",
+   "mkl": "RTX 5060 8GB",
+   "xk": "palit|RTX 5060 8GB|oc white"
   },
   {
    "id": "ea6e0633d451",
@@ -12931,15 +12933,15 @@
    "rank": 14,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 3060 12GB",
-   "mkl": "RTX 3060 12GB",
-   "xk": "zotac|RTX 3060 12GB|edge twin",
    "ph": [
     [
      "2026-12-23",
      626.12
     ]
-   ]
+   ],
+   "mk": "RTX 3060 12GB",
+   "mkl": "RTX 3060 12GB",
+   "xk": "zotac|RTX 3060 12GB|edge twin"
   },
   {
    "id": "0d06df11d19a",
@@ -12969,15 +12971,15 @@
    "rank": 15,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 5060 Ti 8GB",
-   "mkl": "RTX 5060 Ti 8GB",
-   "xk": "zotac|RTX 5060 Ti 8GB|edge gaming oc twin",
    "ph": [
     [
      "2026-12-23",
      627.91
     ]
-   ]
+   ],
+   "mk": "RTX 5060 Ti 8GB",
+   "mkl": "RTX 5060 Ti 8GB",
+   "xk": "zotac|RTX 5060 Ti 8GB|edge gaming oc twin"
   },
   {
    "id": "4b59a191adbb",
@@ -13007,14 +13009,14 @@
    "rank": 22,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 2000 16GB",
-   "mkl": "RTX 2000 16GB",
    "ph": [
     [
      "2026-12-23",
      878.88
     ]
-   ]
+   ],
+   "mk": "RTX 2000 16GB",
+   "mkl": "RTX 2000 16GB"
   },
   {
    "id": "a4a60bf204a6",
@@ -13044,15 +13046,15 @@
    "rank": 24,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 5060 8GB",
-   "mkl": "RTX 5060 8GB",
-   "xk": "msi|RTX 5060 8GB|2x oc ventus",
    "ph": [
     [
      "2026-12-23",
      895.28
     ]
-   ]
+   ],
+   "mk": "RTX 5060 8GB",
+   "mkl": "RTX 5060 8GB",
+   "xk": "msi|RTX 5060 8GB|2x oc ventus"
   },
   {
    "id": "576ee0feb3cf",
@@ -13082,15 +13084,15 @@
    "rank": 28,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 5070 12GB",
-   "mkl": "RTX 5070 12GB",
-   "xk": "asus|RTX 5070 12GB|gaming",
    "ph": [
     [
      "2026-12-23",
      961.97
     ]
-   ]
+   ],
+   "mk": "RTX 5070 12GB",
+   "mkl": "RTX 5070 12GB",
+   "xk": "asus|RTX 5070 12GB|gaming"
   },
   {
    "id": "804683091e97",
@@ -13120,15 +13122,15 @@
    "rank": 29,
    "rank_by": "Shop feed",
    "first_seen": "2026-12-23T13:51:40Z",
-   "mk": "RTX 5070 12GB",
-   "mkl": "RTX 5070 12GB",
-   "xk": "zotac|RTX 5070 12GB|edge gaming oc twin",
    "ph": [
     [
      "2026-12-23",
      1011.8
     ]
-   ]
+   ],
+   "mk": "RTX 5070 12GB",
+   "mkl": "RTX 5070 12GB",
+   "xk": "zotac|RTX 5070 12GB|edge gaming oc twin"
   },
   {
    "id": "5bf1727abd3e",
@@ -13153,7 +13155,7 @@
    "img": "https://media.box.co.uk/product/A/c/Acer_20Nitro_2020_20DG.E5VEK.009_20_9_.jpg?height=350",
    "snapshot": true,
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-23T14:10:42Z",
+   "verified": "2026-12-23T14:21:22Z",
    "first_seen": "2026-12-23T13:51:40Z",
    "ph": [
     [
@@ -13185,7 +13187,7 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw983b8056/images/data/product/7a/fb5d44/fde1ffdd7e8e47ac351c32ceca52327c5dd9dd51.jpg?sw=500",
    "snapshot": true,
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-23T14:10:40Z",
+   "verified": "2026-12-23T14:21:20Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "prev_p": 1299.95,
    "dropped_at": "2026-12-23T13:47:59Z",
@@ -13224,10 +13226,10 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw8641a882/images/data/product/d7/c2e18f/c047370dbd9d36cd6c8b80560232e6a36bf3ab51.jpg?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 10,
+   "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-23T14:10:33Z",
+   "verified": "2026-12-23T14:21:14Z",
    "first_seen": "2026-12-23T12:39:51Z",
    "mk": "1000W Platinum",
    "mkl": "1000W Platinum",
@@ -13265,7 +13267,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-23T14:10:31Z",
+   "verified": "2026-12-23T14:21:12Z",
    "first_seen": "2026-12-23T12:39:51Z",
    "ph": [
     [
@@ -13301,7 +13303,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-23T14:10:29Z",
+   "verified": "2026-12-23T14:21:10Z",
    "first_seen": "2026-12-23T12:39:51Z",
    "mk": "32GB (2x16GB) DDR5-6000",
    "mkl": "32GB (2x16GB) DDR5-6000",
@@ -13339,7 +13341,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-23T14:10:27Z",
+   "verified": "2026-12-23T14:21:08Z",
    "first_seen": "2026-12-23T12:39:51Z",
    "mk": "Ryzen 5 5500F",
    "mkl": "Ryzen 5 5500F",
@@ -13348,42 +13350,6 @@
     [
      "2026-12-23",
      99.95
-    ]
-   ]
-  },
-  {
-   "id": "4a442a2ba62b",
-   "source": "Top 10 by category",
-   "retailer": "Overclockers",
-   "url": "https://www.overclockers.co.uk/ocuk-gaming-mach-0.9w-ryzen-5-5500f-rx-9060-pre-built-gaming-pc/FS-PB21-EP.html",
-   "thread": null,
-   "t": "prebuilt",
-   "title": "OcUK Gaming Mach 0.9W - Ryzen 5 5500F RX 9060 Pre-Built Gaming PC",
-   "cpu": "Ryzen 5 5500F",
-   "gpu": "RX 9060",
-   "ram": "16GB DDR4",
-   "sto": null,
-   "p": 1129.99,
-   "was": null,
-   "del": null,
-   "stock": "in",
-   "fin": null,
-   "posted": "2026-12-23T12:28:16Z",
-   "perf": null,
-   "tier": null,
-   "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw2bf3643b/images/data/product/ff/6350d5/265484cb6abed057d5cfc5298a9f1a51a4158f99.png?sw=500",
-   "snapshot": true,
-   "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-23T14:10:40Z",
-   "first_seen": "2026-12-20T21:57:30Z",
-   "ph": [
-    [
-     "2026-12-20",
-     959.99
-    ],
-    [
-     "2026-12-23",
-     959.99
     ]
    ]
   },
@@ -13410,7 +13376,7 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dwb1e82bc6/images/data/product/a8/6b2e62/c0802b9f132d022ee8561d14d87e8ce564d42630.jpg?sw=500",
    "snapshot": true,
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-23T14:10:40Z",
+   "verified": "2026-12-23T14:21:20Z",
    "first_seen": "2026-12-22T15:08:25Z",
    "ph": [
     [
@@ -13446,7 +13412,7 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dwf2c55e55/images/data/product/11/81ae7a/7cd35eae59fb653c7633d5f322563b94d431be9c.jpg?sw=500",
    "snapshot": true,
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-23T14:10:40Z",
+   "verified": "2026-12-23T14:21:20Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -13486,7 +13452,7 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dwb4a58094/images/data/product/66/91d251/ebd66ff2b8e53e1ac3c7eb5f907907467c642edf.png?sw=500",
    "snapshot": true,
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-23T14:10:40Z",
+   "verified": "2026-12-23T14:21:20Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -13500,6 +13466,42 @@
     [
      "2026-12-23",
      2199.95
+    ]
+   ]
+  },
+  {
+   "id": "4a442a2ba62b",
+   "source": "Top 10 by category",
+   "retailer": "Overclockers",
+   "url": "https://www.overclockers.co.uk/ocuk-gaming-mach-0.9w-ryzen-5-5500f-rx-9060-pre-built-gaming-pc/FS-PB21-EP.html",
+   "thread": null,
+   "t": "prebuilt",
+   "title": "OcUK Gaming Mach 0.9W - Ryzen 5 5500F RX 9060 Pre-Built Gaming PC",
+   "cpu": "Ryzen 5 5500F",
+   "gpu": "RX 9060",
+   "ram": "16GB DDR4",
+   "sto": null,
+   "p": 1129.99,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-23T12:28:16Z",
+   "perf": null,
+   "tier": null,
+   "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw2bf3643b/images/data/product/ff/6350d5/265484cb6abed057d5cfc5298a9f1a51a4158f99.png?sw=500",
+   "snapshot": true,
+   "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
+   "verified": "2026-12-23T14:21:20Z",
+   "first_seen": "2026-12-20T21:57:30Z",
+   "ph": [
+    [
+     "2026-12-20",
+     959.99
+    ],
+    [
+     "2026-12-23",
+     959.99
     ]
    ]
   },
@@ -13526,7 +13528,7 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dwfbf8e6d8/images/data/product/e9/5b29b1/bad733ec138cf977cb75ba923366c12211bfceea.png?sw=500",
    "snapshot": true,
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-23T14:10:40Z",
+   "verified": "2026-12-23T14:21:20Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -13562,7 +13564,7 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw93d2592e/images/data/product/e7/c3b793/754cbf0ff3e99d59c6c97e3dca702071b0fdc5e8.png?sw=500",
    "snapshot": true,
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-23T14:10:40Z",
+   "verified": "2026-12-23T14:21:20Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -13602,7 +13604,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-23T14:10:38Z",
+   "verified": "2026-12-23T14:21:18Z",
    "first_seen": "2026-12-23T12:17:42Z",
    "ph": [
     [
@@ -13635,10 +13637,10 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw3dcaac9d/images/data/product/89/869485/7c628f774d124151447ca22b76c2d6a2110cbde5.jpg?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 9,
+   "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-23T14:10:33Z",
+   "verified": "2026-12-23T14:21:14Z",
    "first_seen": "2026-12-23T12:17:42Z",
    "mk": "850W Gold",
    "mkl": "850W Gold",
@@ -13676,7 +13678,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-23T14:10:31Z",
+   "verified": "2026-12-23T14:21:12Z",
    "first_seen": "2026-12-23T12:17:42Z",
    "ph": [
     [
@@ -13783,7 +13785,7 @@
    "img": "https://media.box.co.uk/product/1/4/1448b4ea71b1f324a606fa0b68e08b7e.jpg?height=350",
    "snapshot": true,
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-23T14:10:42Z",
+   "verified": "2026-12-23T14:21:22Z",
    "first_seen": "2026-12-23T11:23:37Z",
    "ph": [
     [
@@ -13815,7 +13817,7 @@
    "img": "https://media.box.co.uk/product/a/5/a52c76c1ddd1a3671f5f79298a284895.jpg?height=350",
    "snapshot": true,
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-23T14:10:42Z",
+   "verified": "2026-12-23T14:21:22Z",
    "first_seen": "2026-12-23T08:37:47Z",
    "ph": [
     [
@@ -13851,7 +13853,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-23T14:10:17Z",
+   "verified": "2026-12-23T14:20:59Z",
    "first_seen": "2026-12-23T06:27:45Z",
    "ph": [
     [
@@ -13887,7 +13889,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-23T14:10:21Z",
+   "verified": "2026-12-23T14:21:03Z",
    "first_seen": "2026-12-23T05:57:27Z",
    "ph": [
     [
@@ -13923,7 +13925,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-23T14:10:29Z",
+   "verified": "2026-12-23T14:21:10Z",
    "first_seen": "2026-12-23T02:27:36Z",
    "mk": "32GB (2x16GB) DDR5-6000",
    "mkl": "32GB (2x16GB) DDR5-6000",
@@ -13961,7 +13963,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-23T14:10:29Z",
+   "verified": "2026-12-23T14:21:10Z",
    "first_seen": "2026-12-23T02:27:36Z",
    "mk": "32GB (2x16GB) DDR5-6000",
    "mkl": "32GB (2x16GB) DDR5-6000",
@@ -13999,7 +14001,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-23T14:10:29Z",
+   "verified": "2026-12-23T14:21:10Z",
    "first_seen": "2026-12-23T02:27:36Z",
    "mk": "32GB (2x16GB) DDR5-6000",
    "mkl": "32GB (2x16GB) DDR5-6000",
@@ -14037,7 +14039,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-23T14:10:29Z",
+   "verified": "2026-12-23T14:21:10Z",
    "first_seen": "2026-12-23T02:27:36Z",
    "mk": "32GB (2x16GB) DDR5-6000",
    "mkl": "32GB (2x16GB) DDR5-6000",
@@ -14075,7 +14077,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-23T14:10:29Z",
+   "verified": "2026-12-23T14:21:10Z",
    "first_seen": "2026-12-23T02:27:36Z",
    "mk": "32GB (2x16GB) DDR5-6000",
    "mkl": "32GB (2x16GB) DDR5-6000",
@@ -14113,7 +14115,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-23T14:10:29Z",
+   "verified": "2026-12-23T14:21:10Z",
    "first_seen": "2026-12-23T02:27:36Z",
    "mk": "64GB (2x32GB) DDR5-5600",
    "mkl": "64GB (2x32GB) DDR5-5600",
@@ -14151,7 +14153,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-23T14:10:29Z",
+   "verified": "2026-12-23T14:21:10Z",
    "first_seen": "2026-12-23T02:27:36Z",
    "mk": "32GB (2x16GB) DDR5-6000",
    "mkl": "32GB (2x16GB) DDR5-6000",
@@ -14189,7 +14191,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-23T14:10:29Z",
+   "verified": "2026-12-23T14:21:10Z",
    "first_seen": "2026-12-23T02:27:36Z",
    "mk": "32GB (2x16GB) DDR4-3200",
    "mkl": "32GB (2x16GB) DDR4-3200",
@@ -14227,7 +14229,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-23T14:10:17Z",
+   "verified": "2026-12-23T14:20:59Z",
    "first_seen": "2026-12-23T00:47:30Z",
    "ph": [
     [
@@ -14263,7 +14265,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-23T14:10:15Z",
+   "verified": "2026-12-23T14:20:57Z",
    "first_seen": "2026-12-23T00:47:30Z",
    "mk": "64GB (2x32GB) DDR5-6000",
    "mkl": "64GB (2x32GB) DDR5-6000",
@@ -14301,7 +14303,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-23T14:10:13Z",
+   "verified": "2026-12-23T14:20:55Z",
    "first_seen": "2026-12-23T00:47:30Z",
    "ph": [
     [
@@ -14337,7 +14339,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-23T14:10:21Z",
+   "verified": "2026-12-23T14:21:03Z",
    "first_seen": "2026-12-23T00:38:00Z",
    "ph": [
     [
@@ -14373,7 +14375,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-23T14:10:17Z",
+   "verified": "2026-12-23T14:20:59Z",
    "first_seen": "2026-12-23T00:17:35Z",
    "ph": [
     [
@@ -14409,7 +14411,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-23T14:10:15Z",
+   "verified": "2026-12-23T14:20:57Z",
    "first_seen": "2026-12-23T00:17:35Z",
    "mk": "32GB (2x16GB) DDR4-3200",
    "mkl": "32GB (2x16GB) DDR4-3200",
@@ -14447,7 +14449,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-23T14:10:11Z",
+   "verified": "2026-12-23T14:20:53Z",
    "first_seen": "2026-12-23T00:17:35Z",
    "mk": "Core i5 14600KF",
    "mkl": "Core i5 14600KF",
@@ -14486,7 +14488,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-23T14:10:09Z",
+   "verified": "2026-12-23T14:20:51Z",
    "first_seen": "2026-12-23T00:17:35Z",
    "mk": "RTX 5060 Ti 16GB",
    "mkl": "RTX 5060 Ti 16GB",
@@ -14525,7 +14527,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-23T14:10:19Z",
+   "verified": "2026-12-23T14:21:01Z",
    "first_seen": "2026-12-23T00:08:15Z",
    "mk": "850W Gold",
    "mkl": "850W Gold",
@@ -14563,7 +14565,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-23T14:10:17Z",
+   "verified": "2026-12-23T14:20:59Z",
    "first_seen": "2026-12-22T18:10:25Z",
    "ph": [
     [
@@ -14599,7 +14601,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-23T14:10:11Z",
+   "verified": "2026-12-23T14:20:53Z",
    "first_seen": "2026-10-11T18:32:37Z",
    "mk": "Ryzen 7 7700X3D",
    "mkl": "Ryzen 7 7700X3D",
@@ -14750,7 +14752,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-23T14:10:11Z",
+   "verified": "2026-12-23T14:20:53Z",
    "first_seen": "2026-12-22T00:47:38Z",
    "mk": "Ryzen 7 5800X3D",
    "mkl": "Ryzen 7 5800X3D",
@@ -14793,7 +14795,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-23T14:10:19Z",
+   "verified": "2026-12-23T14:21:01Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "650W Gold",
    "mkl": "650W Gold",
@@ -14832,10 +14834,10 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw5174ce73/images/data/product/87/1193b7/436e035041c32d55c5e670954fe3345ff439c239.jpg?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 6,
+   "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-23T14:10:33Z",
+   "verified": "2026-12-23T14:21:14Z",
    "first_seen": "2026-12-22T16:47:43Z",
    "ph": [
     [
@@ -14871,7 +14873,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-23T14:10:13Z",
+   "verified": "2026-12-23T14:20:55Z",
    "first_seen": "2026-12-14T00:43:21Z",
    "prev_p": 42.11,
    "dropped_at": "2026-12-22T15:57:31Z",
@@ -14937,7 +14939,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-23T14:10:17Z",
+   "verified": "2026-12-23T14:20:59Z",
    "first_seen": "2026-12-15T14:13:39Z",
    "prev_p": 159.08,
    "dropped_at": "2026-12-22T15:17:39Z",
@@ -14991,7 +14993,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-23T14:10:11Z",
+   "verified": "2026-12-23T14:20:53Z",
    "first_seen": "2026-12-22T15:08:25Z",
    "mk": "Core Ultra 7 265KF",
    "mkl": "Core Ultra 7 265KF",
@@ -15030,7 +15032,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-23T14:10:09Z",
+   "verified": "2026-12-23T14:20:51Z",
    "first_seen": "2026-12-22T11:47:36Z",
    "mk": "RTX 5090 32GB",
    "mkl": "RTX 5090 32GB",
@@ -15139,7 +15141,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-23T14:10:17Z",
+   "verified": "2026-12-23T14:20:59Z",
    "first_seen": "2026-12-21T14:17:28Z",
    "prev_p": 351.99,
    "dropped_at": "2026-12-22T09:38:19Z",
@@ -15181,7 +15183,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-23T14:10:21Z",
+   "verified": "2026-12-23T14:21:03Z",
    "first_seen": "2026-12-22T06:17:36Z",
    "ph": [
     [
@@ -15217,7 +15219,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-23T14:10:21Z",
+   "verified": "2026-12-23T14:21:03Z",
    "first_seen": "2026-12-22T00:38:33Z",
    "ph": [
     [
@@ -15253,7 +15255,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-23T14:10:19Z",
+   "verified": "2026-12-23T14:21:01Z",
    "first_seen": "2026-12-22T00:17:31Z",
    "mk": "550W Bronze",
    "mkl": "550W Bronze",
@@ -15291,7 +15293,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-23T14:10:17Z",
+   "verified": "2026-12-23T14:20:59Z",
    "first_seen": "2026-12-22T00:17:31Z",
    "ph": [
     [
@@ -15327,7 +15329,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-23T14:10:09Z",
+   "verified": "2026-12-23T14:20:51Z",
    "first_seen": "2026-12-21T17:17:43Z",
    "mk": "RTX 3050 6GB",
    "mkl": "RTX 3050 6GB",
@@ -15366,7 +15368,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-23T14:10:19Z",
+   "verified": "2026-12-23T14:21:01Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "1000W Gold",
    "mkl": "1000W Gold",
@@ -15408,7 +15410,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-23T14:10:09Z",
+   "verified": "2026-12-23T14:20:51Z",
    "first_seen": "2026-11-30T00:43:20Z",
    "prev_p": 774.99,
    "dropped_at": "2026-12-21T16:19:55Z",
@@ -15481,7 +15483,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-23T14:10:11Z",
+   "verified": "2026-12-23T14:20:53Z",
    "first_seen": "2026-12-21T16:19:55Z",
    "mk": "Ryzen 5 8600G",
    "mkl": "Ryzen 5 8600G",
@@ -15520,7 +15522,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-23T14:10:19Z",
+   "verified": "2026-12-23T14:21:01Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "550W Bronze",
    "mkl": "550W Bronze",
@@ -15562,7 +15564,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-23T14:10:21Z",
+   "verified": "2026-12-23T14:21:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -15602,7 +15604,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-23T14:10:19Z",
+   "verified": "2026-12-23T14:21:01Z",
    "first_seen": "2026-12-21T14:27:25Z",
    "mk": "850W Gold",
    "mkl": "850W Gold",
@@ -15640,7 +15642,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-23T14:10:11Z",
+   "verified": "2026-12-23T14:20:53Z",
    "first_seen": "2026-12-21T14:27:25Z",
    "mk": "Ryzen 7 5800X",
    "mkl": "Ryzen 7 5800X",
@@ -15679,7 +15681,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-23T14:10:21Z",
+   "verified": "2026-12-23T14:21:03Z",
    "first_seen": "2026-12-21T14:17:28Z",
    "ph": [
     [
@@ -15715,7 +15717,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-23T14:10:09Z",
+   "verified": "2026-12-23T14:20:51Z",
    "first_seen": "2026-12-18T17:43:19Z",
    "prev_p": 1244.99,
    "dropped_at": "2026-12-21T13:57:29Z",
@@ -15760,7 +15762,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-23T14:10:11Z",
+   "verified": "2026-12-23T14:20:53Z",
    "first_seen": "2026-12-21T13:57:29Z",
    "mk": "Core i5 14400",
    "mkl": "Core i5 14400",
@@ -15799,7 +15801,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-23T14:10:19Z",
+   "verified": "2026-12-23T14:21:01Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "prev_p": 207.99,
    "dropped_at": "2026-12-21T13:17:31Z",
@@ -15843,7 +15845,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-23T14:10:09Z",
+   "verified": "2026-12-23T14:20:51Z",
    "first_seen": "2026-12-18T00:13:20Z",
    "mk": "RTX 5070 Ti 16GB",
    "mkl": "RTX 5070 Ti 16GB",
@@ -15890,7 +15892,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-23T14:10:24Z",
+   "verified": "2026-12-23T14:21:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "RX 9070 XT 16GB",
    "mkl": "RX 9070 XT 16GB",
@@ -15903,6 +15905,42 @@
     [
      "2026-12-21",
      949.99
+    ]
+   ]
+  },
+  {
+   "id": "85665d7dedc5",
+   "source": "Top 10 by category",
+   "retailer": "Box",
+   "url": "https://box.co.uk/10026261-medion-erazer-engineer-x30-core-i7-gaming-pc",
+   "thread": null,
+   "t": "prebuilt",
+   "title": "Medion Erazer Engineer X30 Intel Core i7 14700 32 GB RAM 2 TB SSD RTX 5060 Ti Windows 11 Gaming PC Black",
+   "cpu": "Core i7 14700",
+   "gpu": "RTX 5060 Ti",
+   "ram": "32GB",
+   "sto": "2TB SSD",
+   "p": 1899.99,
+   "was": null,
+   "del": null,
+   "stock": "in",
+   "fin": null,
+   "posted": "2026-12-21T07:37:49Z",
+   "perf": 171.0,
+   "tier": "mid",
+   "img": "https://media.box.co.uk/product/a/3/a3bc1c26c427b5c8d21bf887985aa384.jpg?height=350",
+   "snapshot": true,
+   "page": "https://box.co.uk/gaming-pcs",
+   "verified": "2026-12-23T14:21:22Z",
+   "first_seen": "2026-12-20T21:57:30Z",
+   "ph": [
+    [
+     "2026-12-20",
+     1869.99
+    ],
+    [
+     "2026-12-21",
+     1899.99
     ]
    ]
   },
@@ -15929,7 +15967,7 @@
    "img": "https://media.box.co.uk/product/f/b/fb98b88fd5c2aed0a270e4267cfd6e9d.jpg?height=350",
    "snapshot": true,
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-23T14:10:42Z",
+   "verified": "2026-12-23T14:21:22Z",
    "first_seen": "2026-10-26T09:34:17Z",
    "prev_p": 2069.99,
    "dropped_at": "2026-12-21T07:37:49Z",
@@ -16033,42 +16071,6 @@
    ]
   },
   {
-   "id": "85665d7dedc5",
-   "source": "Top 10 by category",
-   "retailer": "Box",
-   "url": "https://box.co.uk/10026261-medion-erazer-engineer-x30-core-i7-gaming-pc",
-   "thread": null,
-   "t": "prebuilt",
-   "title": "Medion Erazer Engineer X30 Intel Core i7 14700 32 GB RAM 2 TB SSD RTX 5060 Ti Windows 11 Gaming PC Black",
-   "cpu": "Core i7 14700",
-   "gpu": "RTX 5060 Ti",
-   "ram": "32GB",
-   "sto": "2TB SSD",
-   "p": 1899.99,
-   "was": null,
-   "del": null,
-   "stock": "in",
-   "fin": null,
-   "posted": "2026-12-21T07:37:49Z",
-   "perf": 171.0,
-   "tier": "mid",
-   "img": "https://media.box.co.uk/product/a/3/a3bc1c26c427b5c8d21bf887985aa384.jpg?height=350",
-   "snapshot": true,
-   "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-23T14:10:42Z",
-   "first_seen": "2026-12-20T21:57:30Z",
-   "ph": [
-    [
-     "2026-12-20",
-     1869.99
-    ],
-    [
-     "2026-12-21",
-     1899.99
-    ]
-   ]
-  },
-  {
    "id": "e33c03845427",
    "source": "Top 10 by category",
    "retailer": "Box",
@@ -16091,7 +16093,7 @@
    "img": "https://media.box.co.uk/product/d/1/d118438ac5e5291950a037bb7e8f73e4.png?height=350",
    "snapshot": true,
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-23T14:10:42Z",
+   "verified": "2026-12-23T14:21:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "prev_p": 2169.99,
    "dropped_at": "2026-12-21T07:37:49Z",
@@ -16133,7 +16135,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-23T14:10:24Z",
+   "verified": "2026-12-23T14:21:05Z",
    "first_seen": "2026-12-21T02:47:35Z",
    "ph": [
     [
@@ -16165,7 +16167,7 @@
    "img": "https://media.box.co.uk/product/G/i/Gigabyte_20prime_203_20AP3A7N6T-5110_20_7__1.jpg?height=350",
    "snapshot": true,
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-23T14:10:42Z",
+   "verified": "2026-12-23T14:21:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16201,7 +16203,7 @@
    "img": "https://media.box.co.uk/product/8/7/87a2b4e5ad655423bf647a0116cc5d93.jpg?height=350",
    "snapshot": true,
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-23T14:10:42Z",
+   "verified": "2026-12-23T14:21:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16237,7 +16239,7 @@
    "img": "https://media.box.co.uk/product/G/i/Gigabyte_20prime_203_20AP3A7N6-5111_20_7_.jpg?height=350",
    "snapshot": true,
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-23T14:10:42Z",
+   "verified": "2026-12-23T14:21:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16273,7 +16275,7 @@
    "img": "https://media.box.co.uk/product/l/e/lenovo-legion-t5-gaming-pc_20_4_.jpg?height=350",
    "snapshot": true,
    "page": "https://box.co.uk/gaming-pcs",
-   "verified": "2026-12-23T14:10:42Z",
+   "verified": "2026-12-23T14:21:22Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16309,7 +16311,7 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw60c69e58/images/data/product/e1/f187b2/f133a18b16c6442e512c38aca1b5bb4e3fcc7715.png?sw=500",
    "snapshot": true,
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-23T14:10:40Z",
+   "verified": "2026-12-23T14:21:20Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16345,7 +16347,7 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw6de47fe6/images/data/product/55/c9adda/99fa12e07ef530b6d6ccca89f712106701df2df1.jpg?sw=500",
    "snapshot": true,
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-23T14:10:40Z",
+   "verified": "2026-12-23T14:21:20Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16381,7 +16383,7 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw36101a46/images/data/product/c4/00ab2d/358c5ed396b6bf1a55bda4fa278c992f453b635b.png?sw=500",
    "snapshot": true,
    "page": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
-   "verified": "2026-12-23T14:10:40Z",
+   "verified": "2026-12-23T14:21:20Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16421,7 +16423,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-23T14:10:38Z",
+   "verified": "2026-12-23T14:21:18Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16461,7 +16463,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-23T14:10:38Z",
+   "verified": "2026-12-23T14:21:18Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16501,7 +16503,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-23T14:10:38Z",
+   "verified": "2026-12-23T14:21:18Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16541,7 +16543,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-23T14:10:38Z",
+   "verified": "2026-12-23T14:21:18Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16581,7 +16583,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-23T14:10:38Z",
+   "verified": "2026-12-23T14:21:18Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16621,7 +16623,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-23T14:10:38Z",
+   "verified": "2026-12-23T14:21:18Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16661,7 +16663,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-23T14:10:38Z",
+   "verified": "2026-12-23T14:21:18Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16701,7 +16703,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-23T14:10:38Z",
+   "verified": "2026-12-23T14:21:18Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16741,7 +16743,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/air-cooling/coolers",
-   "verified": "2026-12-23T14:10:38Z",
+   "verified": "2026-12-23T14:21:18Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16781,7 +16783,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-23T14:10:35Z",
+   "verified": "2026-12-23T14:21:16Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16821,7 +16823,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-23T14:10:35Z",
+   "verified": "2026-12-23T14:21:16Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16861,7 +16863,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-23T14:10:35Z",
+   "verified": "2026-12-23T14:21:16Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16901,7 +16903,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-23T14:10:35Z",
+   "verified": "2026-12-23T14:21:16Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16941,7 +16943,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-23T14:10:35Z",
+   "verified": "2026-12-23T14:21:16Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -16981,7 +16983,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-23T14:10:35Z",
+   "verified": "2026-12-23T14:21:16Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17018,10 +17020,10 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dwfe86ce4e/images/data/product/fe/8e3b88/f175627abaf607013b19590baa830c24005a9659.jpg?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 8,
+   "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-23T14:10:35Z",
+   "verified": "2026-12-23T14:21:16Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17058,10 +17060,10 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw87f23c8e/images/data/product/90/758a49/00516c898def8fdccf7a951f9dcc3e3f0c6dce61.jpg?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 9,
+   "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-23T14:10:35Z",
+   "verified": "2026-12-23T14:21:16Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17098,10 +17100,10 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw95a45117/images/data/product/1d/1758b5/a9327a868be4fa80b3d9152d9b32f877dfa32484.jpg?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 10,
+   "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/cases-and-modding/pc-cases",
-   "verified": "2026-12-23T14:10:35Z",
+   "verified": "2026-12-23T14:21:16Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17138,10 +17140,10 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dwe51d6041/images/data/product/0e/b71a96/345bca2893844a2700aec8b0c32c3e079ef01e1b.png?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 2,
+   "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-23T14:10:33Z",
+   "verified": "2026-12-23T14:21:14Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17178,10 +17180,10 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dwbfd7899d/images/data/product/95/f61087/16c9e5f0bb23d555a846f168f22c56644241d89c.png?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 3,
+   "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-23T14:10:33Z",
+   "verified": "2026-12-23T14:21:14Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "750W Gold",
    "mkl": "750W Gold",
@@ -17223,7 +17225,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-23T14:10:33Z",
+   "verified": "2026-12-23T14:21:14Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "850W Gold",
    "mkl": "850W Gold",
@@ -17262,10 +17264,10 @@
    "img": "https://www.overclockers.co.uk/dw/image/v2/BLRM_PRD/on/demandware.static/-/Sites-master-catalog-ocuk/default/dw9b3e2ac2/images/data/product/f8/1ebdca/2f94e8bf95215b61fb4e34fda3c1886ef1ff32c1.png?sw=500",
    "note": "",
    "snapshot": true,
-   "rank": 7,
+   "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/pc-power-supplies",
-   "verified": "2026-12-23T14:10:33Z",
+   "verified": "2026-12-23T14:21:14Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "1000W Platinum",
    "mkl": "1000W Platinum",
@@ -17307,7 +17309,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-23T14:10:31Z",
+   "verified": "2026-12-23T14:21:12Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17347,7 +17349,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-23T14:10:31Z",
+   "verified": "2026-12-23T14:21:12Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17387,7 +17389,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-23T14:10:31Z",
+   "verified": "2026-12-23T14:21:12Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17427,7 +17429,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-23T14:10:31Z",
+   "verified": "2026-12-23T14:21:12Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17467,7 +17469,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-23T14:10:31Z",
+   "verified": "2026-12-23T14:21:12Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17507,7 +17509,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-23T14:10:31Z",
+   "verified": "2026-12-23T14:21:12Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17547,7 +17549,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-23T14:10:31Z",
+   "verified": "2026-12-23T14:21:12Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17587,7 +17589,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/motherboards",
-   "verified": "2026-12-23T14:10:31Z",
+   "verified": "2026-12-23T14:21:12Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17627,7 +17629,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/ram-computer-memory",
-   "verified": "2026-12-23T14:10:29Z",
+   "verified": "2026-12-23T14:21:10Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "128GB (2x64GB) DDR5-6000",
    "mkl": "128GB (2x64GB) DDR5-6000",
@@ -17669,7 +17671,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-23T14:10:27Z",
+   "verified": "2026-12-23T14:21:08Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "Ryzen 7 5800X3D",
    "mkl": "Ryzen 7 5800X3D",
@@ -17712,7 +17714,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-23T14:10:27Z",
+   "verified": "2026-12-23T14:21:08Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "Ryzen 7 9850X3D",
    "mkl": "Ryzen 7 9850X3D",
@@ -17755,7 +17757,7 @@
    "rank": 3,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-23T14:10:27Z",
+   "verified": "2026-12-23T14:21:08Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "Ryzen 7 9800X3D",
    "mkl": "Ryzen 7 9800X3D",
@@ -17798,7 +17800,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-23T14:10:27Z",
+   "verified": "2026-12-23T14:21:08Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "Ryzen 9 9950X3D",
    "mkl": "Ryzen 9 9950X3D",
@@ -17841,7 +17843,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-23T14:10:27Z",
+   "verified": "2026-12-23T14:21:08Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -17881,7 +17883,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-23T14:10:27Z",
+   "verified": "2026-12-23T14:21:08Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "Ryzen 7 7800X3D",
    "mkl": "Ryzen 7 7800X3D",
@@ -17924,7 +17926,7 @@
    "rank": 7,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-23T14:10:27Z",
+   "verified": "2026-12-23T14:21:08Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "Core Ultra 7 270K Plus",
    "mkl": "Core Ultra 7 270K Plus",
@@ -17967,7 +17969,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-23T14:10:27Z",
+   "verified": "2026-12-23T14:21:08Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "Ryzen 5 9600X",
    "mkl": "Ryzen 5 9600X",
@@ -18010,7 +18012,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/processors",
-   "verified": "2026-12-23T14:10:27Z",
+   "verified": "2026-12-23T14:21:08Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "Core i7 14700KF",
    "mkl": "Core i7 14700KF",
@@ -18053,7 +18055,7 @@
    "rank": 1,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-23T14:10:24Z",
+   "verified": "2026-12-23T14:21:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "RX 9070 GRE 12GB",
    "mkl": "RX 9070 GRE 12GB",
@@ -18096,7 +18098,7 @@
    "rank": 2,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-23T14:10:24Z",
+   "verified": "2026-12-23T14:21:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "RX 9070 XT 16GB",
    "mkl": "RX 9070 XT 16GB",
@@ -18139,7 +18141,7 @@
    "rank": 4,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-23T14:10:24Z",
+   "verified": "2026-12-23T14:21:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "RTX 5090 32GB",
    "mkl": "RTX 5090 32GB",
@@ -18182,7 +18184,7 @@
    "rank": 5,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-23T14:10:24Z",
+   "verified": "2026-12-23T14:21:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "RTX 5060 Ti 8GB",
    "mkl": "RTX 5060 Ti 8GB",
@@ -18225,7 +18227,7 @@
    "rank": 6,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-23T14:10:24Z",
+   "verified": "2026-12-23T14:21:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "RX 9070 XT 16GB",
    "mkl": "RX 9070 XT 16GB",
@@ -18268,7 +18270,7 @@
    "rank": 8,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-23T14:10:24Z",
+   "verified": "2026-12-23T14:21:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "RTX 5070 12GB",
    "mkl": "RTX 5070 12GB",
@@ -18311,7 +18313,7 @@
    "rank": 9,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-23T14:10:24Z",
+   "verified": "2026-12-23T14:21:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "RTX 5070 12GB",
    "mkl": "RTX 5070 12GB",
@@ -18354,7 +18356,7 @@
    "rank": 10,
    "rank_by": "Featured",
    "page": "https://www.overclockers.co.uk/pc-components/graphics-cards",
-   "verified": "2026-12-23T14:10:24Z",
+   "verified": "2026-12-23T14:21:05Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "RX 9070 XT 16GB",
    "mkl": "RX 9070 XT 16GB",
@@ -18397,7 +18399,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-23T14:10:21Z",
+   "verified": "2026-12-23T14:21:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -18437,7 +18439,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-23T14:10:21Z",
+   "verified": "2026-12-23T14:21:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -18477,7 +18479,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-23T14:10:21Z",
+   "verified": "2026-12-23T14:21:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -18517,7 +18519,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/cooling",
-   "verified": "2026-12-23T14:10:21Z",
+   "verified": "2026-12-23T14:21:03Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "ph": [
     [
@@ -18557,7 +18559,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-23T14:10:19Z",
+   "verified": "2026-12-23T14:21:01Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "750W Gold",
    "mkl": "750W Gold",
@@ -18599,7 +18601,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-23T14:10:19Z",
+   "verified": "2026-12-23T14:21:01Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "1000W Gold",
    "mkl": "1000W Gold",
@@ -18641,7 +18643,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/pc-power-supplies",
-   "verified": "2026-12-23T14:10:19Z",
+   "verified": "2026-12-23T14:21:01Z",
    "first_seen": "2026-12-20T21:57:30Z",
    "mk": "650W Gold",
    "mkl": "650W Gold",
@@ -18683,7 +18685,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-23T14:10:09Z",
+   "verified": "2026-12-23T14:20:51Z",
    "first_seen": "2026-12-20T00:13:18Z",
    "mk": "RTX 5070 12GB",
    "mkl": "RTX 5070 12GB",
@@ -18726,7 +18728,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-23T14:10:15Z",
+   "verified": "2026-12-23T14:20:57Z",
    "first_seen": "2026-12-19T11:03:53Z",
    "mk": "64GB (2x32GB) DDR5-6000",
    "mkl": "64GB (2x32GB) DDR5-6000",
@@ -18768,7 +18770,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-23T14:10:09Z",
+   "verified": "2026-12-23T14:20:51Z",
    "first_seen": "2026-12-18T00:43:30Z",
    "prev_p": 2079.99,
    "dropped_at": "2026-12-19T07:33:31Z",
@@ -18814,7 +18816,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-23T14:10:17Z",
+   "verified": "2026-12-23T14:20:59Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -18854,7 +18856,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-23T14:10:13Z",
+   "verified": "2026-12-23T14:20:55Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -18894,7 +18896,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-23T14:10:13Z",
+   "verified": "2026-12-23T14:20:55Z",
    "first_seen": "2026-12-19T00:43:24Z",
    "ph": [
     [
@@ -18934,7 +18936,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-23T14:10:15Z",
+   "verified": "2026-12-23T14:20:57Z",
    "first_seen": "2026-12-19T00:13:30Z",
    "mk": "16GB (2x8GB) DDR4-3200",
    "mkl": "16GB (2x8GB) DDR4-3200",
@@ -18976,7 +18978,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-23T14:10:11Z",
+   "verified": "2026-12-23T14:20:53Z",
    "first_seen": "2026-12-18T13:13:22Z",
    "mk": "Ryzen 5 5600X",
    "mkl": "Ryzen 5 5600X",
@@ -19019,7 +19021,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-23T14:10:09Z",
+   "verified": "2026-12-23T14:20:51Z",
    "first_seen": "2026-12-14T16:53:16Z",
    "prev_p": 2039.78,
    "dropped_at": "2026-12-16T15:34:04Z",
@@ -19122,7 +19124,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-23T14:10:15Z",
+   "verified": "2026-12-23T14:20:57Z",
    "first_seen": "2026-12-16T07:43:22Z",
    "mk": "32GB (2x16GB) DDR5-6000",
    "mkl": "32GB (2x16GB) DDR5-6000",
@@ -19311,7 +19313,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-23T14:10:15Z",
+   "verified": "2026-12-23T14:20:57Z",
    "first_seen": "2026-12-13T00:38:52Z",
    "prev_p": 59.99,
    "dropped_at": "2026-12-15T15:33:43Z",
@@ -19363,7 +19365,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-23T14:10:15Z",
+   "verified": "2026-12-23T14:20:57Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "mk": "32GB (2x16GB) DDR5-6000",
    "mkl": "32GB (2x16GB) DDR5-6000",
@@ -19409,7 +19411,7 @@
    "rank": 9,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-23T14:10:15Z",
+   "verified": "2026-12-23T14:20:57Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "mk": "64GB (2x32GB) DDR5-6000",
    "mkl": "64GB (2x32GB) DDR5-6000",
@@ -19455,7 +19457,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-23T14:10:13Z",
+   "verified": "2026-12-23T14:20:55Z",
    "first_seen": "2026-12-15T00:43:12Z",
    "ph": [
     [
@@ -19546,7 +19548,7 @@
    "rank": 8,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-23T14:10:13Z",
+   "verified": "2026-12-23T14:20:55Z",
    "first_seen": "2026-12-14T00:43:21Z",
    "ph": [
     [
@@ -19594,7 +19596,7 @@
    "rank": 3,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-23T14:10:17Z",
+   "verified": "2026-12-23T14:20:59Z",
    "first_seen": "2026-11-29T00:43:28Z",
    "ph": [
     [
@@ -19666,7 +19668,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-23T14:10:13Z",
+   "verified": "2026-12-23T14:20:55Z",
    "first_seen": "2026-12-13T02:13:21Z",
    "ph": [
     [
@@ -19714,7 +19716,7 @@
    "rank": 5,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-23T14:10:11Z",
+   "verified": "2026-12-23T14:20:53Z",
    "first_seen": "2026-12-13T00:12:29Z",
    "mk": "Ryzen 5 8400F",
    "mkl": "Ryzen 5 8400F",
@@ -19765,7 +19767,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-23T14:10:13Z",
+   "verified": "2026-12-23T14:20:55Z",
    "first_seen": "2026-12-12T00:43:31Z",
    "ph": [
     [
@@ -19874,7 +19876,7 @@
    "rank": 2,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/graphic-cards",
-   "verified": "2026-12-23T14:10:09Z",
+   "verified": "2026-12-23T14:20:51Z",
    "first_seen": "2026-12-05T18:23:10Z",
    "prev_p": 1998.99,
    "dropped_at": "2026-12-10T18:03:57Z",
@@ -19943,7 +19945,7 @@
    "rank": 10,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/processors",
-   "verified": "2026-12-23T14:10:11Z",
+   "verified": "2026-12-23T14:20:53Z",
    "first_seen": "2026-12-10T13:04:08Z",
    "mk": "Core i5 12600KF",
    "mkl": "Core i5 12600KF",
@@ -19998,7 +20000,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/motherboards",
-   "verified": "2026-12-23T14:10:17Z",
+   "verified": "2026-12-23T14:20:59Z",
    "first_seen": "2026-12-09T18:13:16Z",
    "ph": [
     [
@@ -20113,7 +20115,7 @@
    "rank": 6,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-23T14:10:13Z",
+   "verified": "2026-12-23T14:20:55Z",
    "first_seen": "2026-12-07T00:43:15Z",
    "ph": [
     [
@@ -20169,7 +20171,7 @@
    "rank": 7,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-23T14:10:15Z",
+   "verified": "2026-12-23T14:20:57Z",
    "first_seen": "2026-12-04T00:13:29Z",
    "mk": "32GB (2x16GB) DDR4-3200",
    "mkl": "32GB (2x16GB) DDR4-3200",
@@ -20231,7 +20233,7 @@
    "rank": 1,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/memory",
-   "verified": "2026-12-23T14:10:15Z",
+   "verified": "2026-12-23T14:20:57Z",
    "first_seen": "2026-12-02T00:13:26Z",
    "mk": "32GB (2x16GB) DDR5-4800",
    "mkl": "32GB (2x16GB) DDR5-4800",
@@ -20297,7 +20299,7 @@
    "rank": 4,
    "rank_by": "Most Popular",
    "page": "https://box.co.uk/computer-cases",
-   "verified": "2026-12-23T14:10:13Z",
+   "verified": "2026-12-23T14:20:55Z",
    "first_seen": "2026-11-05T00:43:18Z",
    "ph": [
     [
