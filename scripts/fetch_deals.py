@@ -1390,9 +1390,7 @@ def load_json(path, default):
 def write_feed(deals, path):
     """feed.xml: new deals and fresh price drops, for any RSS reader."""
     from xml.sax.saxutils import escape
-    repo = os.environ.get("GITHUB_REPOSITORY", "daneloldane/heyyoupgrade")
-    owner, name = repo.split("/", 1)
-    site = "https://%s.github.io/%s/" % (owner.lower(), name)
+    site = os.environ.get("SITE_URL", "https://upgrady.co.uk/")
     cutoff = now() - timedelta(hours=48)
     picks = []
     for d in deals:

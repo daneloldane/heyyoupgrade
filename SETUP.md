@@ -57,10 +57,21 @@ Go to https://github.com/signup and sign up. Skip this if you already have one.
 1. Click the **Actions** tab.
 2. Click **Update deals** in the left list, then **Run workflow**, then the green **Run workflow** button.
 3. Wait about a minute until you see a green tick.
-4. Your site is now live at `https://YOUR-USERNAME.github.io/heyyoupgrade/`
+4. Your site is now live at `https://YOUR-USERNAME.github.io/heyyoupgrade/` (this one now uses its own domain, see below)
 
 From now on it runs by itself every 10 minutes. If nothing new was found, it does not
 redeploy, so it stays quiet.
+
+## Your domain: upgrady.co.uk
+
+The site lives at https://upgrady.co.uk. The domain is registered at Cloudflare and renews every year
+(keep auto-renew on). The files stay on GitHub, so nothing needs copying anywhere.
+
+How it is wired up, in case it ever needs redoing:
+- GitHub: **Settings, Pages, Custom domain** = `upgrady.co.uk`, with **Enforce HTTPS** ticked.
+- Cloudflare **DNS, Records** (all set to **DNS only**, the grey cloud):
+  four `A` records for `upgrady.co.uk` pointing to `185.199.108.153`, `185.199.109.153`,
+  `185.199.110.153` and `185.199.111.153`, plus a `CNAME` for `www` pointing to `daneloldane.github.io`.
 
 ## Check that it is working
 
@@ -98,7 +109,7 @@ To force a steady 10 minutes, use a free outside timer to start the workflow:
 ## Alerts and price history
 
 - **RSS feed.** The site publishes `feed.xml` with new deals, big discounts and fresh price
-  drops. Add `https://YOUR-USERNAME.github.io/heyyoupgrade/feed.xml` to any RSS reader.
+  drops. Add `https://upgrady.co.uk/feed.xml` to any RSS reader.
 - **Browser notifications.** The "Notify me of new drops" button at the bottom of the page
   asks your browser for permission. These only arrive while the page is open in a tab.
 - **Price history.** The fetcher saves a deal's price whenever it changes, and every few days if
