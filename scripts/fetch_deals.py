@@ -441,6 +441,46 @@ def model_keys(cat, title):
     return None, None, None
 
 
+# A full catalogue also lists accessories in each category (case logos, cooler mounting kits,
+# kettle leads, RAM filler kits, GPU support brackets). Each tab keeps only the part itself.
+PART_FLOOR = {"gpu": 50, "cpu": 40, "memory": 20, "motherboard": 40, "psu": 25, "case": 25, "cooling": 12}
+PART_NEED = {
+    "gpu": r"\b(rtx|gtx|radeon|rx\s?\d{3,4}|arc\s?[ab]\d{3}|arc pro|quadro|geforce|graphics card)\b|\b\d{4}\s?(xt|xtx|ti|gre)\b",
+    "cpu": r"\b(ryzen|threadripper|core\s?(i[3579]|ultra)|xeon|athlon|pentium|celeron|epyc|processor)\b",
+    "memory": r"\bddr[45]\b",
+    "motherboard": r"\b(motherboard|mainboard|[abhxz]\d{3}[a-z]?\b|trx\d{2}|wrx\d{2})",
+    "psu": r"(\d{3,4}\s?w\b|power supply|\bpsu\b|80\s?(\+|plus))",
+}
+PART_BLOCK = {
+    "gpu": r"\b(support|mount|backplate|back plate|holder|riser|bracket|cable|water ?block|kit|stand|anti[- ]?sag|extension|adapter|switchable|nvlink|bridge)\b|graphics card cooler",
+    "cpu": r"\b(thermal|paste|delid|bracket|mount(ing)?|contact frame|socket protector)\b",
+    "memory": r"\b(filler|dummy|install your own|no ram|heatsink|cooler|light ?bar|rgb kit only)\b",
+    "motherboard": r"\b(standoff|screw|i/?o shield|bracket|cable|extension|header|adapter|bios chip|cover)\b",
+    "psu": r"\b(lead|cable|extension|adapter|sleeved|tester|bracket|cover|shroud|splitter|wireview)\b",
+    "case": r"\b(logo|stripes?|dust filter|feet|foot|badge|screws?|kit|riser|led strip|bracket|cable|handle)\b",
+    "cooling": r"\b(mount(ing)?|bracket|kit|cover|cap|paste|thermal pad|adapter|cable|hub|spacer|screws?|backplate|lcd screen)\b",
+}
+CASE_WORDS = r"\b(case|tower|chassis|atx|itx|matx|e-atx)\b"
+CASE_WEAK_BLOCK = r"\b(panel|fan|hub|stand|mount|filter|shroud)\b"
+COOLING_NEED = r"\b(cooler|aio|heatsink|liquid|water ?cool(ing|er)|all[- ]in[- ]one|tower|fans?|dark rock|pure rock|nh-[a-z]|ak\d{3}|an\d{3})\b"
+
+
+def part_relevant(cat, title, price):
+    """A full catalogue also lists accessories in each category (case logos, cooler mounting
+    kits, kettle leads, RAM filler kits, GPU support brackets). Each tab keeps only the part itself."""
+    if cat not in PART_FLOOR:
+        return True
+    t, price = title or "", price or 0
+    if price < PART_FLOOR[cat] or re.search(PART_BLOCK[cat], t, re.I):
+        return False
+    if cat == "case":
+        # Real cases mention glass panels and fans; accessories without a case word are cheap.
+        return bool(re.search(CASE_WORDS, t, re.I)) or price >= 60 or not re.search(CASE_WEAK_BLOCK, t, re.I)
+    if cat == "cooling":
+        return bool(re.search(COOLING_NEED, t, re.I)) or price >= 30
+    return bool(re.search(PART_NEED[cat], t, re.I))
+
+
 def add_model_keys(d):
     for k in ("mk", "mkl", "xk"):
         d.pop(k, None)
@@ -1655,6 +1695,8 @@ def main():
             d["first_seen"] = iso(stamp)
         merged[d["id"]] = d
 
+    for k in [k for k, d in merged.items() if d.get("t") == "part" and not part_relevant(d.get("cat"), d.get("title"), d.get("p"))]:
+        del merged[k]
     stale_cut = stamp - timedelta(days=STALE_DAYS)
     for k in [k for k, d in merged.items() if d.get("snapshot") and (parse_date(d.get("verified") or d.get("first_seen") or d.get("posted")) or stamp) < stale_cut]:
         del merged[k]
