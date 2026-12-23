@@ -66,6 +66,9 @@ CPU_PERF = {
     "Ryzen 7 5800X": 100, "Ryzen 9 7900X": 135, "Ryzen 9 7950X": 160, "Ryzen 9 7950X3D": 168,
     "Ryzen 5 8600G": 98, "Ryzen 7 8700G": 110, "Ryzen 9 9950X": 165, "Ryzen 7 7700X": 116,
     "Ryzen 9 7900": 130, "Ryzen 5 9600": 108, "Ryzen 9 5950X": 140, "Ryzen 5 4500": 65, "Ryzen 7 9850X3D": 170,
+    "Core Ultra 5 225F": 98, "Core Ultra 5 225": 98, "Core Ultra 5 245KF": 118, "Core Ultra 7 265KF": 145, "Core Ultra 7 265": 138,
+    "Core i5 14400": 96, "Core i5 12400": 84, "Core i5 13400": 92, "Core i5 12600KF": 100, "Core i5 14600K": 125, "Core i3 14100F": 68,
+    "Ryzen 5 7400F": 96, "Ryzen 5 5600XT": 84, "Ryzen 5 5600GT": 74, "Ryzen 5 5500GT": 70, "Ryzen 7 8700F": 106, "Ryzen 9 9900X3D": 158,
 }
 BOARD_TIER = {
     "x870e": 130, "x870": 120, "b850": 105, "b650e": 100, "b650": 92, "a620": 70, "x670e": 125, "x670": 118,
@@ -278,6 +281,7 @@ PART_RULES = [
     ("case", re.compile(r"\[case\]|\b(?:pc case|gaming case|mid[-\s]?tower|full[-\s]?tower|mini[-\s]?itx case|atx case)\b", re.I)),
     ("motherboard", re.compile(r"\[(?:mobo|motherboard)\]|\b(?:motherboard|mobo)\b", re.I)),
     ("gpu", re.compile(r"\[gpu\]|\b(?:graphics card|geforce|rtx\s*\d{4}|gtx\s*\d{3,4}|radeon|rx\s*\d{4}|arc\s*[ab]\d{3})\b", re.I)),
+    ("storage", re.compile(r"\[(?:ssd|hdd)\]|\b(?:ssd|nvme|solid[- ]state drive|internal hard drive|hdd)\b", re.I)),
     ("memory", re.compile(r"\[(?:ram|memory)\]|\b(?:ddr[45]|ram kit|desktop memory)\b", re.I)),
     ("cpu", re.compile(r"\[cpu\]|\b(?:ryzen\s*[3579]|core\s*i[3579]|core\s*ultra|processor)\b", re.I)),
 ]
@@ -443,18 +447,20 @@ def model_keys(cat, title):
 
 # A full catalogue also lists accessories in each category (case logos, cooler mounting kits,
 # kettle leads, RAM filler kits, GPU support brackets). Each tab keeps only the part itself.
-PART_FLOOR = {"gpu": 50, "cpu": 40, "memory": 20, "motherboard": 40, "psu": 25, "case": 25, "cooling": 12}
+PART_FLOOR = {"gpu": 50, "cpu": 40, "memory": 20, "motherboard": 40, "psu": 25, "case": 25, "cooling": 7, "storage": 15}
 PART_NEED = {
     "gpu": r"\b(rtx|gtx|radeon|rx\s?\d{3,4}|arc\s?[ab]\d{3}|arc pro|quadro|geforce|graphics card)\b|\b\d{4}\s?(xt|xtx|ti|gre)\b",
     "cpu": r"\b(ryzen|threadripper|core\s?(i[3579]|ultra)|xeon|athlon|pentium|celeron|epyc|processor)\b",
     "memory": r"\bddr[45]\b",
     "motherboard": r"\b(motherboard|mainboard|[abhxz]\d{3}[a-z]?\b|trx\d{2}|wrx\d{2})",
     "psu": r"(\d{3,4}\s?w\b|power supply|\bpsu\b|80\s?(\+|plus))",
+    "storage": r"\b(ssd|nvme|solid[- ]state|hdd|hard (disk )?drives?|sata|m\.2)\b",
 }
 PART_BLOCK = {
     "gpu": r"\b(support|mount|backplate|back plate|holder|riser|bracket|cable|water ?block|kit|stand|anti[- ]?sag|extension|adapter|switchable|nvlink|bridge)\b|graphics card cooler",
-    "cpu": r"\b(thermal|paste|delid|bracket|mount(ing)?|contact frame|socket protector)\b",
-    "memory": r"\b(filler|dummy|install your own|no ram|heatsink|cooler|light ?bar|rgb kit only)\b",
+    "cpu": r"\b(thermal|paste|delid|bracket|mount(ing)?|contact frame|socket protector|getac|toughbook|zebra|tablet|wi-?fi|windows|laptop|notebook)\b|\d ?cm\b|&quot;",
+    "storage": r"\b(external|portable|usb|enclosure|caddy|adapter|dock(ing)?|sas|hot[- ]?swap|hot[- ]?plug|server|u\.[23]|e[13]\.s|nearline|msata|ships as|xbox|ps5|playstation|tape|flash drive|memory card|thunderbolt|heatsink only|cloner|duplicator)\b",
+    "memory": r"\b(so-?dimm|rdimm|lrdimm|registered|reg ecc|(?<!un)buffered|server|laptop|notebook|filler|dummy|install your own|no ram|heatsink|cooler|light ?bar|rgb kit only)\b",
     "motherboard": r"\b(standoff|screw|i/?o shield|bracket|cable|extension|header|adapter|bios chip|cover)\b",
     "psu": r"\b(lead|cable|extension|adapter|sleeved|tester|bracket|cover|shroud|splitter|wireview)\b",
     "case": r"\b(logo|stripes?|dust filter|feet|foot|badge|screws?|kit|riser|led strip|bracket|cable|handle)\b",
@@ -618,6 +624,8 @@ def feed_relevant(deal, title):
     if cat == "psu":
         w = re.search(r"\b(\d{3,4})\s?w\b", title, re.I)
         return bool(w) and int(w.group(1)) >= 450
+    if cat == "storage":                      # a supplier feed lists whole computers by their SSD too
+        return not re.search(r"\b(windows|intel|ryzen|core i\d|geforce|tablet|wi-?fi|ddr[45])\b", title, re.I)
     return True
 
 
@@ -1390,7 +1398,7 @@ def run_woocommerce(src):
     return deals
 
 
-FEED_CATS = {"gpu", "cpu", "memory", "motherboard", "psu", "case", "cooling", "prebuilt", "bundle"}
+FEED_CATS = {"gpu", "cpu", "memory", "motherboard", "psu", "case", "cooling", "storage", "prebuilt", "bundle"}
 FEED_CAP = 30  # per shop and category, so one shop cannot flood a section
 
 

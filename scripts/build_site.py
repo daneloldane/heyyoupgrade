@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from fetch_deals import norm_cpu_full, norm_gpu, model_keys, parse_date  # noqa: E402
+from fetch_deals import CPU_PERF, GPU_PERF, norm_cpu_full, norm_gpu, model_keys, parse_date, part_relevant  # noqa: E402
 
 SITE = os.environ.get("SITE_URL", "https://upgrady.co.uk/").rstrip("/") + "/"
 
@@ -39,7 +39,8 @@ def sources(xs):
 
 
 CATS = {"gpu": "Graphics cards", "cpu": "CPUs", "memory": "Memory", "motherboard": "Motherboards",
-        "psu": "Power supplies", "case": "Cases", "cooling": "Cooling", "pc": "Gaming PCs"}
+        "psu": "Power supplies", "case": "Cases", "cooling": "Cooling", "storage": "Storage", "pc": "Gaming PCs"}
+TAB = {"pc": "deals"}   # the page calls the gaming PC tab #deals
 
 BRANDS = [  # (name shown, pattern); first match in the title wins by position
     ("ADATA", r"adata|xpg"), ("Aerocool", r"aerocool"), ("AMD", r"amd"), ("Antec", r"antec"), ("APNX", r"apnx"), ("Arctic", r"arctic"),
@@ -53,9 +54,14 @@ BRANDS = [  # (name shown, pattern); first match in the title wins by position
     ("Montech", r"montech"), ("MSI", r"msi"), ("Noctua", r"noctua"), ("NVIDIA", r"nvidia"), ("NZXT", r"nzxt"), ("Palit", r"palit"),
     ("Patriot", r"patriot"), ("Phanteks", r"phanteks"), ("PNY", r"pny"), ("PowerColor", r"power ?color"), ("Samsung", r"samsung"),
     ("Sapphire", r"sapphire"), ("Seasonic", r"seasonic"), ("Sharkoon", r"sharkoon"), ("SilverStone", r"silverstone"), ("Super Flower", r"super ?flower"),
-    ("Team Group", r"team ?group|t-force|t-create"), ("Thermalright", r"thermalright"), ("Thermaltake", r"thermaltake"), ("TRYX", r"tryx"),
+    ("Team Group", r"team ?group|t-force|t-create|team"), ("Thermalright", r"thermalright"), ("Thermaltake", r"thermaltake"), ("TRYX", r"tryx"),
     ("V-Color", r"v-color"), ("XFX", r"xfx"), ("Zotac", r"zotac"), ("Alpenfohn", r"alpenfohn"), ("Ocypus", r"ocypus"), ("Cougar", r"cougar"),
-    ("Sparkle", r"sparkle"), ("Acer", r"acer"), ("Silicon Power", r"silicon power"), ("Valkyrie", r"valkyrie"), ("Vida", r"vida"), ("Hyperam", r"hyperam|hypertec"),
+    ("Sparkle", r"sparkle"), ("Acer", r"acer"), ("Silicon Power", r"silicon power"), ("Valkyrie", r"valkyrie"), ("Vida", r"vida"), ("Hypertec", r"hyperam|hypertec"),
+    ("2-Power", r"2-power"), ("Origin Storage", r"origin storage"), ("Seagate", r"seagate"), ("Western Digital", r"wd|western digital"), ("Toshiba", r"toshiba"),
+    ("Kioxia", r"kioxia"), ("SanDisk", r"sandisk"), ("Synology", r"synology"), ("Colorful", r"colorful"), ("Verbatim", r"verbatim"), ("Goodram", r"goodram"),
+    ("Hikvision", r"hikvision|hiksemi"), ("Netac", r"netac"), ("Xilence", r"xilence"), ("Chieftec", r"chieftec|chieftronic"), ("Gamdias", r"gamdias"), ("Enermax", r"enermax"),
+    ("Zalman", r"zalman"), ("Inter-Tech", r"inter-tech"), ("LC-Power", r"lc-power"), ("Raijintek", r"raijintek"), ("Dell", r"dell"), ("Lenovo", r"lenovo"),
+    ("HPE", r"hpe"), ("Fujitsu", r"fujitsu"), ("Cisco", r"cisco"), ("Marvo", r"marvo"), ("Tecware", r"tecware"), ("Yeston", r"yeston"), ("Ballistix", r"ballistix"),
 ]
 BRAND_RX = [(n, re.compile(r"(?<![a-z0-9])(?:%s)(?![a-z0-9])" % p, re.I)) for n, p in BRANDS]
 CHIP_MAKERS = {"NVIDIA", "AMD", "Intel"}
@@ -71,6 +77,21 @@ for sock, ddr, chips in [
         SOCKETS[c] = (sock, ddr)
 COLOURS = [("White", r"white|snow|ice\b"), ("Black", r"black|charcoal|obsidian"), ("Grey", r"grey|gray|silver|graphite"),
            ("Pink", r"pink|sakura"), ("Blue", r"blue"), ("Green", r"green|matcha"), ("Red", r"\bred\b"), ("Wood", r"wood|walnut|oak")]
+
+
+# Spares made to match a laptop or server maker's own part, not something you would pick for a gaming PC.
+SPARES = {"2-Power", "Origin Storage", "Hypertec", "HP", "HPE", "Dell", "Lenovo", "Fujitsu", "Cisco"}
+SPARE_WORDS = re.compile(r"\beqv\b|equivalent|\breplaces\b", re.I)
+# Server and laptop memory that a title does not own up to, spotted by its part number.
+WRONG_RAM = re.compile(r"^(2p-)?(ktl-ts|kth-pl|ktd-pe|ksm|kcs-uc|ucs-|m386|m393|m321|m391|m471|m425|mta(18|36|72)|kvr\d+s|kcp\d+s|ct\d+g\dsf|ct\d+g\d+c\d+s|om\d+g\d+(so|r\d|lr)|in\dt\d+gner|snp.*[cr]/)", re.I)
+
+
+def norm_mpn(m):
+    return re.sub(r"[^a-z0-9]", "", str(m or "").lower())
+
+
+def real_mpn(n):
+    return len(n) >= 7 and bool(re.search(r"[a-z]", n)) and bool(re.search(r"\d", n))
 
 
 def clean_title(t):
@@ -139,6 +160,9 @@ def specs(cat, t, d):
         if not chip:
             m = re.search(r"\b(\d{4})\s?(xtx|xt|gre)\b", low)
             chip = "RX %s %s" % (m.group(1), m.group(2).upper()) if m else None
+        if not chip:       # "PALIT 5060 TI 8GB DUAL" leaves out the RTX
+            m = re.search(r"\b([345]0[5-9]0)\s?(ti)?\s?(super)?\b", low)
+            chip = "RTX %s%s%s" % (m.group(1), " Ti" if m.group(2) else "", " Super" if m.group(3) else "") if m else None
         if not chip:
             m = re.search(r"\b(gtx?)\s?-?(\d{3,4})(\s?ti)?\b", low)
             chip = ("%s %s%s" % (m.group(1).upper(), m.group(2), " Ti" if m.group(3) else "")) if m else None
@@ -184,6 +208,20 @@ def specs(cat, t, d):
         f["kit"] = "%s stick%s" % (n, "" if n == "1" else "s") if n else None
         f["colour"] = "White" if "white" in low else None
         f["rgb"] = "RGB" if "rgb" in low else None
+        f["use"] = "Spare for branded PCs" if f["brand"] in SPARES or SPARE_WORDS.search(t) else "Retail"
+    elif cat == "storage":
+        hdd = re.search(r"\d\s?rpm|hard (disk )?drive|\bhdd\b|ironwolf|barracuda|skyhawk|exos", low) and "ssd" not in low
+        f["type"] = "Hard drive" if hdd else "SATA SSD" if re.search(r"sata|serial ata|\b2\.5", low) else "NVMe SSD"
+        gbs = [float(a) * (1000 if u == "tb" else 1) for a, u in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s?(tb|gb|g)\b(?!\s?/\s?s|\s?cache)", low)]
+        gbs = [g for g in gbs if 100 <= g <= 40000]
+        if gbs:
+            g = max(gbs)
+            g = {1024: 1000, 2048: 2000, 4096: 4000}.get(g, g)
+            f["size"] = ("%g TB" % (g / 1000)) if g >= 1000 else "%g GB" % g
+        m = None if hdd else re.search(r"(?:pci[- ]?e(?:xpress)?|\bgen)\s?(?:gen)?\s?([345])(?:\.0)?", low)
+        f["gen"] = "PCIe %s.0" % m.group(1) if m else None
+        f["form"] = "3.5 inch" if re.search(r"3\.5", low) else "2.5 inch" if re.search(r"2\.5", low) else "M.2" if f["type"] == "NVMe SSD" or "m.2" in low else None
+        f["use"] = "Spare for branded PCs" if f["brand"] in SPARES or SPARE_WORDS.search(t) else "Retail"
     elif cat == "psu":
         m = re.search(r"\b(\d{3,4})\s?w(?:att)?s?\b", low) or re.search(r"\b[a-z]{1,4}-?(\d{3,4})[a-z]{0,3}\b", low)
         w = int(m.group(1)) if m else 0
@@ -214,7 +252,11 @@ def specs(cat, t, d):
         gb = total_gb(d.get("ram") or "")
         f["ram"] = "%d GB" % gb if gb and gb >= 8 else None
         m = re.search(r"(\d+(?:\.\d+)?)\s?(tb|gb)", d.get("sto") or "", re.I)
+        m = m or re.search(r"\b(\d+(?:\.\d+)?)\s?(tb|gb)\s?(?:m\.?2|nvme|ssd|pcie)", t, re.I)
         f["storage"] = "%s %s" % (m.group(1), m.group(2).upper()) if m else None
+        if not f["chip"]:
+            m = re.search(r"\b(gtx)\s?(\d{3,4})(\s?ti)?\b", low)
+            f["chip"] = "GTX %s%s" % (m.group(2), " Ti" if m.group(3) else "") if m else None
     return {k: v for k, v in f.items() if v}
 
 
@@ -223,6 +265,7 @@ NOISE = {
     "motherboard": r"\b(motherboards?|mainboard|socket|lga|am4|am5|v1|1700|1851|1200|1151|intel|amd|ddr5|atx|e-atx|micro|micro-atx|mini|mini-itx|itx|matx|m-atx|gaming motherboard|ultra durable|for|cpus?|processors?|ryzen|core)\b",
     "psu": r"\b(power|supply|supplies|unit|psu|atx|atx12v|atx3|sfx|80|plus|80plus|bronze|silver|gold|platinum|titanium|certified|cybenetics|fully|full|semi|modular|pcie?|gen|ready|pin|24-pin|230v|\d+cm|\d+mm|netzteil|ultra quiet|quiet|gaming|black|\d\.\d|[35]|\d{3,4}w?|w)\b",
     "case": r"\b(cases?|pc|computer|gaming|desktop|chassis|mid|midi|mid-tower|full|tower|atx|e-atx|panel|side|window|tempered|usb|type|type-c|with|and)\b",
+    "storage": r"\b(ssd|hdd|nvme|m\.?2|2280|pci-?e?|pci-e|express|gen\d?|x[24]|\d\.\d|solid|state|drives?|internal|hard|disk|sata|iii|serial|ata|\d?gb/s|6gb|inch|interface|tlc|qlc|3d|nand|up|to|with|\d*rpm|cache|\d+mb|surveillance|nas|technology|memory|for|desktop|pc|black|3|[45]|1|pc\(s\))\b",
     "cooling": r"\b(cpu|cooler|coolers|cooling|aio|all|in|one|all-in-one|liquid|water|air|fan|fans|pwm|with|for|and|mm|processor|kit|lcd display)\b",
 }
 VARIANT = {"ice": "white", "snow": "white", "grey": "gray", "wi": "", "fi": ""}
@@ -239,6 +282,9 @@ def name_key(cat, title, f):
     low = re.split(r" - (?:supports|amd|intel)|\bsupports\b|,\s*(?:supports|amd|intel|pcie|usb)", low)[0]
     low = re.sub(r"wi-?fi ?(\d)e?", r"wifi\1", low)
     low = re.sub(r"wi-?fi", "wifi", low)
+    if cat == "storage":
+        low = re.sub(r"\((?=[^)]*\d)[a-z0-9/\-. ]{6,}\)", " ", low)      # the part number in brackets
+        low = re.sub(r"\b\d+(\.\d+)?\s?(tb|gb|mb|rpm|g|mm)(/s)?\b", " ", low)
     low = re.sub(r"\([^)]*socket[^)]*\)|\(lga[^)]*\)", " ", low)
     low = re.sub(r"[()\[\],:;|/]", " ", low)
     low = re.sub(NOISE[cat], " ", low)
@@ -270,6 +316,14 @@ def name_key(cat, title, f):
         toks.add((f.get("rating") or "norating").lower())
         if len(toks) < 2:
             return None
+    if cat == "storage":
+        if not f.get("size"):
+            return None
+        toks = {w for w in toks if not re.fullmatch(r"\d{1,2}|\d\.\d|tb|gb|mb|rpm", w)}      # keep 990 in "990 EVO"
+        if not toks:
+            return None
+        toks.add(f["size"].replace(" ", "").lower())
+        toks.add(f["type"].split()[0].lower())
     if cat in ("case", "cooling"):
         if len(toks) < 2:
             return None
@@ -279,11 +333,48 @@ def name_key(cat, title, f):
     return "%s|%s|%s" % (cat, f["brand"].lower(), " ".join(sorted(toks)))
 
 
+# Two listings are never the same product when these differ.
+MUST_AGREE = {"psu": ("watt",), "memory": ("size", "ddr", "speed", "kit"), "gpu": ("chip", "vram"), "motherboard": ("chipset", "ddr"),
+              "storage": ("size", "type"), "cooling": ("size",), "case": ("colour",), "cpu": ("model",)}
+
+
+def split_conflicts(g, keys):
+    if not keys or len(g) < 2:
+        return [g]
+    vals = defaultdict(list)
+    for x in g:
+        vals[x["f"].get(keys[0])].append(x)
+    known = [v for v in vals if v]
+    if len(known) <= 1:
+        return split_conflicts(g, keys[1:])
+    return [p for v in known for p in split_conflicts(vals[v], keys[1:])]     # listings that do not say are left out
+
+
+def drop_vague_keys(items):
+    """A name that one shop uses for several part numbers at different prices (RAM kits whose titles
+    are cut short, for example) cannot identify a product. Part numbers and barcodes still can."""
+    seen = defaultdict(lambda: defaultdict(list))
+    for x in items:
+        if x["c"] != "cpu":
+            for k in x["_keys"]:
+                if not k.startswith(("mpn:", "ean:")):
+                    seen[k][x["r"]].append(x)
+    vague = set()
+    for k, shops in seen.items():
+        for xs in shops.values():
+            ps, ms = [x["p"] for x in xs], {x["_mpn"] for x in xs}
+            if len(xs) > 1 and max(ps) > 1.05 * min(ps) and (len(ms) > 1 or ms == {""}):
+                vague.add(k)
+    for x in items:
+        x["_keys"] = [k for k in x["_keys"] if k not in vague]
+
+
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")[:80]
 
 
 def build_groups(items):
+    drop_vague_keys(items)
     parent = {}
 
     def find(x):
@@ -301,7 +392,7 @@ def build_groups(items):
         if it["_keys"]:
             groups[find("i:" + it["id"])].append(it)
     out = {}
-    for root, g in groups.items():
+    for root, g in [(r, p) for r, whole in groups.items() for p in split_conflicts(whole, MUST_AGREE.get(whole[0]["c"], ()))]:
         if len(g) < 2:
             continue
         med = statistics.median(x["p"] for x in g)
@@ -321,6 +412,14 @@ def build_groups(items):
 
 def prepare(data):
     items, seen = [], {}
+    # part numbers the shops give us, so the same number inside another shop's title can be recognised
+    known, eans = set(), defaultdict(set)
+    for d in data.get("deals", []):
+        n = norm_mpn(d.get("mpn"))
+        if real_mpn(n):
+            known.add(n)
+        if d.get("ean"):
+            eans[str(d["ean"]).lstrip("0")].add(n)
     for d in data.get("deals", []):
         cat = d.get("cat") if d.get("t") == "part" else "pc"
         if cat not in CATS or not d.get("p"):
@@ -328,6 +427,8 @@ def prepare(data):
         t = clean_title(d.get("title"))
         r = ALIAS.get(d.get("retailer"), d.get("retailer") or "Unknown retailer")
         if cat == "pc" and re.search(r"thinkstation|precision|pro max|zbook|workstation|\bada\b|rtx pro|rtx a?\d000\b", t, re.I):
+            continue
+        if cat != "pc" and not part_relevant(cat, t, d["p"]) or cat == "memory" and WRONG_RAM.search(str(d.get("mpn") or "")):
             continue
         dup = (r, t.lower(), d["p"])
         if dup in seen:
@@ -350,10 +451,18 @@ def prepare(data):
             keys.append(nk)
         if len(t) >= 30:
             keys.append("title:%s-%s" % (cat, t.lower()))      # word-for-word the same listing
-        if cat != "pc" and re.fullmatch(r"\d{12,14}", str(d.get("ean") or "")) and int(d["ean"]) > 0:
-            keys.append("ean:" + str(d["ean"]).lstrip("0"))
-        if cat != "pc" and len(str(d.get("mpn") or "")) >= 6 and re.search(r"\d", str(d["mpn"])):
-            keys.append("mpn:%s:%s" % ((f.get("brand") or "").lower(), re.sub(r"[^a-z0-9]", "", str(d["mpn"]).lower())))
+        ean, mpn = str(d.get("ean") or "").lstrip("0"), norm_mpn(d.get("mpn"))
+        if cat != "pc" and re.fullmatch(r"\d{11,14}", ean) and len(eans[ean]) == 1:      # one supplier puts 012345678912 on everything
+            keys.append("ean:" + ean)
+        if cat != "pc":
+            nums = {mpn} if real_mpn(mpn) else set()
+            for w in re.findall(r"[A-Za-z0-9][A-Za-z0-9\-/.]{5,}", t):
+                n = norm_mpn(w)
+                if real_mpn(n) and (n in known or cat in ("storage", "memory") and "(%s)" % w in t and not re.search(r"gb|ddr|mhz|rpm|gen|sata|pcie", n)):
+                    nums.add(n)
+            keys += ["mpn:" + n for n in sorted(nums)]
+            if mpn and not real_mpn(mpn) and len(mpn) >= 5:
+                keys.append("mpn:%s:%s" % ((f.get("brand") or "").lower(), mpn))
         if used:
             keys = []           # never compared with new stock
         ph = d.get("ph") or []
@@ -362,7 +471,9 @@ def prepare(data):
             "del": d.get("del"), "s": d.get("stock") or "unknown", "im": d.get("img"), "pf": d.get("perf") if cat in ("gpu", "cpu", "pc") else None,
             "ph": ph if len(ph) > 1 else None, "t0": ph[0][0] if ph else None, "v": d.get("verified"), "dr": d.get("dropped_at"),
             "pp": d.get("prev_p"), "f": f, "mk": mk, "rk": d.get("rank"), "nt": d.get("note"), "fin": d.get("fin"), "th": d.get("thread"),
-            "ts": d.get("posted"), "_keys": keys})
+            "ts": d.get("posted"), "_keys": keys, "_mpn": mpn})
+        if cat == "storage" and f.get("size"):
+            items[-1]["tb"] = round(d["p"] / (float(f["size"].split()[0]) / (1 if "TB" in f["size"] else 1000)), 2)
     return items
 
 
@@ -406,15 +517,146 @@ def static_page(path, h1, items, cat, intro, css, related, updated):
 <link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/%s">
 <script>try{var t=localStorage.getItem("upgrady-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script type="application/ld+json">%s</script></head><body>
-<header class="top"><div class="top-in"><a class="logo" href="/"><img src="/mark.svg" alt="" width="34" height="34">Upgrady</a><a class="toplink" href="/#%s">All %s</a></div></header>
-<main class="wrap static"><p class="crumb"><a href="/">Home</a> / <a href="/#%s">%s</a></p><h1>%s</h1><p class="lead">%s</p>%s
+<header class="top"><div class="top-in"><a class="logo" href="/"><img src="/mark.svg" alt="" width="34" height="34">Upgrady</a><a class="toplink" href="/%s">All %s</a></div></header>
+<main class="wrap static"><p class="crumb"><a href="/">Home</a> / <a href="/%s">%s</a></p><h1>%s</h1><p class="lead">%s</p>%s
 <p class="fine">Some links earn us a commission, at no extra cost to you. It never changes the order: this list is cheapest first.</p>
 <div class="tw"><table class="offers"><thead><tr><th>Shop</th><th>Stock</th><th>Price</th><th></th></tr></thead><tbody>%s</tbody></table></div>
 <p class="fine">Prices updated %s. Delivery is not included. Confirm the price on the shop's page before you buy.</p>
 %s</main></body></html>""" % (
         esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-        "deals" if cat == "pc" else cat, esc(CATS[cat].lower() if cat != "cpu" else "CPUs"), "deals" if cat == "pc" else cat, esc(CATS[cat]), esc(h1), intro, seen, rows, esc(updated),
+        "%s/" % cat, esc(CATS[cat].lower() if cat != "cpu" else "CPUs"), "%s/" % cat, esc(CATS[cat]), esc(h1), intro, seen, rows, esc(updated),
         '<h2>Similar</h2><div class="rel">%s</div>' % rel if rel else "")
+
+
+# --------------------------------------------------------- ready-made builds
+PSU_FOR = {"RTX 5090": 1000, "RTX 5080": 850, "RTX 5070 Ti": 750, "RTX 5070": 650, "RTX 5060 Ti": 600, "RTX 5060": 550, "RTX 5050": 550, "RTX 4060": 550, "RTX 4070": 650,
+           "RX 9070 XT": 750, "RX 9070": 650, "RX 9070 GRE": 650, "RX 9060 XT": 550, "RX 7900 XTX": 800, "RX 7800 XT": 700, "RX 7600": 550, "Arc B580": 600, "Arc B570": 600}
+# A build should not hang an expensive card off an unknown power supply.
+PSU_MAKERS = {"ADATA", "Antec", "ASUS", "be quiet!", "Cooler Master", "Corsair", "DeepCool", "Endorfy", "EVGA", "Fractal Design", "FSP", "Gigabyte", "Lian Li", "Montech", "MSI",
+              "NZXT", "Phanteks", "Seasonic", "Sharkoon", "SilverStone", "Super Flower", "Thermaltake"}
+BASIC_BOARDS = {"H610", "H810", "A520", "A620", "A320", "H510", "H410"}
+BUDGETS = (800, 1000, 1250, 1500, 2000, 2500, 3500)
+ORDER = ("cpu", "motherboard", "memory", "gpu", "storage", "psu", "case", "cooling")
+
+
+def suggest_builds(items, now):
+    """The strongest gaming PC the listed parts allow at each budget: new parts, in stock, checked in the
+    last day, that fit together. Uses the same rough performance points as the value score."""
+    def fresh(x):
+        v = parse_date(x.get("v") or x.get("ts"))
+        return v and (now - v).total_seconds() < 86400
+
+    pool = defaultdict(list)
+    for x in items:
+        f = x["f"]
+        if x["s"] == "in" and fresh(x) and f.get("brand") and not f.get("cond") and f.get("use") != "Spare for branded PCs":
+            pool[x["c"]].append(x)
+
+    def cheapest(xs):
+        return min(xs, key=lambda x: x["p"], default=None)
+
+    gpus = [g for g in (cheapest([x for x in pool["gpu"] if x["f"].get("chip") == c]) for c in PSU_FOR if c in GPU_PERF) if g]
+    cpus = [c for c in (cheapest([x for x in pool["cpu"] if x["f"].get("model") == m and not x["f"].get("pack")]) for m in CPU_PERF if not re.search(r"Ryzen 9|i9|Ultra 9", m)) if c]
+    boards = {}
+    for x in pool["motherboard"]:
+        f = x["f"]
+        if f.get("socket") and f.get("ddr") and f.get("chipset") and f.get("form") in ("ATX", "Micro-ATX"):
+            for basic_ok in (True, False):
+                k = (f["socket"], f["ddr"], basic_ok)
+                if (basic_ok or f["chipset"] not in BASIC_BOARDS) and (k not in boards or x["p"] < boards[k]["p"]):
+                    boards[k] = x
+
+    def ram(ddr, size):
+        floor = 3000 if ddr == "DDR4" else 5200
+        fit = [x for x in pool["memory"] if x["f"].get("ddr") == ddr and x["f"].get("size") == size and int((x["f"].get("speed") or "0").split()[0]) >= floor]
+        return cheapest([x for x in fit if x["f"].get("kit") == "2 sticks"]) or cheapest(fit)
+
+    def ssd(size):
+        return cheapest([x for x in pool["storage"] if x["f"].get("type") == "NVMe SSD" and x["f"].get("size") == size])
+
+    def psu(chip, basic_ok):
+        ok = ("Bronze", "Silver", "Gold", "Platinum", "Titanium") if basic_ok else ("Gold", "Platinum", "Titanium")
+        return cheapest([x for x in pool["psu"] if x["f"].get("rating") in ok and x["f"]["brand"] in PSU_MAKERS and x["f"].get("form") == "ATX" and int((x["f"].get("watt") or "0").split()[0]) >= PSU_FOR[chip]])
+
+    towers = [x for x in pool["case"] if x["f"].get("form") == "Mid tower"]
+    air = [x for x in pool["cooling"] if x["f"].get("type") == "Air cooler" and x["f"].get("size") == "120 mm"]
+    small, big = cheapest([x for x in air if x["p"] >= 18]), cheapest([x for x in air if x["p"] >= 30])
+    out, used = [], set()
+    for budget in BUDGETS:
+        best, basic = None, budget < 1250
+        case = cheapest([x for x in towers if x["p"] >= (35 if basic else 55)])
+        for size, disk in ((("32 GB", "1 TB"), ("16 GB", "1 TB")) if budget >= 1250 else (("16 GB", "1 TB"), ("16 GB", "500 GB"))):
+            for cpu in cpus:
+                cp = CPU_PERF[cpu["f"]["model"]]
+                for ddr in ("DDR4", "DDR5"):
+                    board, mem, sd = boards.get((cpu["f"].get("socket"), ddr, basic)), ram(ddr, size), ssd(disk)
+                    cool = big if cp >= 112 else small
+                    if not (board and mem and sd and case and cool):
+                        continue
+                    base = cpu["p"] + board["p"] + mem["p"] + sd["p"] + case["p"] + cool["p"]
+                    for g in gpus:
+                        gp, ps = GPU_PERF[g["f"]["chip"]], psu(g["f"]["chip"], basic)
+                        need = 45 + .35 * gp
+                        if not ps or cp < need or base + g["p"] + ps["p"] > budget:
+                            continue
+                        total = base + g["p"] + ps["p"]
+                        # a faster CPU than the card can use earns nothing, and money left over is a small plus
+                        score = gp + .15 * min(cp, 1.2 * need) + (6 if size == "32 GB" else 0) + (3 if disk == "1 TB" else 0) - total / 100
+                        if not best or (score, -total) > (best[0], -best[1]):
+                            best = (score, total, [cpu, board, mem, g, sd, ps, case, cool])
+        if not best:
+            continue
+        parts = dict(zip(ORDER, best[2]))
+        sig = tuple(x["id"] for x in best[2])
+        if sig in used:
+            continue
+        used.add(sig)
+        chip = parts["gpu"]["f"]["chip"]
+        pre = cheapest([x for x in items if x["c"] == "pc" and x["f"].get("kind") == "Pre-built PC" and x["f"].get("chip") == chip and x["s"] in ("in", "low", "preorder") and fresh(x)])
+        out.append({"k": str(budget), "t": round(best[1], 2), "ids": list(sig), "gpu": chip, "cpu": parts["cpu"]["f"]["model"], "ram": "%s %s" % (parts["memory"]["f"]["size"], parts["memory"]["f"]["ddr"]),
+                    "ssd": parts["storage"]["f"]["size"], "shops": len({x["r"] for x in best[2]}), "pre": {"id": pre["id"], "p": pre["p"], "r": pre["r"]} if pre else None})
+    return out
+
+
+def shell(path, title, desc, body, css, crumb=""):
+    return """<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">
+<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%sog-image.png"><meta name="theme-color" content="#1B1145">
+<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/%s">
+<script>try{var t=localStorage.getItem("upgrady-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body>
+<header class="top"><div class="top-in"><a class="logo" href="/"><img src="/mark.svg" alt="" width="34" height="34">Upgrady</a><a class="toplink" href="/#build">My build</a></div></header>
+<main class="wrap static"><p class="crumb"><a href="/">Home</a>%s</p>%s
+<footer class="foot"><nav>%s<a href="/builds/">Builds by budget</a></nav><p>Prices are read automatically and can change or be wrong, so check the shop's page before you buy. Some links earn us a commission at no extra cost to you.</p></footer></main></body></html>""" % (
+        esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, crumb, body, "".join('<a href="/%s/">%s</a>' % (c, n) for c, n in CATS.items() if c != "pc"))
+
+
+def hub_page(cat, rows, items, css, updated):
+    """One page per category: every model we have a page for, cheapest first, so people and search engines can reach them all."""
+    xs = [x for x in items if x["c"] == cat]
+    lo = min(xs, key=lambda x: x["p"])
+    name = CATS[cat]
+    title = "%s: UK prices compared at %d shops | Upgrady" % (name, len({x["r"] for x in xs}))
+    desc = "Compare %d %s from %d UK shops, from %s. See which shop is cheapest for each model." % (len(xs), name.lower() if cat != "cpu" else "CPUs", len({x["r"] for x in xs}), gbp(lo["p"]))
+    links = "".join('<a href="/%s">%s<b>from %s, %s</b></a>' % (p, esc(n), gbp(v), "%d shops" % k if k > 1 else "1 shop") for p, n, v, k in rows)
+    body = '<h1>%s price comparison</h1><p class="lead">%s</p><p><a class="btn" style="display:inline-block" href="/#%s">Filter all %s listings</a></p><div class="rel">%s</div><p class="fine">Prices updated %s.</p>' % (
+        esc(name), esc(desc), cat, "{:,}".format(len(xs)), links, esc(updated))
+    return shell("%s/" % cat, title, desc, body, css, " / %s" % esc(name))
+
+
+def builds_page(builds, by_id, css, updated):
+    parts = []
+    for b in builds:
+        xs = [by_id[i] for i in b["ids"]]
+        rows = "".join('<tr><td><b>%s</b><span>%s</span></td><td>%s</td><td class="cp">%s</td><td><a class="btn" href="%s" target="_blank" rel="sponsored noopener">View<span class="sr"> %s</span></a></td></tr>' % (
+            esc(CATS[x["c"]]), esc(x["n"]), esc(x["r"]), gbp(x["p"]), esc(x["u"]), esc(x["n"][:40])) for x in xs)
+        pre = "<p>The cheapest ready-built PC we track with an %s is %s at %s.</p>" % (esc(b["gpu"]), gbp(b["pre"]["p"]), esc(b["pre"]["r"])) if b.get("pre") else ""
+        parts.append('<h2 id="b%s">%s gaming PC build: %s and %s</h2><p>%s total for parts, before delivery and Windows. <a href="/#build?kit=%s">Open this build and swap parts</a>.</p>%s<div class="tw"><table class="offers"><thead><tr><th>Part</th><th>Shop</th><th>Price</th><th></th></tr></thead><tbody>%s</tbody></table></div>' % (
+            b["k"], gbp(int(b["k"])), esc(b["gpu"]), esc(b["cpu"]), gbp(b["t"]), b["k"], pre, rows))
+    title = "Gaming PC builds by budget, UK prices today | Upgrady"
+    desc = "Full parts lists for UK gaming PC builds from %s to %s, worked out from today's prices at UK shops." % (gbp(int(builds[0]["k"])), gbp(int(builds[-1]["k"])))
+    body = '<h1>Gaming PC builds by budget</h1><p class="lead">The strongest compatible build we can find at each price, using parts in stock at UK shops today.</p><p class="fine">Picked by a script from product titles and rough performance scores, not hand tested. Check sizes, sockets and the shop\'s page before you buy. Some links earn us a commission. It plays no part in which parts are picked.</p>%s<p class="fine">Prices updated %s.</p>' % ("".join(parts), esc(updated))
+    return shell("builds/", title, desc, body, css, " / Builds")
 
 
 def main(out="_site", src="deals.json"):
@@ -438,8 +680,6 @@ def main(out="_site", src="deals.json"):
     page = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     for fn, new in names.items():
         page = page.replace('"%s"' % fn, '"/%s"' % new)
-    put("index.html", page)
-    put("404.html", page.replace("<head>", '<head>\n<meta name="robots" content="noindex">\n<base href="/">', 1))
     for fn in ("robots.txt", "og-image.png", "feed.xml", "retailer-feed-example.csv", "retailer-feed-example.json"):
         if os.path.exists(os.path.join(ROOT, fn)):
             shutil.copy(os.path.join(ROOT, fn), os.path.join(out, fn))
@@ -463,7 +703,9 @@ def main(out="_site", src="deals.json"):
         by_cat[p[3]].append((p[0], p[1], min(x["p"] for x in p[2]), p[2]))
         for x in p[2]:
             x["mp"] = p[0]
+    hub = defaultdict(list)
     for path, h1, xs, cat, mk in pages:
+        hub[cat].append((path, h1, min(x["p"] for x in xs), len({x["r"] for x in xs})))
         lowest = min(x["p"] for x in xs)
         near = sorted((q for q in by_cat[cat] if q[0] != path), key=lambda q: abs(q[2] - lowest))[:8]
         intro = "%d listing%s from %d UK shop%s, cheapest first." % (len(xs), "" if len(xs) == 1 else "s", len({x["r"] for x in xs}), "" if len({x["r"] for x in xs}) == 1 else "s")
@@ -480,15 +722,43 @@ def main(out="_site", src="deals.json"):
         put(path + "index.html", static_page(path, name, xs, cat, intro, names["app.css"], rel, updated))
         for x in xs:
             x["gp"] = path
+        if cat not in ("gpu", "psu", "memory"):
+            hub[cat].append((path, name, best["p"], len({x["r"] for x in xs})))
         urls.append(path)
+    for cat, rows in hub.items():
+        put("%s/index.html" % cat, hub_page(cat, sorted(rows, key=lambda r: r[2]), items, names["app.css"], updated))
+        urls.append("%s/" % cat)
+    builds = suggest_builds(items, now)
+    if builds:
+        put("builds/index.html", builds_page(builds, {x["id"]: x for x in items}, names["app.css"], updated))
+        urls.append("builds/")
+
+    # The home page ships with its headline and category prices already in it, so something useful shows
+    # (and search engines have something to read) before the full catalogue arrives.
+    tiles = ""
+    for c in ("pc", "gpu", "cpu", "memory", "storage", "motherboard", "psu", "case", "cooling"):
+        xs = [x for x in items if x["c"] == c and x["s"] != "out"]
+        if xs:
+            top = min((x for x in xs if str(x["im"] or "").startswith("https://")), key=lambda x: (x["s"] != "in", x["rk"] or 400), default=None)
+            tiles += '<a class="cat" href="#%s"><div class="ph">%s</div><b>%s</b><span>from %s</span></a>' % (
+                TAB.get(c, c), '<img src="%s" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' % esc(top["im"]) if top else "", CATS[c], gbp(min(x["p"] for x in xs)))
+    first = ('<section class="hero"><h1>Compare UK prices on PC parts and gaming PCs</h1><p>%s listings from %d UK shops, matched up so you can see who is cheapest and whether your build fits together.</p></section><div class="live"><i></i>Loading the latest prices</div>'
+             '<section class="sec" style="margin-top:20px"><div class="cats">%s</div></section>') % ("{:,}".format(len(items)), len({x["r"] for x in items}), tiles)
+    hold = '<p class="empty">Loading prices...</p>'
+    assert page.count(hold) == 1
+    blank = page
+    page = page.replace(hold, first).replace('<!--first-->', '<script>if(location.hash.length>1&&location.hash!="#home")document.getElementById("view").innerHTML=\'<p class="empty">Loading prices...</p>\'</script>')
+    put("index.html", page)
+    put("404.html", blank.replace("<head>", '<head>\n<meta name="robots" content="noindex">\n<base href="/">', 1))
 
     slim = [{k: v for k, v in x.items() if not k.startswith("_") and v not in (None, "", {}, [])} for x in items]
     stamp = data.get("updated") or ""
-    put("catalog.json", json.dumps({"updated": stamp, "sources": data.get("sources", []), "deals": slim}, ensure_ascii=False, separators=(",", ":")))
+    put("catalog.json", json.dumps({"updated": stamp, "sources": data.get("sources", []), "builds": builds, "psu": PSU_FOR, "deals": slim}, ensure_ascii=False, separators=(",", ":")))
     put("version.json", json.dumps({"updated": stamp, "app": names["app.js"]}))
     day = now.strftime("%Y-%m-%d")
     put("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(
         "<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, day) for u in [""] + sorted(urls)) + "\n</urlset>\n")
+    print("Builds: %s" % "; ".join("%s: %s + %s = %.0f" % (b["k"], b["gpu"], b["cpu"], b["t"]) for b in builds))
     print("Site built: %d listings, %d matched products across shops, %d pages, catalog %d KB" % (
         len(items), sum(1 for g in groups.values() if g[0]["ns"] > 1), len(urls), os.path.getsize(os.path.join(out, "catalog.json")) // 1024))
     return items, groups

@@ -345,6 +345,36 @@
           "max_pages": 30
         },
         {
+          "url": "https://box.co.uk/internal-ssd-drives",
+          "cat": "storage",
+          "retailer": "Box",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://box.co.uk/internal-hard-drives",
+          "cat": "storage",
+          "retailer": "Box",
+          "rank_by": "Most Popular"
+        },
+        {
+          "url": "https://www.overclockers.co.uk/pc-components/computer-storage/ssd-solid-state-drives",
+          "cat": "storage",
+          "retailer": "Overclockers",
+          "rank_by": "Featured",
+          "all_pages": true,
+          "page_param": "page",
+          "max_pages": 30
+        },
+        {
+          "url": "https://www.overclockers.co.uk/pc-components/computer-storage/internal-hard-drives-hdd",
+          "cat": "storage",
+          "retailer": "Overclockers",
+          "rank_by": "Featured",
+          "all_pages": true,
+          "page_param": "page",
+          "max_pages": 30
+        },
+        {
           "url": "https://www.overclockers.co.uk/pc-systems/gaming-pcs",
           "cat": "deals",
           "retailer": "Overclockers",
@@ -518,6 +548,18 @@
             {
               "slug": "cpu-heatsinks",
               "cat": "cooling"
+            },
+            {
+              "slug": "internal-ssd-drives",
+              "cat": "storage"
+            },
+            {
+              "slug": "hard-drives",
+              "cat": "storage"
+            },
+            {
+              "slug": "fans",
+              "cat": "cooling"
             }
           ]
         }
@@ -605,6 +647,22 @@
             {
               "handle": "cpu-liquid-coolers",
               "cat": "cooling"
+            },
+            {
+              "handle": "case-fans",
+              "cat": "cooling"
+            },
+            {
+              "handle": "m-2-nvme-ssd",
+              "cat": "storage"
+            },
+            {
+              "handle": "2-5-ssd",
+              "cat": "storage"
+            },
+            {
+              "handle": "hard-drives-internal",
+              "cat": "storage"
             },
             {
               "handle": "dcg-gaming-pcs",

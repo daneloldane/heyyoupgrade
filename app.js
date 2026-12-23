@@ -58,7 +58,8 @@ const T = [
   { k: "deals", c: "pc", n: "Gaming PCs", one: "PC", f: [["kind", "Type"], ["chip", "Graphics card"], ["maker", "Processor brand"], ["cpu", "Processor"], ["ram", "Memory", "num"], ["storage", "Storage", "size"]], sp: ["cpu", "chip", "ram", "storage"], quick: "chip" },
   { k: "gpu", c: "gpu", n: "Graphics cards", one: "graphics card", f: [["chip", "Model"], ["maker", "Chip maker"], ["vram", "Video memory", "num"], ["brand", "Brand"], ["type", "Use"], ["colour", "Colour"]], sp: ["chip", "vram"], quick: "chip" },
   { k: "cpu", c: "cpu", n: "CPUs", one: "CPU", f: [["brand", "Brand"], ["range", "Range", "az"], ["socket", "Socket"], ["model", "Model"], ["pack", "Packaging"], ["cond", "Condition"]], sp: ["model", "socket", "pack", "cond"], quick: "range" },
-  { k: "memory", c: "memory", n: "Memory", one: "memory kit", f: [["ddr", "Type", "az"], ["size", "Total size", "num"], ["speed", "Speed", "num"], ["kit", "Sticks", "az"], ["brand", "Brand"], ["rgb", "Lighting"], ["colour", "Colour"]], sp: ["size", "ddr", "speed", "kit"], quick: "size" },
+  { k: "memory", c: "memory", n: "Memory", one: "memory kit", f: [["ddr", "Type", "az"], ["size", "Total size", "num"], ["speed", "Speed", "num"], ["kit", "Sticks", "az"], ["brand", "Brand"], ["rgb", "Lighting"], ["colour", "Colour"], ["use", "Made for"]], sp: ["size", "ddr", "speed", "kit"], quick: "size" },
+  { k: "storage", c: "storage", n: "Storage", one: "drive", f: [["type", "Type"], ["size", "Size", "size"], ["gen", "Speed", "az"], ["brand", "Brand"], ["form", "Shape"], ["use", "Made for"]], sp: ["size", "type", "gen"], quick: "size" },
   { k: "motherboard", c: "motherboard", n: "Motherboards", one: "motherboard", f: [["socket", "CPU socket"], ["chipset", "Chipset"], ["form", "Size"], ["ddr", "Memory type", "az"], ["wifi", "Wi-Fi"], ["brand", "Brand"]], sp: ["socket", "form", "ddr", "wifi"], quick: "socket" },
   { k: "psu", c: "psu", n: "Power supplies", one: "power supply", f: [["watt", "Wattage", "num"], ["rating", "80 Plus rating"], ["modular", "Cables"], ["form", "Size"], ["brand", "Brand"], ["colour", "Colour"]], sp: ["watt", "rating", "modular", "form"], quick: "watt" },
   { k: "case", c: "case", n: "Cases", one: "case", f: [["form", "Size"], ["colour", "Colour"], ["side", "Panels"], ["brand", "Brand"]], sp: ["form", "colour", "side"], quick: "form" },
@@ -99,7 +100,7 @@ function products(list) {
     const next = every.find((x) => src(x.r) !== src(every[0].r)), ns = new Set(every.map((x) => src(x.r))).size;
     const best = every[0] || lead;
     return { d: lead, all: every.length ? every : xs, ns, best, gap: next ? next.p - best.p : 0, pct: next ? Math.round((next.p - best.p) / next.p * 100) : 0,
-      pop: Math.min(...every.map((x) => x.rk || 400), 400) - 30 * (ns - 1) + (lead.s === "in" ? 0 : 60) + (lead.im ? 0 : 80) };
+      pop: Math.min(...every.map((x) => x.rk || 400), 400) - 30 * (ns - 1) + (lead.s === "in" ? 0 : 60) + (lead.im ? 0 : 80) + (/^Spare/.test(lead.f.use) ? 500 : 0) };
   });
 }
 const isDrop = (d) => d.dr && d.pp - d.p >= 1 && (d.pp - d.p) / d.pp >= .01 && Date.now() - Date.parse(d.dr) < 48 * 36e5;
@@ -111,17 +112,17 @@ function parse() {
   const [t, qs = ""] = h.split("?");
   let tab = t || "home"; if (tab === "basket") tab = "build";
   if (!byK[tab] && !["search", "build", "about", "retailers"].includes(tab)) tab = "home";
-  Object.assign(S, { tab, sel: {}, shops: [], min: null, max: null, stock: false, sort: "", q: "", ids: null });
+  Object.assign(S, { tab, sel: {}, shops: [], min: null, max: null, stock: false, sort: "", q: "", ids: null, kit: null });
   for (const part of qs.split("&")) {
     const i = part.indexOf("="); if (i < 0) continue; const k = part.slice(0, i), v = part.slice(i + 1); if (!v) continue;
     if (k === "min" || k === "max") S[k] = parseFloat(v) || null; else if (k === "stock") S.stock = true; else if (k === "sort") S.sort = v; else if (k === "q") S.q = v;
-    else if (k === "shop") S.shops = v.split("|"); else if (k === "ids") S.ids = v.split(","); else S.sel[k] = v.split("|");
+    else if (k === "shop") S.shops = v.split("|"); else if (k === "ids") S.ids = v.split(","); else if (k === "kit") S.kit = v; else S.sel[k] = v.split("|");
   }
   return item;
 }
 function hashOf() {
   const q = []; const e = (v) => encodeURIComponent(v).replace(/%20/g, "+").replace(/%7C/g, "|");
-  if (S.ids) q.push("ids=" + S.ids.join(","));
+  if (S.kit) q.push("kit=" + S.kit); else if (S.ids) q.push("ids=" + S.ids.join(","));
   if (S.q && S.tab === "search") q.push("q=" + e(S.q));
   for (const k in S.sel) if (S.sel[k].length) q.push(k + "=" + e(S.sel[k].join("|")));
   if (S.shops.length) q.push("shop=" + e(S.shops.join("|")));
@@ -152,10 +153,10 @@ function pass(d, skip) {
   for (const k in S.sel) if (k !== skip && S.sel[k].length && !S.sel[k].includes(k === "sec" ? byC[d.c].n : d.f[k])) return false;
   return true;
 }
-const SORTS = { pop: "Featured", low: "Price: low to high", high: "Price: high to low", gap: "Biggest gap between shops", value: "Best performance per £", drop: "Recent price drops", new: "Newest listings" };
+const SORTS = { pop: "Featured", low: "Price: low to high", high: "Price: high to low", gap: "Biggest gap between shops", value: "Best performance per £", tb: "Cheapest per TB", drop: "Recent price drops", new: "Newest listings" };
 function sorted(ps) {
   const s = S.sort || "pop", by = { pop: (a, b) => a.pop - b.pop || a.d.p - b.d.p, low: (a, b) => a.d.p - b.d.p, high: (a, b) => b.d.p - a.d.p, gap: (a, b) => b.gap - a.gap || a.pop - b.pop,
-    value: (a, b) => (b.d.vs || 0) - (a.d.vs || 0), drop: (a, b) => isDrop(b.d) - isDrop(a.d) || a.pop - b.pop, new: (a, b) => String(b.d.t0 || "").localeCompare(a.d.t0 || "") || a.pop - b.pop }[s];
+    value: (a, b) => (b.d.vs || 0) - (a.d.vs || 0), tb: (a, b) => (a.d.tb || 1e9) - (b.d.tb || 1e9), drop: (a, b) => isDrop(b.d) - isDrop(a.d) || a.pop - b.pop, new: (a, b) => String(b.d.t0 || "").localeCompare(a.d.t0 || "") || a.pop - b.pop }[s];
   return ps.sort(by || ((a, b) => a.pop - b.pop));
 }
 function counts(list, key, get) { const c = {}; for (const d of list) { const v = get(d); if (v && pass(d, key)) c[v] = (c[v] || 0) + 1; } return c; }
@@ -190,7 +191,7 @@ const pinned = (d) => pins.includes(d.id);
 const pinBtn = (d) => `<button type="button" class="pin" data-pin="${esc(d.id)}" aria-pressed="${pinned(d)}" aria-label="${pinned(d) ? "Remove from" : "Add to"} my build" title="${pinned(d) ? "Remove from" : "Add to"} my build">${PIN}</button>`;
 const img = (d) => d.im && /^https?:/.test(d.im) ? `<img src="${esc(d.im)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=none>No picture</span>'">` : '<span class="none">No picture</span>';
 const stockTxt = (d) => ({ in: '<span class="st-in">In stock</span>', low: '<span class="st-warn">Low stock</span>', preorder: '<span class="st-warn">Made to order</span>', out: '<span class="st-warn">Out of stock</span>' }[d.s] || "Check stock");
-const specLine = (d) => byC[d.c].sp.map((k) => d.f[k]).filter(Boolean).join(" · ");
+const specLine = (d) => [...byC[d.c].sp.map((k) => d.f[k]), d.tb && parseFloat(d.f.size) && /TB/.test(d.f.size) ? gbp(Math.round(d.tb)) + " per TB" : ""].filter(Boolean).join(" · ");
 const buy = (d, txt, cls) => `<a class="btn ${cls || ""}" href="${esc(link(d.u))}" target="_blank" rel="sponsored noopener">${txt || "View at " + esc(d.r)}</a>`;
 function card(p) {
   const d = p.d, cheapest = p.best.id === d.id, others = p.all.filter((x) => x.r !== d.r), shops = [...new Set(others.map((x) => x.r))];
@@ -233,7 +234,8 @@ function home() {
   <section class="sec" style="margin-top:20px"><div class="cats">${cats}</div></section>
   ${gaps.length ? `<section class="sec"><header><div><h2>Same product, much cheaper at one shop</h2><p>Exact matches at two or more shops today.</p></div></header><div class="grid four">${gaps.map(card).join("")}</div></section>` : ""}
   <section class="sec two"><div class="panel"><h2>Cheapest graphics card by model</h2><table class="ladder"><tbody>${G}</tbody></table></div><div class="panel"><h2>Cheapest processor by model</h2><table class="ladder"><tbody>${C}</tbody></table></div></section>
-  ${bud ? `<section class="sec"><header><div><h2>Gaming PCs by budget</h2><p>Sorted by rough performance per pound.</p></div></header><div class="budget">${bud}</div></section>` : ""}
+  ${(META.builds || []).length ? `<section class="sec"><header><div><h2>Ready-made builds for your budget</h2><p>Compatible parts, in stock, picked from today's prices. Before delivery and Windows.</p></div></header><div class="kits">${META.builds.map(kitCard).join("")}</div></section>` : ""}
+  ${bud ? `<section class="sec"><header><div><h2>Pre-built gaming PCs by budget</h2><p>Sorted by rough performance per pound.</p></div></header><div class="budget">${bud}</div></section>` : ""}
   ${drops.length ? `<section class="sec"><header><div><h2>Price drops in the last two days</h2><p>Compared with the price we recorded before.</p></div></header><div class="grid four">${drops.map(card).join("")}</div></section>` : ""}
   <section class="sec"><header><div><h2>Shops with live prices</h2></div></header><div class="shops">${live}</div><p class="fine">We do not have live prices from these shops yet, so check them yourself: ${soon}.</p>
   <details class="src"><summary>Status of each price source</summary><ul>${(META.sources || []).filter((s) => !s.skipped).map((s) => `<li><b>${esc(s.name)}</b>: ${s.ok ? "working" : "not working"}. ${esc(s.note || s.error || "")}</li>`).join("")}</ul></details></section>`;
@@ -251,7 +253,7 @@ function listing() {
   const shown = ps.slice(0, S.limit), left = ps.length - shown.length;
   return `<div class="lhead"><div><h1>${S.tab === "search" ? `Results for “${esc(S.q)}”` : t.n}</h1><p>${plural(ps.length, S.tab === "search" ? "product" : one)}${hit.length > ps.length ? ` across ${plural(hit.length, "listing")}` : ""}, ${plural(new Set(hit.map((d) => d.r)).size, "shop")}</p></div>${liveLine()}</div>
   <div class="cols"><aside class="rail${rail.open ? " open" : ""}" id="rail" aria-label="Filters">${rail(list)}</aside><section aria-label="Products">${quick}
-  <div class="bar"><button type="button" class="fbtn" data-rail>Filters${act.length ? " (" + act.length + ")" : ""}</button><span class="count"></span><label><span class="sr">Sort by</span><select id="sort">${Object.entries(SORTS).filter(([k]) => k !== "value" || hasV).map(([k, l]) => `<option value="${k}"${(S.sort || "pop") === k ? " selected" : ""}>${l}</option>`).join("")}</select></label>
+  <div class="bar"><button type="button" class="fbtn" data-rail>Filters${act.length ? " (" + act.length + ")" : ""}</button><span class="count"></span><label><span class="sr">Sort by</span><select id="sort">${Object.entries(SORTS).filter(([k]) => (k !== "value" || hasV) && (k !== "tb" || S.tab === "storage")).map(([k, l]) => `<option value="${k}"${(S.sort || "pop") === k ? " selected" : ""}>${l}</option>`).join("")}</select></label>
   <div class="seg" role="group" aria-label="Layout"><button type="button" data-view="grid" aria-pressed="${view === "grid"}" aria-label="Grid"><svg viewBox="0 0 18 18"><path d="M1 1h7v7H1zM10 1h7v7h-7zM1 10h7v7H1zM10 10h7v7h-7z"/></svg></button><button type="button" data-view="list" aria-pressed="${view === "list"}" aria-label="List"><svg viewBox="0 0 18 18"><path d="M1 2h16v3H1zM1 7.5h16v3H1zM1 13h16v3H1z"/></svg></button></div></div>
   ${act.length ? `<div class="active">${act.map(([k, v, l]) => `<button type="button" data-rm="${esc(k)}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)}</button>`).join("")}<button type="button" class="clear" data-clear>Clear all</button></div>` : ""}
   ${ps.length ? `<div class="${view === "list" ? "list" : "grid"}">${shown.map(card).join("")}</div>` : `<div class="empty">Nothing matches. ${act.length ? 'Remove a filter or <button type="button" class="linkbtn" data-clear>clear them all</button>.' : "Try a shorter search, such as a model number."}</div>`}
@@ -259,20 +261,21 @@ function listing() {
 }
 
 /* ------------------------------------------------ build and fit check */
-const PSU_FOR = { "RTX 5090": 1000, "RTX 5080": 850, "RTX 5070 Ti": 750, "RTX 5070": 650, "RTX 5060 Ti": 600, "RTX 5060": 550, "RTX 4060": 550, "RTX 4070": 650, "RX 9070 XT": 750, "RX 9070": 650, "RX 7900 XTX": 800, "RX 7800 XT": 700, "RX 7600": 550 };
 function fit(items) {
   const g = (c) => items.filter((d) => d.c === c), out = [], [cpu] = g("cpu"), [mb] = g("motherboard"), [ram] = g("memory"), [gpu] = g("gpu"), [psu] = g("psu"), [cs] = g("case");
   const add = (k, t) => out.push([k, t]);
   if (cpu && mb) cpu.f.socket && mb.f.socket ? cpu.f.socket === mb.f.socket ? add("ok", `CPU and motherboard both use ${cpu.f.socket}`) : add("no", `The CPU needs ${cpu.f.socket} but the motherboard is ${mb.f.socket}`) : add("q", "Check the CPU and motherboard sockets match");
   if (ram && mb) ram.f.ddr && mb.f.ddr ? ram.f.ddr === mb.f.ddr ? add("ok", `Memory and motherboard are both ${ram.f.ddr}`) : add("no", `The memory is ${ram.f.ddr} but the motherboard takes ${mb.f.ddr}`) : add("q", "Check whether the motherboard takes DDR4 or DDR5");
-  if (gpu && psu) { const need = PSU_FOR[gpu.f.chip], w = parseInt(psu.f.watt); need && w ? w >= need ? add("ok", `${w} W covers the ${need} W usually advised for an ${gpu.f.chip}`) : add("no", `An ${gpu.f.chip} usually needs about ${need} W and this power supply is ${w} W`) : add("q", "Check the graphics card's advised wattage"); }
+  if (gpu && psu) { const need = (META.psu || {})[gpu.f.chip], w = parseInt(psu.f.watt); need && w ? w >= need ? add("ok", `${w} W covers the ${need} W usually advised for an ${gpu.f.chip}`) : add("no", `An ${gpu.f.chip} usually needs about ${need} W and this power supply is ${w} W`) : add("q", "Check the graphics card's advised wattage"); }
   if (mb && cs) { const o = { "Mini-ITX": 1, "Micro-ATX": 2, ATX: 3, "Mid tower": 3, "E-ATX": 4, "Full tower": 4 }, a = o[mb.f.form], b = o[cs.f.form]; a && b ? a <= b ? add("ok", `The ${mb.f.form} board should fit this case`) : add("no", `The ${mb.f.form} board may be too big for a ${cs.f.form} case`) : add("q", "Check the case takes this motherboard size"); }
   if (cpu && cpu.f.pack) add("q", "This CPU is a tray version, with no cooler or retail box");
   return out;
 }
+const kitCard = (b) => { const d = byId[b.ids[3]]; return `<a class="kit" href="#build?kit=${b.k}"><div class="ph">${d ? img(d) : ""}</div><div><b>${gbp(+b.k)} build</b><span>${esc(b.gpu)}, ${esc(b.cpu)}</span><span>${esc(b.ram)}, ${esc(b.ssd)} SSD</span><strong class="num">${gbp(b.t)}</strong><small>${b.pre ? `Cheapest ready-built with this card: ${gbp(b.pre.p)}` : `Parts from ${plural(b.shops, "shop")}`}</small></div></a>`; };
 function build() {
+  const kit = S.kit && (META.builds || []).find((b) => b.k === S.kit); if (kit) S.ids = kit.ids;
   const shared = S.ids, items = (shared || pins).map((i) => byId[i]).filter(Boolean), gone = (shared || pins).length - items.length;
-  const order = ["cpu", "motherboard", "memory", "gpu", "psu", "case", "cooling", "pc"];
+  const order = ["cpu", "motherboard", "memory", "gpu", "storage", "psu", "case", "cooling", "pc"];
   const slots = order.map((c) => {
     const xs = items.filter((d) => d.c === c), t = byC[c];
     if (!xs.length) return c === "pc" ? "" : `<div class="slot none"><b>${t.n}</b><span>Nothing chosen</span><a href="#${t.k}${suggest(c, items)}">Choose</a></div>`;
@@ -283,7 +286,7 @@ function build() {
     }).join("");
   }).join("");
   const checks = fit(items), tot = items.reduce((a, d) => a + d.p, 0), notif = "Notification" in window, on = notif && Notification.permission === "granted" && store.get("upgrady-notify", false);
-  return `<div class="lhead"><div><h1>${shared ? "Shared build" : "My build"}</h1><p>${shared ? "Someone sent you this list." : "Saved in this browser. Add parts with the pumpkin button."}</p></div></div><div class="build"><div>${slots}</div>
+  return `<div class="lhead"><div><h1>${kit ? gbp(+kit.k) + " gaming PC build" : shared ? "Shared build" : "My build"}</h1><p>${kit ? `The strongest compatible build we can find for the money today. Copy it, then swap any part.${kit.pre ? ` Cheapest ready-built PC with an ${esc(kit.gpu)}: <button type="button" class="linkbtn" data-item="${esc(kit.pre.id)}">${gbp(kit.pre.p)} at ${esc(kit.pre.r)}</button>` : ""}` : shared ? "Someone sent you this list." : "Saved in this browser. Add parts with the pumpkin button."}</p></div></div>${!shared && !items.length && (META.builds || []).length ? `<h2>Start from a ready-made build</h2><div class="kits">${META.builds.map(kitCard).join("")}</div><h2>Or choose your own parts</h2>` : ""}<div class="build"><div>${slots}</div>
   <aside class="side panel"><div class="fine">Total, before delivery</div><div class="total num">${gbp(+tot.toFixed(2))}</div>${gone ? `<p class="fine">${plural(gone, "item")} no longer listed by the shop.</p>` : ""}
   ${checks.length ? `<ul class="chk">${checks.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join("")}</ul><p class="fine">Read from product titles. Always check the full specs before you buy.</p>` : '<p class="fine">Add a CPU, motherboard and memory and we will check they fit together.</p>'}
   <div class="dacts">${shared ? '<button type="button" class="btn" data-adopt>Copy to my build</button>' : items.length ? `<button type="button" class="btn" data-share>Copy link to share</button><button type="button" class="btn alt" data-empty>Clear</button>` : ""}</div>
@@ -313,7 +316,7 @@ function showItem(id) {
   const sim = d.mk ? products(ALL.filter((x) => x.mk === d.mk && x.c === d.c && x.id !== d.id && (!d.g || x.g !== d.g) && usable(x))).map((q) => q.d).sort((a, b) => a.p - b.p).slice(0, 6) : [];
   const rows = t.f.map(([k, l]) => d.f[k] ? `<dt>${l}</dt><dd>${esc(d.f[k])}</dd>` : "").join("");
   dialog("item", `<div class="dh"><h2 id="dlgT">${esc(d.n)}</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div><div class="db"><div class="dtop"><div class="pic">${img(d)}</div><div><div class="price" style="font-size:34px">${gbp(d.p)}${d.was > d.p ? `<s>${gbp(d.was)}</s>` : ""}</div><div class="at">${esc(d.r)} · ${stockTxt(d)}</div>
-  ${p.ns > 1 && p.gap >= 1 ? `<p class="save" style="margin:8px 0 0">${p.best.id === d.id ? `${gbp(+p.gap.toFixed(2))} cheaper than the next shop we track` : `${gbp(+(d.p - p.best.p).toFixed(2))} cheaper at ${esc(p.best.r)}`}</p>` : ""}<dl class="dl">${rows}${d.vs ? `<dt>Value score</dt><dd>${d.vs}/100 (rough performance per pound)</dd>` : ""}<dt>Checked</dt><dd>${ago(Date.now() - Date.parse(d.v || d.ts))}</dd></dl>${d.nt ? `<p class="fine">${esc(d.nt)}</p>` : ""}
+  ${p.ns > 1 && p.gap >= 1 ? `<p class="save" style="margin:8px 0 0">${p.best.id === d.id ? `${gbp(+p.gap.toFixed(2))} cheaper than the next shop we track` : `${gbp(+(d.p - p.best.p).toFixed(2))} cheaper at ${esc(p.best.r)}`}</p>` : ""}<dl class="dl">${rows}${d.tb ? `<dt>Price per TB</dt><dd>${gbp(Math.round(d.tb))}</dd>` : ""}${d.vs ? `<dt>Value score</dt><dd>${d.vs}/100 (rough performance per pound)</dd>` : ""}<dt>Checked</dt><dd>${ago(Date.now() - Date.parse(d.v || d.ts))}</dd></dl>${d.nt ? `<p class="fine">${esc(d.nt)}</p>` : ""}
   <div class="dacts">${buy(d)}<button type="button" class="btn alt" data-pin="${esc(d.id)}">${pinned(d) ? "Remove from my build" : "Add to my build"}</button></div><p class="fine">Links may earn us a commission. It never changes the order.</p></div></div>
   ${all.length > 1 ? `<h3>This product at ${plural(new Set(all.map((x) => x.r)).size, "shop")}</h3>${offers(all, d.id)}` : ""}<h3>Price history</h3>${chart(d)}
   ${sim.length ? `<h3>Cheapest other ${esc(d.mk)} options</h3>${offers(sim, "")}${d.mp ? `<p><a href="/${esc(d.mp)}">See every ${esc(d.mk)} we track</a></p>` : ""}` : ""}</div>`);
