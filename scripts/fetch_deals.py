@@ -610,7 +610,7 @@ def run_awin_csv(src):
         # Feed "RRP" prices are usually a fixed mark-up, not a real former price, so they are not shown
         # as a saving. Real price drops still show up through the price history.
         deal["title"] = re.sub(r"\s+", " ", title).strip()
-        deal["was"] = None
+        deal["was"], deal["no_was"] = None, True
         try:
             deal["del"] = float(row.get("delivery_cost")) if row.get("delivery_cost") not in (None, "") else None
         except ValueError:
@@ -1513,7 +1513,7 @@ def main():
                 d["posted"] = iso(stamp)
             else:
                 d["posted"] = prior.get("posted") or d["posted"]
-            if not d.get("was") and prior.get("was") and prior["p"] == d["p"]:
+            if not d.get("was") and not d.get("no_was") and prior.get("was") and prior["p"] == d["p"]:
                 d["was"] = prior["was"]
         else:
             d["first_seen"] = iso(stamp)
