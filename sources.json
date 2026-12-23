@@ -558,6 +558,61 @@
           "max": 300
         }
       ]
+    },
+    {
+      "name": "Direct Computers (Shopify)",
+      "type": "shopify_json",
+      "enabled": true,
+      "hourly": true,
+      "top": 3000,
+      "page_size": 250,
+      "max_pages": 10,
+      "note": "Public Shopify catalogue. Reads new, available stock only. Their crossed-out prices move with stock costs, so they are not shown as savings.",
+      "shops": [
+        {
+          "retailer": "Direct Computers",
+          "base": "https://directcomputers.co.uk",
+          "no_was": true,
+          "collections": [
+            {
+              "handle": "graphics-cards",
+              "cat": "gpu"
+            },
+            {
+              "handle": "cpu-processors",
+              "cat": "cpu"
+            },
+            {
+              "handle": "motherboards",
+              "cat": "motherboard"
+            },
+            {
+              "handle": "desktop-ram",
+              "cat": "memory"
+            },
+            {
+              "handle": "power-supplies",
+              "cat": "psu"
+            },
+            {
+              "handle": "cases",
+              "cat": "case"
+            },
+            {
+              "handle": "cpu-air-coolers",
+              "cat": "cooling"
+            },
+            {
+              "handle": "cpu-liquid-coolers",
+              "cat": "cooling"
+            },
+            {
+              "handle": "dcg-gaming-pcs",
+              "cat": "deals"
+            }
+          ]
+        }
+      ]
     }
   ],
   "affiliate": {
@@ -646,6 +701,30 @@
         "name": "Currys (declined)",
         "host": "currys.co.uk",
         "awin_mid": 1599,
+        "enabled": false
+      },
+      {
+        "name": "Inside Tech",
+        "host": "inside-tech.co.uk",
+        "awin_mid": 74528,
+        "enabled": false
+      },
+      {
+        "name": "Quzo",
+        "host": "quzo.co.uk",
+        "awin_mid": 19849,
+        "enabled": false
+      },
+      {
+        "name": "Joybuy UK",
+        "host": "joybuy.co.uk",
+        "awin_mid": 123932,
+        "enabled": false
+      },
+      {
+        "name": "EE Tech and Gaming",
+        "host": "ee.co.uk",
+        "awin_mid": 112400,
         "enabled": false
       }
     ]

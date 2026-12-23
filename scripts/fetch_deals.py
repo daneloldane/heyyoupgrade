@@ -1241,8 +1241,14 @@ def run_shopify(src):
         try:
             if not robots_allows(page + "/products.json"):
                 raise RuntimeError("robots.txt")
-            data = json.loads(fetch(page + "/products.json?limit=60").decode("utf-8", errors="replace"))
-            products = data.get("products") or []
+            products = []
+            for pn in range(1, int(src.get("max_pages", 1)) + 1):   # an empty page means the end; pages can be part full
+                if pn > 1:
+                    time.sleep(1.5)
+                batch = json.loads(fetch("%s/products.json?limit=%d&page=%d" % (page, int(src.get("page_size", 60)), pn)).decode("utf-8", errors="replace")).get("products") or []
+                if not batch:
+                    break
+                products.extend(batch)
             if not products:
                 raise RuntimeError("no products in reply")
             read += 1
@@ -1256,8 +1262,8 @@ def run_shopify(src):
                     price = float(v.get("price"))
                 except (TypeError, ValueError):
                     continue
-                title = pr.get("title") or ""
-                if not title or price < 15 or re.search(r"laptop|sodimm|notebook", title, re.I):
+                title = re.sub(r"\s+", " ", html.unescape(pr.get("title") or "")).strip()
+                if not title or price < 15 or re.search(r"laptop|so-?dimm|notebook", title, re.I):
                     continue
                 link = "%s/products/%s" % (base, pr.get("handle"))
                 imgs = pr.get("images") or []
@@ -1266,14 +1272,19 @@ def run_shopify(src):
                     cmp_at = float(v.get("compare_at_price")) if v.get("compare_at_price") else None
                 except (TypeError, ValueError):
                     cmp_at = None
+                if shop.get("no_was"):
+                    cmp_at = None
                 cat = col["cat"]
+                if cat == "deals" and re.search(r"refurb|renewed|monitor|bundle", title, re.I):
+                    continue
                 if cat == "deals":
                     deal = build_deal(src["name"], link, "%s \u00a3%s" % (title, price), strip_tags(pr.get("body_html", ""))[:400], link, None, now(),
                                       shop["retailer"], {"img": img})
                     if not deal:
                         continue
-                    if cmp_at and cmp_at > price:
-                        deal["was"] = round(cmp_at, 2)
+                    deal["id"] = hashlib.sha1(link.encode()).hexdigest()[:12]
+                    deal["title"], deal["p"], deal["stock"] = title, round(price, 2), "in"
+                    deal["was"] = round(cmp_at, 2) if cmp_at and cmp_at > price else None
                 else:
                     rank += 1
                     if rank > top:
@@ -1283,6 +1294,10 @@ def run_shopify(src):
                             "ram": None, "sto": None, "p": round(price, 2), "was": round(cmp_at, 2) if cmp_at and cmp_at > price else None,
                             "del": None, "stock": "in", "fin": None, "posted": iso(now()), "perf": None, "tier": None, "img": img, "note": "",
                             "rank": rank, "rank_by": col.get("rank_by") or "Shop order"}
+                if shop.get("no_was"):
+                    deal["was"], deal["no_was"] = None, True
+                if cat != "deals" and v.get("sku"):
+                    deal["mpn"] = str(v["sku"])[:40]
                 deal.update(snapshot=True, page=page, verified=iso(now()))
                 deals.append(deal)
         except Exception as exc:

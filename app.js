@@ -2,6 +2,10 @@
 (() => {
 "use strict";
 const SHOPS = [
+    { name: "Direct Computers", url: "https://directcomputers.co.uk", kind: "Specialist", d: "Parts and DCG gaming PCs" },
+    { name: "Quzo", url: "https://quzo.co.uk", kind: "Specialist", d: "Components, laptops and PCs" },
+    { name: "Joybuy UK", url: "https://www.joybuy.co.uk", kind: "Big retailer", d: "Gaming PCs and graphics cards" },
+    { name: "EE", url: "https://ee.co.uk/gaming/pc-and-laptop-gaming", kind: "Big retailer", d: "Gaming PCs" },
     { name: "Overclockers UK", url: "https://www.overclockers.co.uk", kind: "Specialist", d: "Next-day option on pre-builts before 4pm" },
     { name: "Scan (3XS)", url: "https://www.scan.co.uk", kind: "Specialist", d: "3XS systems built in the UK, 3-year warranty" },
     { name: "CCL Computers", url: "https://www.cclonline.com", kind: "Specialist", d: "Stocks Chillblast, collect and return warranty" },
