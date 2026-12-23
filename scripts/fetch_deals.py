@@ -178,7 +178,8 @@ def norm_gpu(text):
         return "RTX %s%s" % (m.group(1), suffix)
     m = re.search(r"\b(?:radeon\s+)?rx\s*-?\s*(\d{4})\s*(xtx|xt|gre)?(?![a-z0-9])", text, re.I)
     if m:
-        return "RX %s%s" % (m.group(1), " " + m.group(2).upper() if m.group(2) else "")
+        kind = m.group(2) or ("GRE" if re.search(r"\bgre\b", text, re.I) else "")      # "RX 9070 Prime GRE" is a GRE too
+        return "RX %s%s" % (m.group(1), " " + kind.upper() if kind else "")
     m = re.search(r"\barc\s*(b\d{3})(?![a-z0-9])", text, re.I)
     if m:
         return "Arc " + m.group(1).upper()
@@ -462,7 +463,7 @@ PART_BLOCK = {
     "storage": r"\b(external|portable|usb|enclosure|caddy|adapter|dock(ing)?|sas|hot[- ]?swap|hot[- ]?plug|server|u\.[23]|e[13]\.s|nearline|msata|ships as|xbox|ps5|playstation|tape|flash drive|memory card|thunderbolt|heatsink only|cloner|duplicator)\b",
     "memory": r"\b(so-?dimm|rdimm|lrdimm|registered|reg ecc|(?<!un)buffered|server|laptop|notebook|filler|dummy|install your own|no ram|heatsink|cooler|light ?bar|rgb kit only)\b",
     "motherboard": r"\b(standoff|screw|i/?o shield|bracket|cable|extension|header|adapter|bios chip|cover)\b",
-    "psu": r"\b(lead|cable|extension|adapter|sleeved|tester|bracket|cover|shroud|splitter|wireview)\b",
+    "psu": r"\b(uninterruptible|ups|industrial|din|redundant|server|rack|poe|switch|charger|laptop|notebook|(24|48)v|lantronix|trendnet|levelone|apc|liebert|synology|qnap|lead|cable|extension|adapter|sleeved|tester|bracket|cover|shroud|splitter|wireview)\b",
     "case": r"\b(logo|stripes?|dust filter|feet|foot|badge|screws?|kit|riser|led strip|bracket|cable|handle)\b",
     "cooling": r"\b(mount(ing)?|bracket|kit|cover|cap|paste|thermal pad|adapter|cable|hub|spacer|screws?|backplate|lcd screen)\b",
 }

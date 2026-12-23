@@ -44,7 +44,7 @@ TAB = {"pc": "deals"}   # the page calls the gaming PC tab #deals
 
 BRANDS = [  # (name shown, pattern); first match in the title wins by position
     ("ADATA", r"adata|xpg"), ("Aerocool", r"aerocool"), ("AMD", r"amd"), ("Antec", r"antec"), ("APNX", r"apnx"), ("Arctic", r"arctic"),
-    ("ASRock", r"asrock"), ("ASUS", r"asus|rog"), ("be quiet!", r"be quiet"), ("BitFenix", r"bitfenix"), ("Biostar", r"biostar"),
+    ("ASRock", r"asrock"), ("ASUS", r"asus|rog"), ("be quiet!", r"be ?quiet"), ("BitFenix", r"bitfenix"), ("Biostar", r"biostar"),
     ("CiT", r"cit"), ("Cooler Master", r"cooler ?master"), ("Corsair", r"corsair"), ("Crucial", r"crucial|micron"),
     ("DeepCool", r"deep ?cool"), ("EK", r"ek|ekwb"), ("Endorfy", r"endorfy"), ("Evo Labs", r"evo labs"), ("EVGA", r"evga"),
     ("Fractal Design", r"fractal"), ("FSP", r"fsp"), ("G.Skill", r"g\.? ?skill"), ("Gainward", r"gainward"), ("GameMax", r"game ?max"),
@@ -60,7 +60,7 @@ BRANDS = [  # (name shown, pattern); first match in the title wins by position
     ("2-Power", r"2-power"), ("Origin Storage", r"origin storage"), ("Seagate", r"seagate"), ("Western Digital", r"wd|western digital"), ("Toshiba", r"toshiba"),
     ("Kioxia", r"kioxia"), ("SanDisk", r"sandisk"), ("Synology", r"synology"), ("Colorful", r"colorful"), ("Verbatim", r"verbatim"), ("Goodram", r"goodram"),
     ("Hikvision", r"hikvision|hiksemi"), ("Netac", r"netac"), ("Xilence", r"xilence"), ("Chieftec", r"chieftec|chieftronic"), ("Gamdias", r"gamdias"), ("Enermax", r"enermax"),
-    ("Zalman", r"zalman"), ("Inter-Tech", r"inter-tech"), ("LC-Power", r"lc-power"), ("Raijintek", r"raijintek"), ("Dell", r"dell"), ("Lenovo", r"lenovo"),
+    ("Zalman", r"zalman"), ("Inter-Tech", r"inter-tech"), ("LC-Power", r"lc-power"), ("Raijintek", r"raijintek"), ("CoreParts", r"coreparts"), ("Transcend", r"transcend"), ("Apacer", r"apacer"), ("Alphacool", r"alphacool"), ("SAMA", r"sama"), ("Akyga", r"akyga"), ("Dell", r"dell"), ("Lenovo", r"lenovo"),
     ("HPE", r"hpe"), ("Fujitsu", r"fujitsu"), ("Cisco", r"cisco"), ("Marvo", r"marvo"), ("Tecware", r"tecware"), ("Yeston", r"yeston"), ("Ballistix", r"ballistix"),
 ]
 BRAND_RX = [(n, re.compile(r"(?<![a-z0-9])(?:%s)(?![a-z0-9])" % p, re.I)) for n, p in BRANDS]
@@ -80,7 +80,7 @@ COLOURS = [("White", r"white|snow|ice\b"), ("Black", r"black|charcoal|obsidian")
 
 
 # Spares made to match a laptop or server maker's own part, not something you would pick for a gaming PC.
-SPARES = {"2-Power", "Origin Storage", "Hypertec", "HP", "HPE", "Dell", "Lenovo", "Fujitsu", "Cisco"}
+SPARES = {"CoreParts", "2-Power", "Origin Storage", "Hypertec", "HP", "HPE", "Dell", "Lenovo", "Fujitsu", "Cisco"}
 SPARE_WORDS = re.compile(r"\beqv\b|equivalent|\breplaces\b", re.I)
 # Server and laptop memory that a title does not own up to, spotted by its part number.
 WRONG_RAM = re.compile(r"^(2p-)?(ktl-ts|kth-pl|ktd-pe|ksm|kcs-uc|ucs-|m386|m393|m321|m391|m471|m425|mta(18|36|72)|kvr\d+s|kcp\d+s|ct\d+g\dsf|ct\d+g\d+c\d+s|om\d+g\d+(so|r\d|lr)|in\dt\d+gner|snp.*[cr]/)", re.I)
@@ -212,7 +212,7 @@ def specs(cat, t, d):
     elif cat == "storage":
         hdd = re.search(r"\d\s?rpm|hard (disk )?drive|\bhdd\b|ironwolf|barracuda|skyhawk|exos", low) and "ssd" not in low
         f["type"] = "Hard drive" if hdd else "SATA SSD" if re.search(r"sata|serial ata|\b2\.5", low) else "NVMe SSD"
-        gbs = [float(a) * (1000 if u == "tb" else 1) for a, u in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s?(tb|gb|g)\b(?!\s?/\s?s|\s?cache)", low)]
+        gbs = [float(a) * (1000 if u == "tb" else 1) for a, u in re.findall(r"(?<![\w.])(\d+(?:\.\d+)?)\s?(tb|gb|g)\b(?!\s?/\s?s|\s?cache)", low)]
         gbs = [g for g in gbs if 100 <= g <= 40000]
         if gbs:
             g = max(gbs)
@@ -220,7 +220,7 @@ def specs(cat, t, d):
             f["size"] = ("%g TB" % (g / 1000)) if g >= 1000 else "%g GB" % g
         m = None if hdd else re.search(r"(?:pci[- ]?e(?:xpress)?|\bgen)\s?(?:gen)?\s?([345])(?:\.0)?", low)
         f["gen"] = "PCIe %s.0" % m.group(1) if m else None
-        f["form"] = "3.5 inch" if re.search(r"3\.5", low) else "2.5 inch" if re.search(r"2\.5", low) else "M.2" if f["type"] == "NVMe SSD" or "m.2" in low else None
+        f["form"] = "3.5 inch" if re.search(r"3\.5", low) or hdd and re.search(r"7200", low) and not re.search(r"2\.5", low) else "2.5 inch" if re.search(r"2\.5", low) else "M.2" if f["type"] == "NVMe SSD" or "m.2" in low else None
         f["use"] = "Spare for branded PCs" if f["brand"] in SPARES or SPARE_WORDS.search(t) else "Retail"
     elif cat == "psu":
         m = re.search(r"\b(\d{3,4})\s?w(?:att)?s?\b", low) or re.search(r"\b[a-z]{1,4}-?(\d{3,4})[a-z]{0,3}\b", low)
@@ -335,7 +335,7 @@ def name_key(cat, title, f):
 
 # Two listings are never the same product when these differ.
 MUST_AGREE = {"psu": ("watt",), "memory": ("size", "ddr", "speed", "kit"), "gpu": ("chip", "vram"), "motherboard": ("chipset", "ddr"),
-              "storage": ("size", "type"), "cooling": ("size",), "case": ("colour",), "cpu": ("model",)}
+              "storage": ("size", "type", "form"), "cooling": ("size",), "case": ("colour",), "cpu": ("model",)}
 
 
 def split_conflicts(g, keys):
@@ -439,6 +439,8 @@ def prepare(data):
         if used:
             f["cond"] = "B-grade or refurbished"
         mk, _label, xk = model_keys(cat, t) if cat != "pc" else (None, None, None)
+        if cat == "psu" and f.get("brand") in SPARES:       # made for that maker's own servers and desktops
+            continue
         if cat == "gpu" and (f.get("type") == "Workstation" or not f.get("chip")):
             mk = xk = None
         keys = []
@@ -535,7 +537,7 @@ PSU_FOR = {"RTX 5090": 1000, "RTX 5080": 850, "RTX 5070 Ti": 750, "RTX 5070": 65
 PSU_MAKERS = {"ADATA", "Antec", "ASUS", "be quiet!", "Cooler Master", "Corsair", "DeepCool", "Endorfy", "EVGA", "Fractal Design", "FSP", "Gigabyte", "Lian Li", "Montech", "MSI",
               "NZXT", "Phanteks", "Seasonic", "Sharkoon", "SilverStone", "Super Flower", "Thermaltake"}
 BASIC_BOARDS = {"H610", "H810", "A520", "A620", "A320", "H510", "H410"}
-BUDGETS = (800, 1000, 1250, 1500, 2000, 2500, 3500)
+BUDGETS = (800, 1000, 1250, 1500, 2000, 2500, 3000, 4000)
 ORDER = ("cpu", "motherboard", "memory", "gpu", "storage", "psu", "case", "cooling")
 
 
@@ -604,7 +606,7 @@ def suggest_builds(items, now):
                         score = gp + .15 * min(cp, 1.2 * need) + (6 if size == "32 GB" else 0) + (3 if disk == "1 TB" else 0) - total / 100
                         if not best or (score, -total) > (best[0], -best[1]):
                             best = (score, total, [cpu, board, mem, g, sd, ps, case, cool])
-        if not best:
+        if not best or best[1] < .8 * budget:        # nothing better to buy at this budget, so do not pretend
             continue
         parts = dict(zip(ORDER, best[2]))
         sig = tuple(x["id"] for x in best[2])
