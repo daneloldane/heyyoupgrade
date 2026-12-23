@@ -334,13 +334,16 @@ def prepare(data):
             continue
         seen[dup] = 1
         f = specs(cat, t, d)
+        used = bool(re.search(r"\bb[- ]?grade|refurb|open box|ex[- ]demo|renewed", t, re.I))
+        if used:
+            f["cond"] = "B-grade or refurbished"
         mk, _label, xk = model_keys(cat, t) if cat != "pc" else (None, None, None)
         if cat == "gpu" and (f.get("type") == "Workstation" or not f.get("chip")):
             mk = xk = None
         keys = []
         if xk:
             # a loose "tray" CPU is not the same product as a boxed one; Eco and Solo are separate cards
-            extra = "|tray" if cat == "cpu" and f.get("pack") else "".join("|" + w for w in ("eco", "solo", "elite", "founders", "plus", "ultra", "v2", "wood") if cat == "gpu" and re.search(r"\b%s\b" % w, t, re.I))
+            extra = "|tray" if cat == "cpu" and f.get("pack") else "".join("|" + w for w in ("eco", "solo", "elite", "founders", "plus", "ultra", "v2", "wood", "white") if (cat == "gpu" or w == "white" and cat == "psu") and re.search(r"\b%s\b" % w, t, re.I))
             keys.append("%s|%s%s" % (cat, xk, extra))
         nk = name_key(cat, t, f)
         if nk:
@@ -351,6 +354,8 @@ def prepare(data):
             keys.append("ean:" + str(d["ean"]).lstrip("0"))
         if cat != "pc" and len(str(d.get("mpn") or "")) >= 6 and re.search(r"\d", str(d["mpn"])):
             keys.append("mpn:%s:%s" % ((f.get("brand") or "").lower(), re.sub(r"[^a-z0-9]", "", str(d["mpn"]).lower())))
+        if used:
+            keys = []           # never compared with new stock
         ph = d.get("ph") or []
         items.append({
             "id": d["id"], "r": r, "u": d.get("url"), "c": cat, "n": t, "p": d["p"], "was": d.get("was"),

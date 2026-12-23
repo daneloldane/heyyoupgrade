@@ -53,7 +53,7 @@ const T = [
   { k: "home", n: "Home" },
   { k: "deals", c: "pc", n: "Gaming PCs", one: "PC", f: [["kind", "Type"], ["chip", "Graphics card"], ["maker", "Processor brand"], ["cpu", "Processor"], ["ram", "Memory", "num"], ["storage", "Storage", "size"]], sp: ["cpu", "chip", "ram", "storage"], quick: "chip" },
   { k: "gpu", c: "gpu", n: "Graphics cards", one: "graphics card", f: [["chip", "Model"], ["maker", "Chip maker"], ["vram", "Video memory", "num"], ["brand", "Brand"], ["type", "Use"], ["colour", "Colour"]], sp: ["chip", "vram"], quick: "chip" },
-  { k: "cpu", c: "cpu", n: "CPUs", one: "CPU", f: [["brand", "Brand"], ["range", "Range", "az"], ["socket", "Socket"], ["model", "Model"], ["pack", "Packaging"]], sp: ["model", "socket", "pack"], quick: "range" },
+  { k: "cpu", c: "cpu", n: "CPUs", one: "CPU", f: [["brand", "Brand"], ["range", "Range", "az"], ["socket", "Socket"], ["model", "Model"], ["pack", "Packaging"], ["cond", "Condition"]], sp: ["model", "socket", "pack", "cond"], quick: "range" },
   { k: "memory", c: "memory", n: "Memory", one: "memory kit", f: [["ddr", "Type", "az"], ["size", "Total size", "num"], ["speed", "Speed", "num"], ["kit", "Sticks", "az"], ["brand", "Brand"], ["rgb", "Lighting"], ["colour", "Colour"]], sp: ["size", "ddr", "speed", "kit"], quick: "size" },
   { k: "motherboard", c: "motherboard", n: "Motherboards", one: "motherboard", f: [["socket", "CPU socket"], ["chipset", "Chipset"], ["form", "Size"], ["ddr", "Memory type", "az"], ["wifi", "Wi-Fi"], ["brand", "Brand"]], sp: ["socket", "form", "ddr", "wifi"], quick: "socket" },
   { k: "psu", c: "psu", n: "Power supplies", one: "power supply", f: [["watt", "Wattage", "num"], ["rating", "80 Plus rating"], ["modular", "Cables"], ["form", "Size"], ["brand", "Brand"], ["colour", "Colour"]], sp: ["watt", "rating", "modular", "form"], quick: "watt" },
@@ -148,7 +148,7 @@ function pass(d, skip) {
   for (const k in S.sel) if (k !== skip && S.sel[k].length && !S.sel[k].includes(k === "sec" ? byC[d.c].n : d.f[k])) return false;
   return true;
 }
-const SORTS = { pop: "Most popular", low: "Price: low to high", high: "Price: high to low", gap: "Biggest gap between shops", value: "Best performance per £", drop: "Recent price drops", new: "Newest listings" };
+const SORTS = { pop: "Featured", low: "Price: low to high", high: "Price: high to low", gap: "Biggest gap between shops", value: "Best performance per £", drop: "Recent price drops", new: "Newest listings" };
 function sorted(ps) {
   const s = S.sort || "pop", by = { pop: (a, b) => a.pop - b.pop || a.d.p - b.d.p, low: (a, b) => a.d.p - b.d.p, high: (a, b) => b.d.p - a.d.p, gap: (a, b) => b.gap - a.gap || a.pop - b.pop,
     value: (a, b) => (b.d.vs || 0) - (a.d.vs || 0), drop: (a, b) => isDrop(b.d) - isDrop(a.d) || a.pop - b.pop, new: (a, b) => String(b.d.t0 || "").localeCompare(a.d.t0 || "") || a.pop - b.pop }[s];
@@ -191,7 +191,7 @@ const buy = (d, txt, cls) => `<a class="btn ${cls || ""}" href="${esc(link(d.u))
 function card(p) {
   const d = p.d, cheapest = p.best.id === d.id, others = p.all.filter((x) => x.r !== d.r), shops = [...new Set(others.map((x) => x.r))];
   const stale = Date.now() - Date.parse(d.v || d.ts || 0) > 24 * 36e5;
-  const flag = p.ns > 1 && p.gap >= 5 && p.pct >= 3 && cheapest ? `${gbp(Math.round(p.gap))} cheaper<i> than next shop</i>` : isDrop(d) ? `Down ${gbp(Math.round(d.pp - d.p))}` : "";
+  const flag = p.ns > 1 && p.gap >= 5 && p.pct >= 3 && cheapest ? `${gbp(Math.round(p.gap))} cheaper` : isDrop(d) ? `Down ${gbp(Math.round(d.pp - d.p))}` : "";
   let more = "";
   if (p.ns > 1) more = `<button type="button" class="others" data-item="${esc(d.id)}">${cheapest ? "Compare " + p.ns + " shops" : "From " + gbp(p.best.p) + " at " + esc(p.best.r)}</button>`;
   else if (shops.length) more = `<button type="button" class="others" data-item="${esc(d.id)}">Also at ${esc(shops.join(", "))}</button>`;
@@ -212,10 +212,11 @@ function home() {
     const xs = P.filter((p) => p.d.c === t.c); if (!xs.length) return ""; const pic = xs.filter((p) => p.d.im).sort((a, b) => a.pop - b.pop)[0];
     return `<a class="cat" href="#${t.k}"><div class="ph">${pic ? img(pic.d) : ""}</div><b>${t.n}</b><span>${nf(xs.length)} from ${gbp(Math.min(...xs.map((p) => p.d.p)))}</span></a>`;
   }).join("");
-  const gaps = P.filter((p) => p.ns > 1 && p.gap >= 10 && p.pct >= 5 && p.pct <= 40).sort((a, b) => b.pct * Math.sqrt(b.gap) - a.pct * Math.sqrt(a.gap)).slice(0, 8);
+  const gaps = P.filter((p) => p.ns > 1 && p.gap >= 10 && p.pct >= 5 && p.pct <= 40).sort((a, b) => b.pct * Math.sqrt(b.gap) - a.pct * Math.sqrt(a.gap))
+    .filter(((seen) => (p) => { const m = p.d.f.chip || p.d.f.model || p.d.id; if (seen[m] || (seen[p.d.c] || 0) >= 3) return false; seen[m] = 1; seen[p.d.c] = (seen[p.d.c] || 0) + 1; return true; })({})).slice(0, 8);   /* a mix, not eight versions of one card */
   const drops = P.filter((p) => isDrop(p.d) && (p.d.pp - p.d.p) / p.d.pp >= .02).sort((a, b) => (b.d.pp - b.d.p) / b.d.pp - (a.d.pp - a.d.p) / a.d.pp).slice(0, 8);
   const ladder = (c, key, want) => want.map((m) => {
-    const xs = ALL.filter((d) => d.c === c && usable(d) && d.f[key] === m && d.s !== "preorder" && !d.f.pack).sort((a, b) => a.p - b.p); if (!xs.length) return "";
+    const xs = ALL.filter((d) => d.c === c && usable(d) && d.f[key] === m && d.s !== "preorder" && !d.f.pack && !d.f.cond).sort((a, b) => a.p - b.p); if (!xs.length) return "";
     return `<tr><td><a href="#${c}?${key}=${encodeURIComponent(m).replace(/%20/g, "+")}&sort=low"><b>${esc(m)}</b><span class="num">${gbp(xs[0].p)}</span><small>${esc(xs[0].r)}</small><small>${plural(xs.length, "listing")}</small></a></td></tr>`;
   }).join("");
   const G = ladder("gpu", "chip", ["RTX 5050", "RTX 5060", "RX 9060 XT", "RTX 5060 Ti", "RX 9070 GRE", "RX 9070", "RTX 5070", "RX 9070 XT", "RTX 5070 Ti", "RTX 5080", "RTX 5090"]);

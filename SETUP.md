@@ -211,3 +211,10 @@ A shop page that keeps failing has its saved prices removed after 7 days, so old
 - The "For retailers" page explains the feed format. Shops open a public GitHub request with their feed address.
 - To add one: open `sources.json`, find "Retailer feeds", add `{"retailer": "Shop name", "url": "https://shop.co.uk/feed.csv"}` inside `shops`, and set `"enabled": true`. Only links on the shop's own website are accepted, and each shop is capped at 30 products per category.
 - eBay UK (optional, untested): create a free account at developer.ebay.com, copy the Client ID and Client Secret into repo secrets `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`, then set the "eBay UK" source to `"enabled": true`.
+
+## How the site is built (December 2026)
+
+- `index.html`, `app.css`, `app.js`: the page itself.
+- `scripts/fetch_deals.py`: reads the shops and writes `deals.json`.
+- `scripts/build_site.py`: tidies listings, reads specs for the filters, matches products across shops, and writes `catalog.json`, one page per model and per matched product, and `sitemap.xml`.
+- If a build fails, nothing is published and the live site stays as it was.
