@@ -1433,7 +1433,7 @@ def main():
             continue
         last = parse_date(prev_status.get(src["name"], {}).get("checked"))
         if (src.get("hourly") and last and not was_sample and now() - last < timedelta(minutes=50)
-                and os.environ.get("GITHUB_EVENT_NAME") == "schedule"):
+                and os.environ.get("GITHUB_EVENT_NAME") != "push"):
             status.append(prev_status[src["name"]])
             print("%-28s not due this run" % src["name"])
             continue
