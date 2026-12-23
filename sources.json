@@ -735,7 +735,8 @@
         "name": "Acer Store",
         "host": "store.acer.com",
         "awin_mid": 12590,
-        "enabled": false
+        "enabled": false,
+        "note": "Leave off even if approved: its terms only allow cashback, loyalty, voucher and email sites, not price comparison."
       },
       {
         "name": "ASUS Store",
@@ -778,13 +779,10 @@
         "host": "joybuy.co.uk",
         "awin_mid": 123932,
         "enabled": false
-      },
-      {
-        "name": "EE Tech and Gaming",
-        "host": "ee.co.uk",
-        "awin_mid": 112400,
-        "enabled": false
       }
+    ],
+    "do_not_apply": [
+      "EE Tech & Gaming (112400): its terms ban using EE Marketplace feeds in comparison tables."
     ]
   }
 }
