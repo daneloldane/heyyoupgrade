@@ -73,6 +73,7 @@ jobs:
         run: |
           # If this fails, nothing is published and the site stays as it was.
           python scripts/build_site.py _site
+          python scripts/check_rules.py _site
 
       - uses: actions/configure-pages@v5
         if: github.event_name != 'schedule' || steps.save.outputs.changed == 'true'

@@ -34,7 +34,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USER_AGENT = "HeyYoUpgradeBot/1.0 (UK gaming PC deal finder)"
 KEEP_DAYS = 14      # community posts older than this are dropped
 MAX_DEALS = 30000
-STALE_DAYS = 7     # a shop page that keeps failing: its last saved prices are dropped after this
+STALE_DAYS = 2     # a shop page that keeps failing: its last saved prices are dropped after this
 
 # Rough relative performance, RTX 5060 = 100. Indicative only, not benchmarks.
 GPU_PERF = {
@@ -1632,12 +1632,13 @@ def write_feed(deals, path):
     items = []
     for when, save, d in picks[:40]:
         label = "Price drop" if d.get("dropped_at") and (parse_date(d["dropped_at"]) or now()) > cutoff else ("%d%% off" % save if save >= 20 else "New")
-        title = "%s: %s \u00a3%.2f at %s" % (label, d["title"][:110], d["p"], d["retailer"])
+        ad = "[Ad] " if "awin1.com" in d["url"] else ""       # a commission link must say so before it is clicked
+        title = "%s%s: %s \u00a3%.2f at %s" % (ad, label, d["title"][:110], d["p"], d["retailer"])
         items.append("<item><title>%s</title><link>%s</link><guid isPermaLink=\"false\">%s-%s</guid><pubDate>%s</pubDate><description>%s</description></item>" % (
             escape(title), escape(d["url"]), d["id"], d["p"], when.strftime("%a, %d %b %Y %H:%M:%S +0000"),
-            escape("%s at %s for \u00a3%.2f. Check the shop page before you buy." % (d["title"], d["retailer"], d["p"]))))
-    xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>HeyYoUpgrade deals</title><link>%s</link>'
-           '<description>New UK gaming PC and PC part deals and price drops.</description>%s</channel></rss>\n') % (site, "".join(items))
+            escape("%s at %s for \u00a3%.2f, before any delivery charge. Check the shop page before you buy." % (d["title"], d["retailer"], d["p"]))))
+    xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Upgrady deals</title><link>%s</link>'
+           '<description>New UK gaming PC and PC part deals and price drops. Links marked [Ad] earn us commission.</description>%s</channel></rss>\n') % (site, "".join(items))
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(xml)
 

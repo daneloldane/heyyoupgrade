@@ -80,7 +80,7 @@ function ingest(data) {
   META = data; ALL = data.deals || []; byId = {}; PROD = {};
   const raws = {};
   for (const d of ALL) {
-    d.f = d.f || {}; d.tot = d.p + (d.del || 0); byId[d.id] = d;
+    d.f = d.f || {}; d.ip = d.ip ?? d.p; d.tot = d.p + (d.df || 0);   /* p already includes a known delivery charge; df is the lowest likely one */ byId[d.id] = d;
     d.hay = [d.n, d.r, byC[d.c].n, ...Object.values(d.f)].join(" ").toLowerCase(); d.hay2 = d.hay.replace(/[\s-]+/g, "");
     if (d.pf) { d.raw = d.pf / d.tot; (raws[d.c] = raws[d.c] || []).push(d.raw); }
     const key = d.g || d.id; (PROD[key] = PROD[key] || []).push(d);
@@ -95,15 +95,15 @@ function products(list) {
   const m = new Map();
   for (const d of list) { const k = d.g || d.id; m.has(k) ? m.get(k).push(d) : m.set(k, [d]); }
   return [...m.values()].map((xs) => {
-    xs.sort((a, b) => (a.s === "out") - (b.s === "out") || a.p - b.p);
-    const lead = xs[0], every = (PROD[lead.g || lead.id] || xs).filter(usable).sort((a, b) => a.p - b.p);
+    xs.sort((a, b) => (a.s === "out") - (b.s === "out") || a.tot - b.tot);
+    const lead = xs[0], every = (PROD[lead.g || lead.id] || xs).filter(usable).sort((a, b) => a.tot - b.tot);
     const next = every.find((x) => src(x.r) !== src(every[0].r)), ns = new Set(every.map((x) => src(x.r))).size;
     const best = every[0] || lead;
-    return { d: lead, all: every.length ? every : xs, ns, best, gap: next ? next.p - best.p : 0, pct: next ? Math.round((next.p - best.p) / next.p * 100) : 0,
+    return { d: lead, all: every.length ? every : xs, ns, best, gap: next ? next.tot - best.tot : 0, pct: next ? Math.round((next.tot - best.tot) / next.tot * 100) : 0,
       pop: Math.min(...every.map((x) => x.rk || 400), 400) - 30 * (ns - 1) + (lead.s === "in" ? 0 : 60) + (lead.im ? 0 : 80) + (/^Spare/.test(lead.f.use) ? 500 : 0) };
   });
 }
-const isDrop = (d) => d.dr && d.pp - d.p >= 1 && (d.pp - d.p) / d.pp >= .01 && Date.now() - Date.parse(d.dr) < 48 * 36e5;
+const isDrop = (d) => d.dr && d.pp - d.ip >= 1 && (d.pp - d.ip) / d.pp >= .01 && Date.now() - Date.parse(d.dr) < 48 * 36e5;
 
 /* ------------------------------------------------ address bar: every filter is a shareable link */
 function parse() {
@@ -155,7 +155,7 @@ function pass(d, skip) {
 }
 const SORTS = { pop: "Featured", low: "Price: low to high", high: "Price: high to low", gap: "Biggest gap between shops", value: "Best performance per £", tb: "Cheapest per TB", drop: "Recent price drops", new: "Newest listings" };
 function sorted(ps) {
-  const s = S.sort || "pop", by = { pop: (a, b) => a.pop - b.pop || a.d.p - b.d.p, low: (a, b) => a.d.p - b.d.p, high: (a, b) => b.d.p - a.d.p, gap: (a, b) => b.gap - a.gap || a.pop - b.pop,
+  const s = S.sort || "pop", by = { pop: (a, b) => a.pop - b.pop || a.d.tot - b.d.tot, low: (a, b) => a.d.tot - b.d.tot, high: (a, b) => b.d.tot - a.d.tot, gap: (a, b) => b.gap - a.gap || a.pop - b.pop,
     value: (a, b) => (b.d.vs || 0) - (a.d.vs || 0), tb: (a, b) => (a.d.tb || 1e9) - (b.d.tb || 1e9), drop: (a, b) => isDrop(b.d) - isDrop(a.d) || a.pop - b.pop, new: (a, b) => String(b.d.t0 || "").localeCompare(a.d.t0 || "") || a.pop - b.pop }[s];
   return ps.sort(by || ((a, b) => a.pop - b.pop));
 }
@@ -192,17 +192,29 @@ const pinBtn = (d) => `<button type="button" class="pin" data-pin="${esc(d.id)}"
 const img = (d) => d.im && /^https?:/.test(d.im) ? `<img src="${esc(d.im)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=none>No picture</span>'">` : '<span class="none">No picture</span>';
 const stockTxt = (d) => ({ in: '<span class="st-in">In stock</span>', low: '<span class="st-warn">Low stock</span>', preorder: '<span class="st-warn">Made to order</span>', out: '<span class="st-warn">Out of stock</span>' }[d.s] || "Check stock");
 const specLine = (d) => [...byC[d.c].sp.map((k) => d.f[k]), d.tb && parseFloat(d.f.size) && /TB/.test(d.f.size) ? gbp(Math.round(d.tb)) + " per TB" : ""].filter(Boolean).join(" · ");
-const buy = (d, txt, cls) => `<a class="btn ${cls || ""}" href="${esc(link(d.u))}" target="_blank" rel="sponsored noopener">${txt || "View at " + esc(d.r)}</a>`;
+const AD = '<i class="ad" title="Commission link">Ad</i>';
+const rel = (d) => d.ad ? "sponsored noopener" : "noopener";
+const buy = (d, txt, cls) => `<a class="btn ${cls || ""}" href="${esc(link(d.u))}" target="_blank" rel="${rel(d)}">${d.ad ? AD : ""}${txt || "View at " + esc(d.r)}</a>`;
+const adNote = (more) => `<p class="fine adnote">Links marked ${AD} earn us commission if you buy, at no extra cost to you. Commission never changes prices or the order. ${more || ""}<a href="#about">More</a></p>`;
+const dl = (d) => d.del === 0 ? "Free delivery" : d.del ? `Includes ${gbp(d.del)} delivery` : d.df ? `+ delivery from ${gbp(d.df)}` : "+ delivery, shown at the shop";
+/* Several items: delivery is charged once per shop. */
+function basket(items) {
+  const by = {}; items.forEach((d) => { (by[d.r] = by[d.r] || []).push(d); }); let parts = 0, ship = 0, exact = true; const lines = [];
+  for (const r in by) { const a = by[r].reduce((t, d) => t + d.ip, 0), u = (META.delivery || {})[r] || {}, heavy = by[r].some((d) => d.c === "case" || d.c === "pc"); parts += a;
+    const free = u.free_over && a >= u.free_over, fee = free ? 0 : u.fee, low = heavy ? u.heavy || u.from : u.from;
+    if (fee === undefined) { exact = false; ship += low || 0; lines.push([r, low ? "from " + gbp(low) : "shown at checkout"]); } else { ship += fee; lines.push([r, fee ? gbp(fee) : "free"]); } }
+  return { parts, ship, total: parts + ship, exact, lines };
+}
 function card(p) {
   const d = p.d, cheapest = p.best.id === d.id, others = p.all.filter((x) => x.r !== d.r), shops = [...new Set(others.map((x) => x.r))];
   const stale = Date.now() - Date.parse(d.v || d.ts || 0) > 24 * 36e5;
-  const flag = p.ns > 1 && p.gap >= 5 && p.pct >= 3 && cheapest ? `${gbp(Math.round(p.gap))} cheaper` : isDrop(d) ? `Down ${gbp(Math.round(d.pp - d.p))}` : "";
+  const flag = p.ns > 1 && p.gap >= (d.del == null && !d.df ? 12 : 5) && p.pct >= 3 && cheapest ? `${gbp(Math.round(p.gap))} cheaper` : isDrop(d) ? `Down ${gbp(Math.round(d.pp - d.ip))}` : "";
   let more = "";
   if (p.ns > 1) more = `<button type="button" class="others" data-item="${esc(d.id)}">${cheapest ? "Compare " + p.ns + " shops" : "From " + gbp(p.best.p) + " at " + esc(p.best.r)}</button>`;
   else if (shops.length) more = `<button type="button" class="others" data-item="${esc(d.id)}">Also at ${esc(shops.join(", "))}</button>`;
   return `<article class="card"><button type="button" class="pic" data-item="${esc(d.id)}" tabindex="-1" aria-hidden="true">${img(d)}</button>${flag ? `<span class="flag">${flag}</span>` : ""}${pinBtn(d)}
     <div class="cbody"><button type="button" class="tt" data-item="${esc(d.id)}">${esc(d.n)}</button><div class="sp">${esc(specLine(d))}${d.vs >= 75 ? ` · <span title="Rough performance per pound compared with the rest of this section">Value ${d.vs}/100</span>` : ""}</div>
-    <div class="money"><div class="price">${gbp(d.p)}${d.was > d.p ? `<s>${gbp(d.was)}</s>` : ""}</div><div class="at">${esc(d.r)} · ${stockTxt(d)}${stale ? ` · <span class="st-warn">checked ${ago(Date.now() - Date.parse(d.v || d.ts))}</span>` : ""}</div>
+    <div class="money"><div class="price">${gbp(d.p)}${d.was > d.p ? `<s>${gbp(d.was)}</s>` : ""}</div><div class="dl1">${dl(d)}</div><div class="at">${esc(d.r)} · ${stockTxt(d)}${stale ? ` · <span class="st-warn">checked ${ago(Date.now() - Date.parse(d.v || d.ts))}</span>` : ""}</div>
     <div class="acts">${buy(d, "View deal")}<label class="cmp"><input type="checkbox" data-cmp="${esc(d.id)}"${cmp.includes(d.id) ? " checked" : ""}>Compare</label></div></div>${more}</div></article>`;
 }
 
@@ -219,9 +231,9 @@ function home() {
   }).join("");
   const gaps = P.filter((p) => p.ns > 1 && p.gap >= 10 && p.pct >= 5 && p.pct <= 40).sort((a, b) => b.pct * Math.sqrt(b.gap) - a.pct * Math.sqrt(a.gap))
     .filter(((seen) => (p) => { const m = p.d.f.chip || p.d.f.model || p.d.id; if (seen[m] || (seen[p.d.c] || 0) >= 3) return false; seen[m] = 1; seen[p.d.c] = (seen[p.d.c] || 0) + 1; return true; })({})).slice(0, 8);   /* a mix, not eight versions of one card */
-  const drops = P.filter((p) => isDrop(p.d) && (p.d.pp - p.d.p) / p.d.pp >= .02).sort((a, b) => (b.d.pp - b.d.p) / b.d.pp - (a.d.pp - a.d.p) / a.d.pp).slice(0, 8);
+  const drops = P.filter((p) => isDrop(p.d) && (p.d.pp - p.d.ip) / p.d.pp >= .02).sort((a, b) => (b.d.pp - b.d.ip) / b.d.pp - (a.d.pp - a.d.ip) / a.d.pp).slice(0, 8);
   const ladder = (c, key, want) => want.map((m) => {
-    const xs = ALL.filter((d) => d.c === c && usable(d) && d.f[key] === m && d.s !== "preorder" && !d.f.pack && !d.f.cond).sort((a, b) => a.p - b.p); if (!xs.length) return "";
+    const xs = ALL.filter((d) => d.c === c && usable(d) && d.f[key] === m && d.s !== "preorder" && !d.f.pack && !d.f.cond).sort((a, b) => a.tot - b.tot); if (!xs.length) return "";
     return `<tr><td><a href="#${c}?${key}=${encodeURIComponent(m).replace(/%20/g, "+")}&sort=low"><b>${esc(m)}</b><span class="num">${gbp(xs[0].p)}</span><small>${esc(xs[0].r)}</small><small>${plural(xs.length, "listing")}</small></a></td></tr>`;
   }).join("");
   const G = ladder("gpu", "chip", ["RTX 5050", "RTX 5060", "RX 9060 XT", "RTX 5060 Ti", "RX 9070 GRE", "RX 9070", "RTX 5070", "RX 9070 XT", "RTX 5070 Ti", "RTX 5080", "RTX 5090"]);
@@ -230,11 +242,11 @@ function home() {
   const bud = [800, 1000, 1500, 2000, 3000].map((m) => { const n = pcs.filter((p) => p.d.p <= m).length; return n ? `<a href="#deals?kind=Pre-built+PC&max=${m}&sort=value">Under ${gbp(m)}<small>${plural(n, "PC")}</small></a>` : ""; }).join("");
   const live = [...shops].sort((a, b) => a.localeCompare(b)).map((r) => { const i = SHOPS.find((s) => s.name === r) || {}; return `<div class="shop">${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(r)}</a>` : `<b>${esc(r)}</b>`}<p>${plural(ALL.filter((d) => d.r === r).length, "listing")}</p></div>`; }).join("");
   const soon = SHOPS.filter((s) => !shops.has(s.name)).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(", ");
-  return `<section class="hero"><h1>Compare UK prices on PC parts and gaming PCs</h1><p>${nf(ALL.length)} live listings from ${shops.size} UK shops, matched up so you can see who is cheapest and whether your build fits together.</p></section>${liveLine()}
+  return `<section class="hero"><h1>Compare UK prices on PC parts and gaming PCs</h1><p>${nf(ALL.length)} live listings from ${shops.size} UK shops, matched up so you can see which of them is cheapest and whether your build fits together.</p></section>${liveLine()}${adNote()}
   <section class="sec" style="margin-top:20px"><div class="cats">${cats}</div></section>
-  ${gaps.length ? `<section class="sec"><header><div><h2>Same product, much cheaper at one shop</h2><p>Exact matches at two or more shops today.</p></div></header><div class="grid four">${gaps.map(card).join("")}</div></section>` : ""}
+  ${gaps.length ? `<section class="sec"><header><div><h2>Same product, much cheaper at one shop</h2><p>Exact matches at two or more of the shops we track, compared with delivery.</p></div></header><div class="grid four">${gaps.map(card).join("")}</div></section>` : ""}
   <section class="sec two"><div class="panel"><h2>Cheapest graphics card by model</h2><table class="ladder"><tbody>${G}</tbody></table></div><div class="panel"><h2>Cheapest processor by model</h2><table class="ladder"><tbody>${C}</tbody></table></div></section>
-  ${(META.builds || []).length ? `<section class="sec"><header><div><h2>Ready-made builds for your budget</h2><p>Compatible parts, in stock, picked from today's prices. Before delivery and Windows.</p></div></header><div class="kits">${META.builds.map(kitCard).join("")}</div></section>` : ""}
+  ${(META.builds || []).length ? `<section class="sec"><header><div><h2>Ready-made builds for your budget</h2><p>Compatible parts, in stock, picked from today's prices. Totals include delivery, not Windows.</p></div></header><div class="kits">${META.builds.map(kitCard).join("")}</div></section>` : ""}
   ${bud ? `<section class="sec"><header><div><h2>Pre-built gaming PCs by budget</h2><p>Sorted by rough performance per pound.</p></div></header><div class="budget">${bud}</div></section>` : ""}
   ${drops.length ? `<section class="sec"><header><div><h2>Price drops in the last two days</h2><p>Compared with the price we recorded before.</p></div></header><div class="grid four">${drops.map(card).join("")}</div></section>` : ""}
   <section class="sec"><header><div><h2>Shops with live prices</h2></div></header><div class="shops">${live}</div><p class="fine">We do not have live prices from these shops yet, so check them yourself: ${soon}.</p>
@@ -251,7 +263,7 @@ function listing() {
   const act = []; for (const k in S.sel) S.sel[k].forEach((v) => act.push([k, v, v])); S.shops.forEach((v) => act.push(["shop", v, v]));
   if (S.min) act.push(["min", "", "From " + gbp(S.min)]); if (S.max) act.push(["max", "", "Up to " + gbp(S.max)]); if (S.stock) act.push(["stock", "", "In stock"]);
   const shown = ps.slice(0, S.limit), left = ps.length - shown.length;
-  return `<div class="lhead"><div><h1>${S.tab === "search" ? `Results for “${esc(S.q)}”` : t.n}</h1><p>${plural(ps.length, S.tab === "search" ? "product" : one)}${hit.length > ps.length ? ` across ${plural(hit.length, "listing")}` : ""}, ${plural(new Set(hit.map((d) => d.r)).size, "shop")}</p></div>${liveLine()}</div><p class="fine adnote">Ad: some shop links earn us commission, at no extra cost to you. It never changes prices or the order. <a href="#about">More</a></p>
+  return `<div class="lhead"><div><h1>${S.tab === "search" ? `Results for “${esc(S.q)}”` : t.n}</h1><p>${plural(ps.length, S.tab === "search" ? "product" : one)}${hit.length > ps.length ? ` across ${plural(hit.length, "listing")}` : ""}, ${plural(new Set(hit.map((d) => d.r)).size, "shop")}</p></div>${liveLine()}</div>${adNote("Prices are for UK mainland. ")}
   <div class="cols"><aside class="rail${rail.open ? " open" : ""}" id="rail" aria-label="Filters">${rail(list)}</aside><section aria-label="Products">${quick}
   <div class="bar"><button type="button" class="fbtn" data-rail>Filters${act.length ? " (" + act.length + ")" : ""}</button><span class="count"></span><label><span class="sr">Sort by</span><select id="sort">${Object.entries(SORTS).filter(([k]) => (k !== "value" || hasV) && (k !== "tb" || S.tab === "storage")).map(([k, l]) => `<option value="${k}"${(S.sort || "pop") === k ? " selected" : ""}>${l}</option>`).join("")}</select></label>
   <div class="seg" role="group" aria-label="Layout"><button type="button" data-view="grid" aria-pressed="${view === "grid"}" aria-label="Grid"><svg viewBox="0 0 18 18"><path d="M1 1h7v7H1zM10 1h7v7h-7zM1 10h7v7H1zM10 10h7v7h-7z"/></svg></button><button type="button" data-view="list" aria-pressed="${view === "list"}" aria-label="List"><svg viewBox="0 0 18 18"><path d="M1 2h16v3H1zM1 7.5h16v3H1zM1 13h16v3H1z"/></svg></button></div></div>
@@ -271,7 +283,7 @@ function fit(items) {
   if (cpu && cpu.f.pack) add("q", "This CPU is a tray version, with no cooler or retail box");
   return out;
 }
-const kitCard = (b) => { const d = byId[b.ids[3]]; return `<a class="kit" href="#build?kit=${b.k}"><div class="ph">${d ? img(d) : ""}</div><div><b>${gbp(+b.k)} build</b><span>${esc(b.gpu)}, ${esc(b.cpu)}</span><span>${esc(b.ram)}, ${esc(b.ssd)} SSD</span><strong class="num">${gbp(b.t)}</strong><small>${b.pre ? `Cheapest ready-built with this card: ${gbp(b.pre.p)}` : `Parts from ${plural(b.shops, "shop")}`}</small></div></a>`; };
+const kitCard = (b) => { const d = byId[b.ids[3]]; return `<a class="kit" href="#build?kit=${b.k}"><div class="ph">${d ? img(d) : ""}</div><div><b>${gbp(+b.k)} build</b><span>${esc(b.gpu)}, ${esc(b.cpu)}</span><span>${esc(b.ram)}, ${esc(b.ssd)} SSD</span><strong class="num">${b.x ? "" : "From "}${gbp(b.t)}</strong><small>${b.pre ? `Cheapest ready-built with this card: ${gbp(b.pre.p)}` : `Parts from ${plural(b.shops, "shop")}`}</small></div></a>`; };
 function build() {
   const kit = S.kit && (META.builds || []).find((b) => b.k === S.kit); if (kit) S.ids = kit.ids;
   const shared = S.ids, items = (shared || pins).map((i) => byId[i]).filter(Boolean), gone = (shared || pins).length - items.length;
@@ -280,14 +292,14 @@ function build() {
     const xs = items.filter((d) => d.c === c), t = byC[c];
     if (!xs.length) return c === "pc" ? "" : `<div class="slot none"><b>${t.n}</b><span>Nothing chosen</span><a href="#${t.k}${suggest(c, items)}">Choose</a></div>`;
     return xs.map((d) => {
-      const was = paid[d.id], diff = was ? +(d.p - was).toFixed(2) : 0, best = (PROD[d.g || d.id] || []).filter(usable).sort((a, b) => a.p - b.p)[0];
-      return `<div class="slot"><b>${t.n}</b><div class="im">${img(d)}</div><div><button type="button" class="tt" data-item="${esc(d.id)}">${esc(d.n)}</button><div class="sp">${esc(d.r)} · ${stockTxt(d)}${diff ? ` · <span class="${diff < 0 ? "st-in" : "st-warn"}">${gbp(Math.abs(diff))} ${diff < 0 ? "cheaper" : "dearer"} since you added it</span>` : ""}</div>${best && best.p < d.p - .5 && !shared ? `<button type="button" class="linkbtn" data-swap="${esc(d.id)}" data-to="${esc(best.id)}">Switch to ${esc(best.r)} and save ${gbp(+(d.p - best.p).toFixed(2))}</button>` : ""}</div>
-      <div class="r"><div class="num">${gbp(d.p)}</div><a href="${esc(link(d.u))}" target="_blank" rel="sponsored noopener">View</a>${shared ? "" : `<br><button type="button" class="linkbtn" data-pin="${esc(d.id)}">Remove</button>`}</div></div>`;
+      const was = paid[d.id], diff = was ? +(d.p - was).toFixed(2) : 0, best = (PROD[d.g || d.id] || []).filter(usable).sort((a, b) => a.tot - b.tot)[0];
+      return `<div class="slot"><b>${t.n}</b><div class="im">${img(d)}</div><div><button type="button" class="tt" data-item="${esc(d.id)}">${esc(d.n)}</button><div class="sp">${esc(d.r)} · ${stockTxt(d)}${diff ? ` · <span class="${diff < 0 ? "st-in" : "st-warn"}">${gbp(Math.abs(diff))} ${diff < 0 ? "cheaper" : "dearer"} since you added it</span>` : ""}</div>${best && best.tot < d.tot - .5 && !shared ? `<button type="button" class="linkbtn" data-swap="${esc(d.id)}" data-to="${esc(best.id)}">Switch to ${esc(best.r)} and save ${gbp(+(d.tot - best.tot).toFixed(2))}</button>` : ""}</div>
+      <div class="r"><div class="num">${gbp(d.ip)}</div><a href="${esc(link(d.u))}" target="_blank" rel="${rel(d)}">${d.ad ? AD : ""}View</a>${shared ? "" : `<br><button type="button" class="linkbtn" data-pin="${esc(d.id)}">Remove</button>`}</div></div>`;
     }).join("");
   }).join("");
-  const checks = fit(items), tot = items.reduce((a, d) => a + d.p, 0), notif = "Notification" in window, on = notif && Notification.permission === "granted" && store.get("upgrady-notify", false);
+  const checks = fit(items), bk = basket(items), notif = "Notification" in window, on = notif && Notification.permission === "granted" && store.get("upgrady-notify", false);
   return `<div class="lhead"><div><h1>${kit ? gbp(+kit.k) + " gaming PC build" : shared ? "Shared build" : "My build"}</h1><p>${kit ? `The strongest compatible build we can find for the money today. Copy it, then swap any part.${kit.pre ? ` Cheapest ready-built PC with an ${esc(kit.gpu)}: <button type="button" class="linkbtn" data-item="${esc(kit.pre.id)}">${gbp(kit.pre.p)} at ${esc(kit.pre.r)}</button>` : ""}` : shared ? "Someone sent you this list." : "Saved in this browser. Add parts with the pumpkin button."}</p></div></div>${!shared && !items.length && (META.builds || []).length ? `<h2>Start from a ready-made build</h2><div class="kits">${META.builds.map(kitCard).join("")}</div><h2>Or choose your own parts</h2>` : ""}<div class="build"><div>${slots}</div>
-  <aside class="side panel"><div class="fine">Total, before delivery</div><div class="total num">${gbp(+tot.toFixed(2))}</div>${gone ? `<p class="fine">${plural(gone, "item")} no longer listed by the shop.</p>` : ""}
+  <aside class="side panel"><div class="fine">Total with UK mainland delivery</div><div class="total num">${bk.exact ? "" : "<small>from</small> "}${gbp(+bk.total.toFixed(2))}</div>${items.length ? `<p class="fine">Parts ${gbp(+bk.parts.toFixed(2))}. Delivery: ${bk.lines.map(([r, t]) => esc(r) + " " + t).join(", ")}.</p>${items.some((d) => d.ad) ? adNote() : ""}` : ""}${gone ? `<p class="fine">${plural(gone, "item")} no longer listed by the shop.</p>` : ""}
   ${checks.length ? `<ul class="chk">${checks.map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join("")}</ul><p class="fine">Read from product titles. Always check the full specs before you buy.</p>` : '<p class="fine">Add a CPU, motherboard and memory and we will check they fit together.</p>'}
   <div class="dacts">${shared ? '<button type="button" class="btn" data-adopt>Copy to my build</button>' : items.length ? `<button type="button" class="btn" data-share>Copy link to share</button><button type="button" class="btn alt" data-empty>Clear</button>` : ""}</div>
   ${!shared && notif ? `<p style="margin-bottom:0"><label class="opt"><input type="checkbox" id="notify"${on ? " checked" : ""}>Tell me when these drop in price</label><span class="fine">Works while Upgrady is open in a tab.</span></p>` : ""}</aside></div>`;
@@ -301,30 +313,30 @@ function suggest(c, items) {
 /* ------------------------------------------------ product window */
 const day = (s) => Date.parse(s + "T00:00:00Z"), sd = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 function chart(d) {
-  const pts = (d.ph || []).map((x) => ({ t: day(x[0]), p: +x[1] })).filter((x) => x.t).sort((a, b) => a.t - b.t); pts.push({ t: Date.now(), p: d.p });
+  const pts = (d.ph || []).map((x) => ({ t: day(x[0]), p: +x[1] })).filter((x) => x.t).sort((a, b) => a.t - b.t); pts.push({ t: Date.now(), p: d.ip });
   if (pts.length < 2 || pts[pts.length - 1].t - pts[0].t < 864e5) return `<p class="fine">We started tracking this${d.t0 ? " on " + sd(day(d.t0)) : ""}. A chart appears once the price has been recorded on more days.</p>`;
   const W = 700, H = 180, L = 62, R = 12, TT = 16, B = 26, lo = pts.reduce((a, b) => b.p < a.p ? b : a), hi = Math.max(...pts.map((x) => x.p)), pad = (hi - lo.p) * .15 || hi * .02, a = lo.p - pad, b = hi + pad, t0 = pts[0].t, t1 = pts[pts.length - 1].t;
   const x = (t) => (L + (t - t0) / (t1 - t0) * (W - L - R)).toFixed(1), y = (p) => (TT + (1 - (p - a) / (b - a)) * (H - TT - B)).toFixed(1);
   let path = "M" + x(t0) + " " + y(pts[0].p); for (let i = 1; i < pts.length; i++) path += "H" + x(pts[i].t) + "V" + y(pts[i].p);
-  return `<svg class="phsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lowest ${gbp(lo.p)} on ${sd(lo.t)}, highest ${gbp(hi)}, now ${gbp(d.p)}"><line class="grid-l" x1="${L}" x2="${W - R}" y1="${y(hi)}" y2="${y(hi)}"/><line class="grid-l" x1="${L}" x2="${W - R}" y1="${y(lo.p)}" y2="${y(lo.p)}"/><path class="area" d="${path}V${H - B}H${L}Z"/><path class="line" d="${path}"/><circle class="low" cx="${x(lo.t)}" cy="${y(lo.p)}" r="5"/><circle class="now" cx="${x(t1)}" cy="${y(d.p)}" r="4"/>
-  <text x="${L - 6}" y="${+y(hi) + 4}" text-anchor="end">${gbp(hi)}</text>${hi - lo.p > pad ? `<text x="${L - 6}" y="${+y(lo.p) + 4}" text-anchor="end">${gbp(lo.p)}</text>` : ""}<text x="${L}" y="${H - 7}">${sd(t0)}</text><text x="${W - R}" y="${H - 7}" text-anchor="end">Today</text></svg><p class="fine">Price at ${esc(d.r)}. Lowest we have recorded: ${gbp(lo.p)} on ${sd(lo.t)}.</p>`;
+  return `<svg class="phsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lowest ${gbp(lo.p)} on ${sd(lo.t)}, highest ${gbp(hi)}, now ${gbp(d.ip)}"><line class="grid-l" x1="${L}" x2="${W - R}" y1="${y(hi)}" y2="${y(hi)}"/><line class="grid-l" x1="${L}" x2="${W - R}" y1="${y(lo.p)}" y2="${y(lo.p)}"/><path class="area" d="${path}V${H - B}H${L}Z"/><path class="line" d="${path}"/><circle class="low" cx="${x(lo.t)}" cy="${y(lo.p)}" r="5"/><circle class="now" cx="${x(t1)}" cy="${y(d.p)}" r="4"/>
+  <text x="${L - 6}" y="${+y(hi) + 4}" text-anchor="end">${gbp(hi)}</text>${hi - lo.p > pad ? `<text x="${L - 6}" y="${+y(lo.p) + 4}" text-anchor="end">${gbp(lo.p)}</text>` : ""}<text x="${L}" y="${H - 7}">${sd(t0)}</text><text x="${W - R}" y="${H - 7}" text-anchor="end">Today</text></svg><p class="fine">Price at ${esc(d.r)} before delivery. Lowest we have recorded: ${gbp(lo.p)} on ${sd(lo.t)}.</p>`;
 }
-const offers = (xs, cur) => `<div class="tw"><table class="offers"><thead><tr><th>Shop</th><th>Stock</th><th>Price</th><th><span class="sr">Link</span></th></tr></thead><tbody>${xs.map((x, i) => `<tr class="${i ? "" : "low"}"><td><b>${esc(x.r)}</b>${x.id === cur ? "" : `<span>${esc(x.n)}</span>`}</td><td>${stockTxt(x)}</td><td class="cp">${gbp(x.p)}${x.del ? `<span>+ ${gbp(x.del)} delivery</span>` : x.del === 0 ? "<span>Free delivery</span>" : ""}</td><td>${buy(x, 'View<span class="sr"> at ' + esc(x.r) + "</span>")}</td></tr>`).join("")}</tbody></table></div>`;
+const offers = (xs, cur) => `<div class="tw"><table class="offers"><thead><tr><th>Shop</th><th>Stock</th><th>Price</th><th><span class="sr">Link</span></th></tr></thead><tbody>${xs.map((x, i) => `<tr class="${i ? "" : "low"}"><td><b>${esc(x.r)}</b>${x.id === cur ? "" : `<span>${esc(x.n)}</span>`}</td><td>${stockTxt(x)}</td><td class="cp">${gbp(x.p)}<span>${dl(x)}</span></td><td>${buy(x, 'View<span class="sr"> at ' + esc(x.r) + "</span>")}</td></tr>`).join("")}</tbody></table></div>`;
 function dialog(kind, html) { const g = $("dlg"); g.dataset.kind = kind; g.innerHTML = html; if (!g.open) g.showModal(); g.scrollTop = 0; }
 function showItem(id) {
   const d = byId[id]; if (!d) return; const p = products([d])[0], all = p.all.some((x) => x.id === d.id) ? p.all : [d, ...p.all], t = byC[d.c];
-  const sim = d.mk ? products(ALL.filter((x) => x.mk === d.mk && x.c === d.c && x.id !== d.id && (!d.g || x.g !== d.g) && usable(x))).map((q) => q.d).sort((a, b) => a.p - b.p).slice(0, 6) : [];
+  const sim = d.mk ? products(ALL.filter((x) => x.mk === d.mk && x.c === d.c && x.id !== d.id && (!d.g || x.g !== d.g) && usable(x))).map((q) => q.d).sort((a, b) => a.tot - b.tot).slice(0, 6) : [];
   const rows = t.f.map(([k, l]) => d.f[k] ? `<dt>${l}</dt><dd>${esc(d.f[k])}</dd>` : "").join("");
-  dialog("item", `<div class="dh"><h2 id="dlgT">${esc(d.n)}</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div><div class="db"><div class="dtop"><div class="pic">${img(d)}</div><div><div class="price" style="font-size:34px">${gbp(d.p)}${d.was > d.p ? `<s>${gbp(d.was)}</s>` : ""}</div><div class="at">${esc(d.r)} · ${stockTxt(d)}</div>
-  ${p.ns > 1 && p.gap >= 1 ? `<p class="save" style="margin:8px 0 0">${p.best.id === d.id ? `${gbp(+p.gap.toFixed(2))} cheaper than the next shop we track` : `${gbp(+(d.p - p.best.p).toFixed(2))} cheaper at ${esc(p.best.r)}`}</p>` : ""}<dl class="dl">${rows}${d.tb ? `<dt>Price per TB</dt><dd>${gbp(Math.round(d.tb))}</dd>` : ""}${d.vs ? `<dt>Value score</dt><dd>${d.vs}/100 (rough performance per pound)</dd>` : ""}<dt>Checked</dt><dd>${ago(Date.now() - Date.parse(d.v || d.ts))}</dd></dl>${d.nt ? `<p class="fine">${esc(d.nt)}</p>` : ""}
-  <div class="dacts">${buy(d)}<button type="button" class="btn alt" data-pin="${esc(d.id)}">${pinned(d) ? "Remove from my build" : "Add to my build"}</button></div><p class="fine">Links may earn us a commission. It never changes the order.</p></div></div>
+  dialog("item", `<div class="dh"><h2 id="dlgT">${esc(d.n)}</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div><div class="db"><div class="dtop"><div class="pic">${img(d)}</div><div><div class="price" style="font-size:34px">${gbp(d.p)}${d.was > d.p ? `<s>${gbp(d.was)}</s>` : ""}</div><div class="dl1">${dl(d)}</div><div class="at">${esc(d.r)} · ${stockTxt(d)}</div>
+  ${p.ns > 1 && p.gap >= 1 ? `<p class="save" style="margin:8px 0 0">${p.best.id === d.id ? `${gbp(+p.gap.toFixed(2))} cheaper than the next shop we track` : `${gbp(+(d.tot - p.best.tot).toFixed(2))} cheaper at ${esc(p.best.r)}`}</p>` : ""}<dl class="dl">${rows}${d.tb ? `<dt>Price per TB</dt><dd>${gbp(Math.round(d.tb))}</dd>` : ""}${d.vs ? `<dt>Value score</dt><dd>${d.vs}/100 (rough performance per pound)</dd>` : ""}<dt>Checked</dt><dd>${ago(Date.now() - Date.parse(d.v || d.ts))}</dd></dl>${d.nt ? `<p class="fine">${esc(d.nt)}</p>` : ""}
+  <div class="dacts">${buy(d)}<button type="button" class="btn alt" data-pin="${esc(d.id)}">${pinned(d) ? "Remove from my build" : "Add to my build"}</button></div>${d.ad ? adNote() : ""}</div></div>
   ${all.length > 1 ? `<h3>This product at ${plural(new Set(all.map((x) => x.r)).size, "shop")}</h3>${offers(all, d.id)}` : ""}<h3>Price history</h3>${chart(d)}
   ${sim.length ? `<h3>Cheapest other ${esc(d.mk)} options</h3>${offers(sim, "")}${d.mp ? `<p><a href="/${esc(d.mp)}">See every ${esc(d.mk)} we track</a></p>` : ""}` : ""}</div>`);
 }
 function showCompare() {
   const xs = cmp.map((i) => byId[i]).filter(Boolean), keys = [...new Set(xs.flatMap((d) => byC[d.c].f.map((f) => f[0])))].filter((k) => xs.some((d) => d.f[k]));
-  const lo = Math.min(...xs.map((d) => d.p)), hv = Math.max(...xs.map((d) => d.vs || 0)), row = (l, f, best) => `<tr><th scope="row">${l}</th>${xs.map((d) => `<td class="${best && best(d) ? "best" : ""}">${f(d)}</td>`).join("")}</tr>`;
-  dialog("cmp", `<div class="dh"><h2 id="dlgT">Compare</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div><div class="db"><div class="tw"><table class="cmpt"><tbody>${row("", (d) => `<div class="pic" style="height:110px">${img(d)}</div><b>${esc(d.n)}</b>`)}${row("Price", (d) => `<span class="num">${gbp(d.p)}</span>`, (d) => d.p === lo)}${row("Shop", (d) => esc(d.r) + "<br>" + stockTxt(d))}${hv ? row("Value score", (d) => d.vs ? d.vs + "/100" : "Not scored", (d) => d.vs === hv) : ""}${keys.map((k) => row(esc(LABEL[xs.find((d) => LABEL[d.c + k]).c + k]), (d) => esc(d.f[k] || "Not stated"))).join("")}${row("", (d) => buy(d, "View deal"))}</tbody></table></div></div>`);
+  const lo = Math.min(...xs.map((d) => d.tot)), hv = Math.max(...xs.map((d) => d.vs || 0)), row = (l, f, best) => `<tr><th scope="row">${l}</th>${xs.map((d) => `<td class="${best && best(d) ? "best" : ""}">${f(d)}</td>`).join("")}</tr>`;
+  dialog("cmp", `<div class="dh"><h2 id="dlgT">Compare</h2><button type="button" class="x" data-close aria-label="Close">&times;</button></div><div class="db"><div class="tw"><table class="cmpt"><tbody>${row("", (d) => `<div class="pic" style="height:110px">${img(d)}</div><b>${esc(d.n)}</b>`)}${row("Price", (d) => `<span class="num">${gbp(d.p)}</span><br><span class="fine">${dl(d)}</span>`, (d) => d.tot === lo)}${row("Shop", (d) => esc(d.r) + "<br>" + stockTxt(d))}${hv ? row("Value score", (d) => d.vs ? d.vs + "/100" : "Not scored", (d) => d.vs === hv) : ""}${keys.map((k) => row(esc(LABEL[xs.find((d) => LABEL[d.c + k]).c + k]), (d) => esc(d.f[k] || "Not stated"))).join("")}${row("", (d) => buy(d, "View deal"))}</tbody></table></div></div>`);
 }
 
 /* ------------------------------------------------ drawing */

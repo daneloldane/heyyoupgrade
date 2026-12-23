@@ -34,6 +34,61 @@ ALIAS = {"Box": "Box.co.uk", "Overclockers": "Overclockers UK", "CCL": "CCL Comp
 SAME_LIST = {"PCHUB": "IT-Supplies"}
 
 
+# Standard UK mainland delivery, from each shop's own delivery page (checked 23 December 2026).
+# fee: a known charge. free_over: free from this order value. from / heavy: the lowest charge for a small or large parcel,
+# used when the exact charge depends on weight. A shop with no entry is shown as "+ delivery".
+DELIVERY = {
+    "IT-Supplies": {"fee": 0}, "PCHUB": {"fee": 0}, "AWD-IT": {"fee": 0},
+    "Box.co.uk": {"fee": 4.95, "free_over": 200},
+    "Overclockers UK": {"from": 3.99, "heavy": 7.99},
+    "Inside Tech": {"free_over": 360},          # charged under 300 pounds ex VAT; the amount is only shown at checkout
+}
+
+
+def delivery(shop, amount, heavy=False):
+    """(known charge or None, lowest likely charge or None) for an order of this value."""
+    r = DELIVERY.get(shop) or {}
+    if r.get("free_over") and amount >= r["free_over"]:
+        return 0, None
+    if "fee" in r:
+        return r["fee"], None
+    return None, (r.get("heavy") if heavy else r.get("from")) or None
+
+
+def basket(xs):
+    """Total for several items: delivery is charged once per shop. Returns (total, True if every charge is known)."""
+    total, exact, shops = 0, True, defaultdict(list)
+    for x in xs:
+        shops[x["r"]].append(x)
+    for shop, g in shops.items():
+        amount = sum(x.get("ip") or x["p"] for x in g)
+        fee, low = delivery(shop, amount, any(x["c"] in ("case", "pc") for x in g))
+        total += amount + (fee if fee is not None else low or 0)
+        exact = exact and fee is not None
+    return round(total, 2), exact
+
+
+def is_ad(url):
+    """Links that earn commission must be marked as ads."""
+    return bool(re.search(r"(?:awin1|awin|webgains|track\.webgains|zenaps)\.com/", url or ""))
+
+
+AD = '<i class="ad">Ad</i>'
+AD_NOTE = '<p class="fine adnote">Links marked %s earn us commission if you buy, at no extra cost to you. Commission never changes prices or the order.</p>' % AD
+
+
+def link_attrs(url):
+    return 'href="%s" target="_blank" rel="%s"' % (esc(url), "sponsored noopener" if is_ad(url) else "noopener")
+
+
+def delivery_text(x):
+    if x.get("del") == 0:
+        return "Free delivery"
+    if x.get("del"):
+        return "Includes %s delivery" % gbp(x["del"])
+    return "+ delivery from %s" % gbp(x["df"]) if x.get("df") else "+ delivery, shown at the shop"
+
+
 def sources(xs):
     return len({SAME_LIST.get(x["r"], x["r"]) for x in xs})
 
@@ -410,8 +465,15 @@ def build_groups(items):
     return out
 
 
+def BANNED():
+    rules = (json.load(open(os.path.join(ROOT, "sources.json"), encoding="utf-8")).get("rules") or {}).get("do_not_list") or []
+    return {x["name"] for x in rules}, [x["host"] for x in rules]
+
+
 def prepare(data):
     items, seen = [], {}
+    stamp = parse_date(data.get("updated")) or datetime.now(timezone.utc)
+    banned = BANNED()
     # part numbers the shops give us, so the same number inside another shop's title can be recognised
     known, eans = set(), defaultdict(set)
     for d in data.get("deals", []):
@@ -424,8 +486,15 @@ def prepare(data):
         cat = d.get("cat") if d.get("t") == "part" else "pc"
         if cat not in CATS or not d.get("p"):
             continue
+        checked = parse_date(d.get("verified") or d.get("posted"))
+        if checked and (stamp - checked).total_seconds() > 48 * 3600:       # shops ask for current prices only
+            continue
         t = clean_title(d.get("title"))
+        if re.search(r"voucher|discount code|promo code|gift card", t, re.I):
+            continue
         r = ALIAS.get(d.get("retailer"), d.get("retailer") or "Unknown retailer")
+        if r in banned[0] or any(h in (d.get("url") or "") for h in banned[1]):
+            continue
         if cat == "pc" and re.search(r"thinkstation|precision|pro max|zbook|workstation|\bada\b|rtx pro|rtx a?\d000\b", t, re.I):
             continue
         if cat != "pc" and not part_relevant(cat, t, d["p"]) or cat == "memory" and WRONG_RAM.search(str(d.get("mpn") or "")):
@@ -468,9 +537,11 @@ def prepare(data):
         if used:
             keys = []           # never compared with new stock
         ph = d.get("ph") or []
+        fee, low = (d["del"], None) if d.get("del") is not None else delivery(r, d["p"], cat in ("case", "pc"))
         items.append({
-            "id": d["id"], "r": r, "u": d.get("url"), "c": cat, "n": t, "p": d["p"], "was": d.get("was"),
-            "del": d.get("del"), "s": d.get("stock") or "unknown", "im": d.get("img"), "pf": d.get("perf") if cat in ("gpu", "cpu", "pc") else None,
+            "id": d["id"], "r": r, "u": d.get("url"), "c": cat, "n": t, "p": round(d["p"] + (fee or 0), 2), "ip": d["p"] if fee else None, "was": d.get("was"),
+            "ad": 1 if is_ad(d.get("url")) else None, "df": low, "_tot": round(d["p"] + (fee or low or 0), 2),
+            "del": fee, "s": d.get("stock") or "unknown", "im": d.get("img"), "pf": d.get("perf") if cat in ("gpu", "cpu", "pc") else None,
             "ph": ph if len(ph) > 1 else None, "t0": ph[0][0] if ph else None, "v": d.get("verified"), "dr": d.get("dropped_at"),
             "pp": d.get("prev_p"), "f": f, "mk": mk, "rk": d.get("rank"), "nt": d.get("note"), "fin": d.get("fin"), "th": d.get("thread"),
             "ts": d.get("posted"), "_keys": keys, "_mpn": mpn})
@@ -491,8 +562,8 @@ def gbp(n):
 STOCK = {"in": "In stock", "low": "Low stock", "preorder": "Made to order", "out": "Out of stock"}
 
 
-def static_page(path, h1, items, cat, intro, css, related, updated):
-    items = sorted(items, key=lambda x: (x["s"] == "out", x["p"]))
+def static_page(path, h1, items, cat, intro, css, related, updated, exact=False):
+    items = sorted(items, key=lambda x: (x["s"] == "out", x["_tot"]))
     lo, hi, shops = items[0], max(x["p"] for x in items), len({x["r"] for x in items})
     hist = [(q[1], q[0]) for x in items for q in (x["ph"] or []) if len(q) > 1]
     low_seen = min(hist) if hist else None
@@ -507,26 +578,26 @@ def static_page(path, h1, items, cat, intro, css, related, updated):
     if lo["f"].get("brand"):
         ld["brand"] = {"@type": "Brand", "name": lo["f"]["brand"]}
     rows = "".join(
-        '<tr%s><td><b>%s</b><span>%s</span></td><td>%s</td><td class="cp">%s</td><td><a class="btn" href="%s" target="_blank" rel="sponsored noopener">View<span class="sr"> at %s</span></a></td></tr>' % (
-            ' class="low"' if i == 0 else "", esc(x["r"]), esc(x["n"]), esc(STOCK.get(x["s"], "Check stock")), gbp(x["p"]), esc(x["u"]), esc(x["r"]))
+        '<tr%s><td><b>%s</b><span>%s</span></td><td>%s</td><td class="cp">%s<span>%s</span></td><td><a class="btn" %s>%sView<span class="sr"> at %s</span></a></td></tr>' % (
+            ' class="low"' if i == 0 else "", esc(x["r"]), esc(x["n"]), esc(STOCK.get(x["s"], "Check stock")), gbp(x["p"]), delivery_text(x), link_attrs(x["u"]), AD if x.get("ad") else "", esc(x["r"]))
         for i, x in enumerate(items[:60]))
     rel = "".join('<a href="/%s">%s<b>from %s</b></a>' % (p, esc(n), gbp(v)) for p, n, v in related)
-    seen = '<p class="fine">Lowest price we have recorded: <b>%s</b> on %s.</p>' % (gbp(low_seen[0]), low_seen[1]) if low_seen else ""
+    seen = '<p class="fine">Lowest price we have recorded, before delivery: <b>%s</b> on %s.</p>' % (gbp(low_seen[0]), low_seen[1]) if low_seen else ""
     return """<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s%s">
 <meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%sog-image.png"><meta name="theme-color" content="#1B1145">
 <link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/%s">
 <script>try{var t=localStorage.getItem("upgrady-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script type="application/ld+json">%s</script></head><body>
+%s</head><body>
 <header class="top"><div class="top-in"><a class="logo" href="/"><img src="/mark.svg" alt="" width="34" height="34">Upgrady</a><a class="toplink" href="/%s">All %s</a></div></header>
 <main class="wrap static"><p class="crumb"><a href="/">Home</a> / <a href="/%s">%s</a></p><h1>%s</h1><p class="lead">%s</p>%s
-<p class="fine">Some links earn us a commission, at no extra cost to you. It never changes the order: this list is cheapest first.</p>
+%s
 <div class="tw"><table class="offers"><thead><tr><th>Shop</th><th>Stock</th><th>Price</th><th></th></tr></thead><tbody>%s</tbody></table></div>
-<p class="fine">Prices updated %s. Delivery is not included. Confirm the price on the shop's page before you buy.</p>
+<p class="fine">Prices updated %s, for UK mainland. This compares the shops we track, not every UK shop. Confirm the price on the shop's page before you buy.</p>
 %s</main></body></html>""" % (
-        esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
-        "%s/" % cat, esc(CATS[cat].lower() if cat != "cpu" else "CPUs"), "%s/" % cat, esc(CATS[cat]), esc(h1), intro, seen, rows, esc(updated),
+        esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") if exact else "",   # Google: only for one specific product
+        "%s/" % cat, esc(CATS[cat].lower() if cat != "cpu" else "CPUs"), "%s/" % cat, esc(CATS[cat]), esc(h1), intro, seen, AD_NOTE, rows, esc(updated),
         '<h2>Similar</h2><div class="rel">%s</div>' % rel if rel else "")
 
 
@@ -555,7 +626,7 @@ def suggest_builds(items, now):
             pool[x["c"]].append(x)
 
     def cheapest(xs):
-        return min(xs, key=lambda x: x["p"], default=None)
+        return min(xs, key=lambda x: x["_tot"], default=None)
 
     gpus = [g for g in (cheapest([x for x in pool["gpu"] if x["f"].get("chip") == c]) for c in PSU_FOR if c in GPU_PERF) if g]
     cpus = [c for c in (cheapest([x for x in pool["cpu"] if x["f"].get("model") == m and not x["f"].get("pack")]) for m in CPU_PERF if not re.search(r"Ryzen 9|i9|Ultra 9", m)) if c]
@@ -565,7 +636,7 @@ def suggest_builds(items, now):
         if f.get("socket") and f.get("ddr") and f.get("chipset") and f.get("form") in ("ATX", "Micro-ATX"):
             for basic_ok in (True, False):
                 k = (f["socket"], f["ddr"], basic_ok)
-                if (basic_ok or f["chipset"] not in BASIC_BOARDS) and (k not in boards or x["p"] < boards[k]["p"]):
+                if (basic_ok or f["chipset"] not in BASIC_BOARDS) and (k not in boards or x["_tot"] < boards[k]["_tot"]):
                     boards[k] = x
 
     def ram(ddr, size):
@@ -595,13 +666,13 @@ def suggest_builds(items, now):
                     cool = big if cp >= 112 else small
                     if not (board and mem and sd and case and cool):
                         continue
-                    base = cpu["p"] + board["p"] + mem["p"] + sd["p"] + case["p"] + cool["p"]
+                    base = sum(x["_tot"] for x in (cpu, board, mem, sd, case, cool))
                     for g in gpus:
                         gp, ps = GPU_PERF[g["f"]["chip"]], psu(g["f"]["chip"], basic)
                         need = 45 + .35 * gp
-                        if not ps or cp < need or base + g["p"] + ps["p"] > budget:
+                        if not ps or cp < need or base + g["_tot"] + ps["_tot"] > budget:
                             continue
-                        total = base + g["p"] + ps["p"]
+                        total = base + g["_tot"] + ps["_tot"]
                         # a faster CPU than the card can use earns nothing, and money left over is a small plus
                         score = gp + .15 * min(cp, 1.2 * need) + (6 if size == "32 GB" else 0) + (3 if disk == "1 TB" else 0) - total / 100
                         if not best or (score, -total) > (best[0], -best[1]):
@@ -615,7 +686,8 @@ def suggest_builds(items, now):
         used.add(sig)
         chip = parts["gpu"]["f"]["chip"]
         pre = cheapest([x for x in items if x["c"] == "pc" and x["f"].get("kind") == "Pre-built PC" and x["f"].get("chip") == chip and x["s"] in ("in", "low", "preorder") and fresh(x)])
-        out.append({"k": str(budget), "t": round(best[1], 2), "ids": list(sig), "gpu": chip, "cpu": parts["cpu"]["f"]["model"], "ram": "%s %s" % (parts["memory"]["f"]["size"], parts["memory"]["f"]["ddr"]),
+        total, known = basket(best[2])
+        out.append({"k": str(budget), "t": total, "x": 1 if known else None, "ids": list(sig), "gpu": chip, "cpu": parts["cpu"]["f"]["model"], "ram": "%s %s" % (parts["memory"]["f"]["size"], parts["memory"]["f"]["ddr"]),
                     "ssd": parts["storage"]["f"]["size"], "shops": len({x["r"] for x in best[2]}), "pre": {"id": pre["id"], "p": pre["p"], "r": pre["r"]} if pre else None})
     return out
 
@@ -629,7 +701,7 @@ def shell(path, title, desc, body, css, crumb=""):
 <script>try{var t=localStorage.getItem("upgrady-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body>
 <header class="top"><div class="top-in"><a class="logo" href="/"><img src="/mark.svg" alt="" width="34" height="34">Upgrady</a><a class="toplink" href="/#build">My build</a></div></header>
 <main class="wrap static"><p class="crumb"><a href="/">Home</a>%s</p>%s
-<footer class="foot"><nav>%s<a href="/builds/">Builds by budget</a></nav><p>Prices are read automatically and can change or be wrong, so check the shop's page before you buy. Some links earn us a commission at no extra cost to you.</p></footer></main></body></html>""" % (
+<footer class="foot"><nav>%s<a href="/builds/">Builds by budget</a></nav><p>Prices are read automatically and can change or be wrong, so check the shop's page before you buy.</p></footer></main></body></html>""" % (
         esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, crumb, body, "".join('<a href="/%s/">%s</a>' % (c, n) for c, n in CATS.items() if c != "pc"))
 
 
@@ -650,14 +722,14 @@ def builds_page(builds, by_id, css, updated):
     parts = []
     for b in builds:
         xs = [by_id[i] for i in b["ids"]]
-        rows = "".join('<tr><td><b>%s</b><span>%s</span></td><td>%s</td><td class="cp">%s</td><td><a class="btn" href="%s" target="_blank" rel="sponsored noopener">View<span class="sr"> %s</span></a></td></tr>' % (
-            esc(CATS[x["c"]]), esc(x["n"]), esc(x["r"]), gbp(x["p"]), esc(x["u"]), esc(x["n"][:40])) for x in xs)
+        rows = "".join('<tr><td><b>%s</b><span>%s</span></td><td>%s</td><td class="cp">%s</td><td><a class="btn" %s>%sView<span class="sr"> %s</span></a></td></tr>' % (
+            esc(CATS[x["c"]]), esc(x["n"]), esc(x["r"]), gbp(x.get("ip") or x["p"]), link_attrs(x["u"]), AD if x.get("ad") else "", esc(x["n"][:40])) for x in xs)
         pre = "<p>The cheapest ready-built PC we track with an %s is %s at %s.</p>" % (esc(b["gpu"]), gbp(b["pre"]["p"]), esc(b["pre"]["r"])) if b.get("pre") else ""
-        parts.append('<h2 id="b%s">%s gaming PC build: %s and %s</h2><p>%s total for parts, before delivery and Windows. <a href="/#build?kit=%s">Open this build and swap parts</a>.</p>%s<div class="tw"><table class="offers"><thead><tr><th>Part</th><th>Shop</th><th>Price</th><th></th></tr></thead><tbody>%s</tbody></table></div>' % (
-            b["k"], gbp(int(b["k"])), esc(b["gpu"]), esc(b["cpu"]), gbp(b["t"]), b["k"], pre, rows))
+        parts.append('<h2 id="b%s">%s gaming PC build: %s and %s</h2><p>%s for all parts with delivery to the UK mainland, not including Windows. <a href="/#build?kit=%s">Open this build and swap parts</a>.</p>%s<div class="tw"><table class="offers"><thead><tr><th>Part</th><th>Shop</th><th>Price</th><th></th></tr></thead><tbody>%s</tbody></table></div>' % (
+            b["k"], gbp(int(b["k"])), esc(b["gpu"]), esc(b["cpu"]), ("" if b.get("x") else "From ") + gbp(b["t"]), b["k"], pre, rows))
     title = "Gaming PC builds by budget, UK prices today | Upgrady"
     desc = "Full parts lists for UK gaming PC builds from %s to %s, worked out from today's prices at UK shops." % (gbp(int(builds[0]["k"])), gbp(int(builds[-1]["k"])))
-    body = '<h1>Gaming PC builds by budget</h1><p class="lead">The strongest compatible build we can find at each price, using parts in stock at UK shops today.</p><p class="fine">Picked by a script from product titles and rough performance scores, not hand tested. Check sizes, sockets and the shop\'s page before you buy. Some links earn us a commission. It plays no part in which parts are picked.</p>%s<p class="fine">Prices updated %s.</p>' % ("".join(parts), esc(updated))
+    body = '<h1>Gaming PC builds by budget</h1><p class="lead">The strongest compatible build we can find at each price, using parts in stock at UK shops today.</p><p class="fine">Picked by a script from product titles and rough performance scores, not hand tested. Check sizes, sockets and the shop\'s page before you buy. Part prices are shown before delivery, which is added once per shop in the total.</p>' + AD_NOTE + '%s<p class="fine">Prices updated %s.</p>' % ("".join(parts), esc(updated))
     return shell("builds/", title, desc, body, css, " / Builds")
 
 
@@ -698,7 +770,7 @@ def main(out="_site", src="deals.json"):
             models[(x["c"], x["mk"])].append(x)
     pages, urls = [], []
     for (cat, mk), xs in models.items():
-        if len(xs) >= 2:
+        if sources(xs) >= 2:        # a page for one shop's stock adds nothing a visitor could not get from the shop
             pages.append(("%s/%s/" % (cat, slugify(mk)), mk + (" power supply" if cat == "psu" else " RAM" if cat == "memory" else ""), xs, cat, mk))
     by_cat = defaultdict(list)
     for p in pages:
@@ -711,7 +783,7 @@ def main(out="_site", src="deals.json"):
         lowest = min(x["p"] for x in xs)
         near = sorted((q for q in by_cat[cat] if q[0] != path), key=lambda q: abs(q[2] - lowest))[:8]
         intro = "%d listing%s from %d UK shop%s, cheapest first." % (len(xs), "" if len(xs) == 1 else "s", len({x["r"] for x in xs}), "" if len({x["r"] for x in xs}) == 1 else "s")
-        put(path + "index.html", static_page(path, h1, xs, cat, intro, names["app.css"], [q[:3] for q in near], updated))
+        put(path + "index.html", static_page(path, h1, xs, cat, intro, names["app.css"], [q[:3] for q in near], updated, exact=cat == "cpu"))
         urls.append(path)
     for gid, xs in groups.items():
         cat, best = xs[0]["c"], min(xs, key=lambda x: x["p"])
@@ -721,7 +793,7 @@ def main(out="_site", src="deals.json"):
         name = min((x["n"] for x in xs), key=len)
         intro = "The same product at %d UK shops, cheapest first." % len({x["r"] for x in xs})
         rel = [(best["mp"], best["mk"], min(y["p"] for y in models[(cat, best["mk"])]))] if best.get("mp") else []
-        put(path + "index.html", static_page(path, name, xs, cat, intro, names["app.css"], rel, updated))
+        put(path + "index.html", static_page(path, name, xs, cat, intro, names["app.css"], rel, updated, exact=True))
         for x in xs:
             x["gp"] = path
         if cat not in ("gpu", "psu", "memory"):
@@ -744,7 +816,7 @@ def main(out="_site", src="deals.json"):
             top = min((x for x in xs if str(x["im"] or "").startswith("https://")), key=lambda x: (x["s"] != "in", x["rk"] or 400), default=None)
             tiles += '<a class="cat" href="#%s"><div class="ph">%s</div><b>%s</b><span>from %s</span></a>' % (
                 TAB.get(c, c), '<img src="%s" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' % esc(top["im"]) if top else "", CATS[c], gbp(min(x["p"] for x in xs)))
-    first = ('<section class="hero"><h1>Compare UK prices on PC parts and gaming PCs</h1><p>%s listings from %d UK shops, matched up so you can see who is cheapest and whether your build fits together.</p></section><div class="live"><i></i>Loading the latest prices</div>'
+    first = ('<section class="hero"><h1>Compare UK prices on PC parts and gaming PCs</h1><p>%s listings from %d UK shops, matched up so you can see which of them is cheapest and whether your build fits together.</p></section><div class="live"><i></i>Loading the latest prices</div>'
              '<section class="sec" style="margin-top:20px"><div class="cats">%s</div></section>') % ("{:,}".format(len(items)), len({x["r"] for x in items}), tiles)
     hold = '<p class="empty">Loading prices...</p>'
     assert page.count(hold) == 1
@@ -755,7 +827,7 @@ def main(out="_site", src="deals.json"):
 
     slim = [{k: v for k, v in x.items() if not k.startswith("_") and v not in (None, "", {}, [])} for x in items]
     stamp = data.get("updated") or ""
-    put("catalog.json", json.dumps({"updated": stamp, "sources": data.get("sources", []), "builds": builds, "psu": PSU_FOR, "deals": slim}, ensure_ascii=False, separators=(",", ":")))
+    put("catalog.json", json.dumps({"updated": stamp, "sources": data.get("sources", []), "builds": builds, "psu": PSU_FOR, "delivery": DELIVERY, "deals": slim}, ensure_ascii=False, separators=(",", ":")))
     put("version.json", json.dumps({"updated": stamp, "app": names["app.js"]}))
     day = now.strftime("%Y-%m-%d")
     put("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(

@@ -7,50 +7,6 @@
       "enabled": true,
       "items": [
         {
-          "url": "https://www.cclonline.com/amz-gam-core-a20-horizon-ryzen-5-rtx-5060-pre-built-gaming-pc-in-black/",
-          "retailer": "CCL Computers",
-          "title": "Horizon Ryzen 5 RTX 5060 Pre-built Gaming PC in Black",
-          "type": "prebuilt",
-          "specs": "AMD Ryzen 5 5500 16GB DDR4 RAM 1TB SSD"
-        },
-        {
-          "url": "https://www.cclonline.com/hzn-gam-core-205-nd-horizon-ryzen-5-rx-9070-xt-pre-built-gaming-pc/",
-          "retailer": "CCL Computers",
-          "title": "Horizon Ryzen 5 RX 9070 XT Pre-Built Gaming PC",
-          "type": "prebuilt",
-          "specs": "AMD Ryzen 5 9600X 32GB DDR5 RAM 1TB SSD"
-        },
-        {
-          "url": "https://www.cclonline.com/cbs-edge-y60-nd-chillblast-the-vantage-ryzen-7-9800x3d-rx-9070-xt-pre-built-gaming-pc-451988/",
-          "retailer": "CCL Computers",
-          "title": "Chillblast The Vantage Ryzen 7 9800X3D RX 9070 XT Pre-built Gaming PC",
-          "type": "prebuilt",
-          "specs": "32GB DDR5 RAM 2TB SSD",
-          "note": "The page shows both Notify Me and Add to Basket, so check stock."
-        },
-        {
-          "url": "https://www.cclonline.com/hzn-gam-core-203-nd-horizon-ryzen-5-rtx-5070-pre-built-gaming-pc/",
-          "retailer": "CCL Computers",
-          "title": "Horizon Ryzen 5 RTX 5070 Pre-built Gaming PC",
-          "type": "prebuilt",
-          "specs": "AMD Ryzen 5 8400F 16GB DDR5 RAM 1TB SSD"
-        },
-        {
-          "url": "https://www.cclonline.com/horizon-ryzen-5-rtx-5060-ti-gaming-pc-570086/",
-          "retailer": "CCL Computers",
-          "title": "Horizon Ryzen 5 RTX 5060 Ti Gaming PC",
-          "type": "prebuilt",
-          "specs": "AMD Ryzen 5 5500 16GB DDR4 RAM 1TB SSD"
-        },
-        {
-          "url": "https://www.cclonline.com/horizon-eclipse-ryzen-5-rtx-3050-gaming-pc-569441/",
-          "retailer": "CCL Computers",
-          "title": "Horizon Eclipse Ryzen 5 RTX 3050 Gaming PC",
-          "type": "prebuilt",
-          "specs": "AMD Ryzen 5 5500 16GB DDR4 RAM 500GB SSD",
-          "note": "Page shows Save £190."
-        },
-        {
           "url": "https://www.awd-it.co.uk/awd-it-atlas-ryzen-5-rx-9070-xt-16gb-ram-1tb-ssd-windows-11-prebuilt-gaming-pc.html",
           "retailer": "AWD-IT",
           "title": "AWD-IT Atlas AMD Ryzen 5, Radeon RX 9070 XT 16GB, 32GB DDR5 RAM, 1TB SSD, Windows 11, Prebuilt Gaming PC",
@@ -133,85 +89,6 @@
           "title": "HP OMEN 16L TG03-0007na AMD Ryzen 5 8500F 16GB RAM 1TB SSD RTX 5060 Windows 11 Home Gaming Tower PC",
           "type": "prebuilt",
           "delivery": 0
-        },
-        {
-          "url": "https://www.scan.co.uk/products/3xs-performance-bundle-amd-ryzen-5-9600x-asus-tuf-b650e-e-32gb-ddr5-nautilus-240-argb-cooler",
-          "retailer": "Scan (3XS)",
-          "title": "3XS Performance Bundle: Ryzen 5 9600X, ASUS TUF B650 WIFI, 32GB DDR5, 240mm cooler",
-          "type": "bundle",
-          "specs": "AMD Ryzen 5 9600X 32GB DDR5 RAM",
-          "note": "CPU, motherboard, 32GB DDR5 and 240mm cooler. No graphics card or SSD. Built by Scan in 1 to 2 days.",
-          "delivery": 0,
-          "stock": "preorder"
-        },
-        {
-          "url": "https://www.scan.co.uk/products/asus-prime-b840-plus-wifi-atx-motherboard-with-6-core-amd-ryzen-5-9600x-processor-bundle",
-          "retailer": "Scan (3XS)",
-          "title": "ASUS PRIME B840-PLUS WIFI motherboard with Ryzen 5 9600X bundle",
-          "type": "bundle",
-          "specs": "AMD Ryzen 5 9600X",
-          "note": "CPU and motherboard only. Scan's listing and product page showed slightly different prices, so confirm at checkout.",
-          "delivery": 5.48
-        },
-        {
-          "url": "https://www.scan.co.uk/products/msi-b850-gaming-pro-wifi6e-atx-motherboard-with-amd-ryzen-5-9600x-6-core-am5-cpu-processor-bundle",
-          "retailer": "Scan (3XS)",
-          "title": "MSI B850 GAMING PRO WIFI6E motherboard with Ryzen 5 9600X bundle",
-          "type": "bundle",
-          "specs": "AMD Ryzen 5 9600X",
-          "note": "CPU and motherboard only."
-        },
-        {
-          "url": "https://www.scan.co.uk/products/asus-tuf-gaming-b650-e-wifi-atx-motherboard-with-amd-ryzen-7-7800x3d-8-core-processor-hardware-bundl",
-          "retailer": "Scan (3XS)",
-          "title": "ASUS TUF GAMING B650-E WIFI motherboard with Ryzen 7 7800X3D bundle",
-          "type": "bundle",
-          "specs": "AMD Ryzen 7 7800X3D",
-          "note": "CPU and motherboard only."
-        },
-        {
-          "url": "https://www.scan.co.uk/products/asus-tuf-gaming-a520m-plus-wifi-motherboard-and-amd-ryzen-5-5500-processor-bundle",
-          "retailer": "Scan (3XS)",
-          "title": "ASUS TUF GAMING A520M-PLUS WIFI motherboard with Ryzen 5 5500 bundle",
-          "type": "bundle",
-          "specs": "AMD Ryzen 5 5500",
-          "note": "CPU and motherboard only. AM4 platform with DDR4."
-        },
-        {
-          "url": "https://www.fiercepc.co.uk/motherboard-bundle-am5-v2",
-          "retailer": "FiercePC",
-          "title": "Ryzen 7 7800X3D, B650 EAGLE AX motherboard bundle",
-          "type": "bundle",
-          "specs": "AMD Ryzen 7 7800X3D",
-          "note": "CPU and motherboard. The page is unclear about memory, so check before ordering.",
-          "stock": "in"
-        },
-        {
-          "url": "https://www.fiercepc.co.uk/motherboard-bundle-am5",
-          "retailer": "FiercePC",
-          "title": "Ryzen 5 7500F, B840M D2H motherboard bundle",
-          "type": "bundle",
-          "specs": "AMD Ryzen 5 7500F",
-          "note": "CPU and motherboard. The page is unclear about memory, so check before ordering.",
-          "stock": "in"
-        },
-        {
-          "url": "https://www.fiercepc.co.uk/motherboard-bundle-lga1700",
-          "retailer": "FiercePC",
-          "title": "Core i5 12400F, B760M D3HP DDR4 motherboard bundle",
-          "type": "bundle",
-          "specs": "Intel Core i5 12400F",
-          "note": "CPU and motherboard. The page is unclear about memory, so check before ordering.",
-          "stock": "in"
-        },
-        {
-          "url": "https://www.fiercepc.co.uk/motherboard-bundle-am4",
-          "retailer": "FiercePC",
-          "title": "Ryzen 5 5500, A520M S2H motherboard bundle",
-          "type": "bundle",
-          "specs": "AMD Ryzen 5 5500",
-          "note": "CPU and motherboard. The page is unclear about memory, so check before ordering.",
-          "stock": "in"
         },
         {
           "url": "https://inside-tech.co.uk/components/upgrade-bundles/pc-upgrade-bundle-i5-12400f-16gb-ram/",
@@ -388,12 +265,6 @@
           "cat": "deals",
           "retailer": "Box",
           "rank_by": "Most Popular"
-        },
-        {
-          "url": "https://wired2fire.co.uk/build-your-own-pc",
-          "cat": "deals",
-          "retailer": "Wired2Fire",
-          "rank_by": "Shop order"
         }
       ],
       "deep_every_minutes": 120,
@@ -496,14 +367,16 @@
       "type": "jsonld",
       "url": "https://www.scan.co.uk/shop/computer-hardware/motherboards-amd/diy-amd-motherboard-bundles",
       "retailer": "Scan (3XS)",
-      "enabled": true
+      "enabled": false,
+      "note": "OFF: this shop turns away automated reads. Its prices will come through its own feed if it approves us."
     },
     {
       "name": "Fierce PC bundles",
       "type": "jsonld",
       "url": "https://fiercepc.co.uk/components/motherboard-bundles/amd-motherboard-bundles",
       "retailer": "FiercePC",
-      "enabled": true
+      "enabled": false,
+      "note": "OFF: this shop turns away automated reads. Its prices will come through its own feed if it approves us."
     },
     {
       "name": "Small shops (WooCommerce)",
@@ -604,12 +477,12 @@
     {
       "name": "Direct Computers (Shopify)",
       "type": "shopify_json",
-      "enabled": true,
+      "enabled": false,
       "hourly": true,
       "top": 3000,
       "page_size": 250,
       "max_pages": 10,
-      "note": "Public Shopify catalogue. Reads new, available stock only. Their crossed-out prices move with stock costs, so they are not shown as savings.",
+      "note": "OFF until Direct Computers gives permission (see rules). Public Shopify catalogue. Reads new, available stock only. Their crossed-out prices move with stock costs, so they are not shown as savings.",
       "shops": [
         {
           "retailer": "Direct Computers",
@@ -783,6 +656,31 @@
     ],
     "do_not_apply": [
       "EE Tech & Gaming (112400): its terms ban using EE Marketplace feeds in comparison tables."
+    ]
+  },
+  "rules": {
+    "note": "Checked by scripts/check_rules.py before every publish. Shops listed here must not appear on the site until the reason is resolved.",
+    "do_not_list": [
+      {
+        "name": "Direct Computers",
+        "host": "directcomputers.co.uk",
+        "why": "Terms of service 12.1: nothing on the site may be copied or reproduced unless invited. Ask first; to switch on after a yes, set the source to enabled and delete this entry."
+      },
+      {
+        "name": "Wired2Fire",
+        "host": "wired2fire.co.uk",
+        "why": "Terms of service 12: copying is for personal, non-commercial use only without written permission."
+      },
+      {
+        "name": "EE",
+        "host": "ee.co.uk",
+        "why": "Awin programme terms ban using EE Marketplace feeds in comparison tables."
+      },
+      {
+        "name": "Acer Store",
+        "host": "store.acer.com",
+        "why": "Awin programme only accepts cashback, loyalty, voucher and email sites."
+      }
     ]
   }
 }
