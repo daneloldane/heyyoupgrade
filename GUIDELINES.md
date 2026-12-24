@@ -38,3 +38,20 @@ Read its terms for targets, exclusivity, fees and whether price comparison sites
 
 ## Hosting
 - The site is on Cloudflare Workers. Do not move it back to GitHub Pages: its terms rule out sites mainly about commercial transactions.
+
+## Who runs the site, and visitors' information
+- **auto** Every page shows who runs Upgrady and the contact email (E-Commerce Regulations 2002, regulation 6). Edit them in `sources.json` under `site`.
+- **Still missing: an address.** The same rule asks for one. Add it to `address` in `sources.json` once there is one that is not a home address.
+- Hold as little personal information as possible: no accounts, sign-ups, newsletters or visitor lists.
+- **auto** No outside fonts or visitor trackers. Visit totals are in the Cloudflare dashboard for the domain.
+- Delete emails once dealt with, and within 6 months at the latest, because the privacy notice on `/contact/` promises that. Reply to requests about personal information within one month, and confirm data complaints within 30 days.
+- Adding accounts, a newsletter or an enquiry list means the data protection fee is due (ico.org.uk/fee-checker).
+
+## Commission is paused (24 December 2026)
+- Switch: `affiliate.commission` in `sources.json`. While it is `false`, every Awin link carries `cons=0` (no commission cookie), nobody is asked about cookies, there are no Ad labels and nothing is earned.
+- **Before setting it to `true`:**
+  1. Work out the data protection fee at ico.org.uk/fee-checker. ICO guidance says sites that advertise other businesses need to pay it (lowest tier about 52 pounds a year).
+  2. Put an address that is not a home address in `site.address` in `sources.json`.
+- With it `true`, `links.js` asks visitors before any commission cookie is set. Awin's publisher terms and UK cookie law (PECR) both need that. Never publish an Awin link without `cons=0`; **auto** checks this.
+- Awin may close accounts with no sales or logins for a long time, so log in now and then.
+

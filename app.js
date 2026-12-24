@@ -48,7 +48,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const gbp = (n) => "£" + (+n).toLocaleString("en-GB", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const nf = (n) => n.toLocaleString("en-GB");
 const link = (u) => /^https?:\/\//.test(u || "") ? u : "#";
-const plural = (n, w) => nf(n) + " " + w + (n === 1 ? "" : "s");
+const plural = (n, w) => nf(n) + " " + (n === 1 ? w : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + "ies" : w + "s");
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const ago = (ms) => { const m = Math.max(0, Math.round(ms / 6e4)); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + "h ago" : plural(Math.round(m / 1440), "day") + " ago"; };
 
@@ -195,7 +195,7 @@ const specLine = (d) => [...byC[d.c].sp.map((k) => d.f[k]), d.tb && parseFloat(d
 const AD = '<i class="ad" title="Commission link">Ad</i>';
 const rel = (d) => d.ad ? "sponsored noopener" : "noopener";
 const buy = (d, txt, cls) => `<a class="btn ${cls || ""}" href="${esc(link(d.u))}" target="_blank" rel="${rel(d)}">${d.ad ? AD : ""}${txt || "View at " + esc(d.r)}</a>`;
-const adNote = (more) => `<p class="fine adnote">Links marked ${AD} earn us commission if you buy, at no extra cost to you. Commission never changes prices or the order. ${more || ""}<a href="#about">More</a></p>`;
+const adNote = (more) => ALL.some((d) => d.ad) ? `<p class="fine adnote">Links marked ${AD} can earn us commission if you buy, at no extra cost to you. Commission never changes prices or the order. ${more || ""}<a href="#about">More</a></p>` : more ? `<p class="fine adnote">${more}Shop links earn us nothing. <a href="#about">More</a></p>` : "";
 const dl = (d) => d.del === 0 ? "Free delivery" : d.del ? `Includes ${gbp(d.del)} delivery` : d.df ? `+ delivery from ${gbp(d.df)}` : "+ delivery, shown at the shop";
 /* Several items: delivery is charged once per shop. */
 function basket(items) {
@@ -399,7 +399,7 @@ $("dlg").addEventListener("close", () => { if (location.hash.includes("~")) hist
 let st; const search = () => { const q = $("q").value.trim(); if (q) { if (S.tab !== "search") { history.pushState(null, "", "#search?q=" + encodeURIComponent(q)); Object.assign(S, { tab: "search", sel: {}, shops: [], min: null, max: null, stock: false, sort: "" }); } S.q = q; sync(); window.scrollTo(0, 0); } else if (S.tab === "search") location.hash = "#home"; };
 $("q").addEventListener("input", () => { clearTimeout(st); st = setTimeout(search, 180); });
 $("sform").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(st); search(); $("q").blur(); });
-$("shopForm").addEventListener("submit", (e) => { e.preventDefault(); const b = `Shop: ${$("sfName").value}\nWebsite: ${$("sfSite").value}\nFeed: ${$("sfFeed").value}\n\nNotes:\n${$("sfNote").value}`; window.open("https://github.com/daneloldane/heyyoupgrade/issues/new?labels=shop&title=" + encodeURIComponent("Add shop: " + $("sfName").value) + "&body=" + encodeURIComponent(b), "_blank", "noopener"); });
+$("shopForm").addEventListener("submit", (e) => { e.preventDefault(); const b = `Shop: ${$("sfName").value}\nWebsite: ${$("sfSite").value}\nFeed: ${$("sfFeed").value}\n\nNotes:\n${$("sfNote").value}`; location.href = "mailto:hello@upgrady.co.uk?subject=" + encodeURIComponent("Add shop: " + $("sfName").value) + "&body=" + encodeURIComponent(b); });
 window.addEventListener("hashchange", () => { rail.open = false; document.body.style.overflow = ""; route(); });
 
 /* ------------------------------------------------ loading: a tiny version file is polled, the catalogue only re-downloaded when it changed */

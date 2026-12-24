@@ -19,9 +19,7 @@
 <link rel="alternate" type="application/rss+xml" title="Upgrady new deals and price drops" href="https://upgrady.co.uk/feed.xml">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpolygon%20points%3D%222.5%2C15.9%2015.7%2C15.9%2015.7%2C45.6%2035.5%2C45.6%2035.5%2C58.8%202.5%2C58.8%22%20fill%3D%22%2317917D%22%20stroke%3D%22%2317917D%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%20transform%3D%22translate%280%2C2.2%29%22/%3E%3Cpolygon%20points%3D%2235.5%2C6.0%2048.7%2C6.0%2048.7%2C12.6%2055.3%2C12.6%2055.3%2C19.2%2061.9%2C19.2%2061.9%2C25.8%2048.7%2C25.8%2048.7%2C58.8%2035.5%2C58.8%2035.5%2C25.8%2022.3%2C25.8%2022.3%2C19.2%2028.9%2C19.2%2028.9%2C12.6%2035.5%2C12.6%22%20fill%3D%22%23C2410C%22%20stroke%3D%22%23C2410C%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22%20transform%3D%22translate%280%2C2.2%29%22/%3E%3Cpolygon%20points%3D%222.5%2C15.9%2015.7%2C15.9%2015.7%2C45.6%2035.5%2C45.6%2035.5%2C58.8%202.5%2C58.8%22%20fill%3D%22%234DE2C8%22%20stroke%3D%22%234DE2C8%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpolygon%20points%3D%2235.5%2C6.0%2048.7%2C6.0%2048.7%2C12.6%2055.3%2C12.6%2055.3%2C19.2%2061.9%2C19.2%2061.9%2C25.8%2048.7%2C25.8%2048.7%2C58.8%2035.5%2C58.8%2035.5%2C25.8%2022.3%2C25.8%2022.3%2C19.2%2028.9%2C19.2%2028.9%2C12.6%2035.5%2C12.6%22%20fill%3D%22%23FF8A2B%22%20stroke%3D%22%23FF8A2B%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22/%3E%3Crect%20x%3D%225.1%22%20y%3D%2218.5%22%20width%3D%223.4%22%20height%3D%223.4%22%20rx%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%22.45%22/%3E%3Crect%20x%3D%2238.1%22%20y%3D%228.0%22%20width%3D%223.4%22%20height%3D%223.4%22%20rx%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%22.45%22/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem("upgrady-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -72,13 +70,13 @@
 MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99,https://yourshop.co.uk/i/5070.jpg,gpu,in,0</pre>
     <p>Example files you can copy: <a href="retailer-feed-example.csv">CSV</a> and <a href="retailer-feed-example.json">JSON</a>. Up to 30 products per category are shown per shop.</p>
     <h2>Send us your feed</h2>
-    <p class="warn">This opens a <b>public</b> GitHub request that anyone can read. Do not put private details in it. If you would rather not post publicly, use a business contact address on your own website and open the request without personal details.</p>
+    <p>This writes an email to <a href="mailto:hello@upgrady.co.uk">hello@upgrady.co.uk</a> in your own email app. Nothing is sent until you press send.</p>
     <form class="pform" id="shopForm">
       <input id="sfName" placeholder="Shop name" required>
       <input id="sfSite" type="url" placeholder="Website, e.g. https://yourshop.co.uk" required>
       <input id="sfFeed" type="url" placeholder="Feed address (https link to your CSV or JSON)" required>
       <textarea id="sfNote" rows="3" placeholder="Anything else: delivery times, trade/volume, categories you sell"></textarea>
-      <button type="submit">Open request on GitHub</button>
+      <button type="submit">Write the email</button>
     </form>
     <h2>Shops currently listed</h2>
     <ul class="shops" id="shopList"></ul>
@@ -97,7 +95,7 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     <h2>Value score</h2>
     <p>Graphics cards, processors and gaming PCs get a rough performance-per-pound score out of 100, compared with others in the same section. It is a guide, not a benchmark.</p>
     <h2>How we make money</h2>
-    <p>Links marked <i class="ad">Ad</i> are affiliate links: if you buy, the shop pays us a commission, at no extra cost to you. Other shop links earn us nothing. Commission never changes prices, scores or the order of results.</p>
+    <p><!--money--></p>
     <h2>Which shops we cover</h2>
     <p>Only the shops listed at the bottom of the home page, not every UK shop, so a lower price may exist elsewhere. When we say cheapest, we mean cheapest of those shops.</p>
     <h2>Prices and delivery</h2>
@@ -106,20 +104,18 @@ MSI GeForce RTX 5070 Ventus 12GB,https://yourshop.co.uk/p/msi-5070,519.99,559.99
     <p>Prices and stock change quickly and can be wrong. Anything we have not been able to re-check for two days is removed. Always check the shop's page before buying.</p>
     <h2>Shops and brands</h2>
     <p>We are not any of these shops and do not speak for them. Names and pictures belong to their owners. If you run a shop and want something changed or removed, tell us and we will do it.</p>
-    <h2>Privacy</h2>
-    <p>Your build and preferences are saved only in your own browser. Visits are counted with Cloudflare Web Analytics, which uses no cookies and builds no personal profiles. Fonts load from Google Fonts, and product pictures load from the shops, so those services see your IP address. If you follow a link marked Ad, the affiliate network sets a cookie to record the visit.</p>
-    <h2>Contact</h2>
-    <p>Spot a problem or want a shop added? <a href="https://github.com/daneloldane/heyyoupgrade/issues" target="_blank" rel="noopener noreferrer">Open an issue on GitHub</a>.</p>
+    <h2>Contact and privacy</h2>
+    <p><!--runby--> The <a href="/contact/">contact and privacy page</a> has the details, including how to complain.</p>
   </article>
   <footer class="foot">
-    <nav><a href="/builds/">Builds by budget</a><a href="/gpu/">Graphics card prices</a><a href="/cpu/">CPU prices</a><a href="/memory/">Memory prices</a><a href="/storage/">Storage prices</a><a href="/motherboard/">Motherboard prices</a><a href="/psu/">Power supply prices</a><a href="/case/">Case prices</a><a href="/cooling/">Cooling prices</a><a href="#about">About and how we make money</a><a href="#retailers">For retailers</a><a href="/feed.xml">RSS feed of price drops</a><a href="https://github.com/daneloldane/heyyoupgrade/issues" target="_blank" rel="noopener">Report a problem</a></nav>
-    <p>Prices are read automatically and can change or be wrong, so check the shop's page before you buy. Links marked Ad earn us commission. We compare the shops listed here, not every UK shop. Shop names belong to their owners.</p>
+    <nav><a href="/builds/">Builds by budget</a><a href="/gpu/">Graphics card prices</a><a href="/cpu/">CPU prices</a><a href="/memory/">Memory prices</a><a href="/storage/">Storage prices</a><a href="/motherboard/">Motherboard prices</a><a href="/psu/">Power supply prices</a><a href="/case/">Case prices</a><a href="/cooling/">Cooling prices</a><a href="#about">About and how we make money</a><a href="#retailers">For retailers</a><a href="/feed.xml">RSS feed of price drops</a><a href="/contact/">Contact and privacy</a><a href="mailto:hello@upgrady.co.uk?subject=Problem%20with%20Upgrady">Report a problem</a></nav>
+    <p><!--runby--></p>
+    <p>Prices are read automatically and can change or be wrong, so check the shop's page before you buy. <!--moneyfoot-->We compare the shops listed here, not every UK shop. Shop names belong to their owners.</p>
   </footer>
 </main>
 <div class="tray" id="tray" hidden></div>
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <noscript><p style="padding:20px">This page needs JavaScript to show prices.</p></noscript>
-<script src="app.js" defer></script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88fe2bd71dcd43caa345d99c0a039647"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="app.js" defer></script><!--linksjs-->
 </body>
 </html>

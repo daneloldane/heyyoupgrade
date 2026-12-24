@@ -1639,13 +1639,15 @@ def write_feed(deals, path):
     for when, save, d in picks[:40]:
         d = dict(d, retailer=proper.get(d["retailer"], d["retailer"]))
         label = "Price drop" if d.get("dropped_at") and (parse_date(d["dropped_at"]) or now()) > cutoff else ("%d%% off" % save if save >= 20 else "New")
-        ad = "[Ad] " if "awin1.com" in d["url"] else ""       # a commission link must say so before it is clicked
-        title = "%s%s: %s \u00a3%.2f at %s" % (ad, label, d["title"][:110], d["p"], d["retailer"])
+        # nobody can be asked about cookies inside a feed reader, so feed links tell Awin to set none (cons=0) and earn nothing
+        if "awin1.com/" in d["url"] and "cons=" not in d["url"]:
+            d["url"] = d["url"].replace("?", "?cons=0&", 1)
+        title = "%s: %s \u00a3%.2f at %s" % (label, d["title"][:110], d["p"], d["retailer"])
         items.append("<item><title>%s</title><link>%s</link><guid isPermaLink=\"false\">%s-%s</guid><pubDate>%s</pubDate><description>%s</description></item>" % (
             escape(title), escape(d["url"]), d["id"], d["p"], when.strftime("%a, %d %b %Y %H:%M:%S +0000"),
             escape("%s at %s for \u00a3%.2f, before any delivery charge. Check the shop page before you buy." % (d["title"], d["retailer"], d["p"]))))
     xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Upgrady deals</title><link>%s</link>'
-           '<description>New UK gaming PC and PC part deals and price drops. Links marked [Ad] earn us commission.</description>%s</channel></rss>\n') % (site, "".join(items))
+           '<description>New UK gaming PC and PC part deals and price drops. Links in this feed earn us nothing.</description>%s</channel></rss>\n') % (site, "".join(items))
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(xml)
 

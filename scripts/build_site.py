@@ -68,13 +68,26 @@ def basket(xs):
     return round(total, 2), exact
 
 
+COMMISSION = json.load(open(os.path.join(ROOT, "sources.json"), encoding="utf-8")).get("affiliate", {}).get("commission", True)
+NETWORK = re.compile(r"(?:awin1|awin|webgains|track\.webgains|zenaps)\.com/")
+
+
 def is_ad(url):
     """Links that earn commission must be marked as ads."""
-    return bool(re.search(r"(?:awin1|awin|webgains|track\.webgains|zenaps)\.com/", url or ""))
+    return bool(COMMISSION and NETWORK.search(url or ""))
+
+
+def no_cookie(url):
+    """Publish every Awin link as "no consent" (cons=0). links.js changes it only after the visitor says yes."""
+    if url and "awin1.com/" in url and "cons=" not in url:
+        return re.sub(r"\?", "?cons=0&", url, count=1)
+    return url
 
 
 AD = '<i class="ad">Ad</i>'
-AD_NOTE = '<p class="fine adnote">Links marked %s earn us commission if you buy, at no extra cost to you. Commission never changes prices or the order.</p>' % AD
+AD_NOTE = ('<p class="fine adnote">Links marked %s can earn us commission if you buy, at no extra cost to you. Commission never changes prices or the order.</p>' % AD) if COMMISSION else ""
+MONEY = ('Links marked %s are affiliate links. If you agree to a commission cookie and then buy, the shop pays us a commission, at no extra cost to you. Other shop links earn us nothing. Commission never changes prices, scores or the order of results.' % AD
+         ) if COMMISSION else "It doesn't at the moment. Upgrady is a hobby site and none of its links earn commission. Some shop links pass through the affiliate network Awin, with its cookies turned off."
 
 
 def link_attrs(url):
@@ -539,7 +552,7 @@ def prepare(data):
         ph = d.get("ph") or []
         fee, low = (d["del"], None) if d.get("del") is not None else delivery(r, d["p"], cat in ("case", "pc"))
         items.append({
-            "id": d["id"], "r": r, "u": d.get("url"), "c": cat, "n": t, "p": round(d["p"] + (fee or 0), 2), "ip": d["p"] if fee else None, "was": d.get("was"),
+            "id": d["id"], "r": r, "u": no_cookie(d.get("url")), "c": cat, "n": t, "p": round(d["p"] + (fee or 0), 2), "ip": d["p"] if fee else None, "was": d.get("was"),
             "ad": 1 if is_ad(d.get("url")) else None, "df": low, "_tot": round(d["p"] + (fee or low or 0), 2),
             "del": fee, "s": d.get("stock") or "unknown", "im": d.get("img"), "pf": d.get("perf") if cat in ("gpu", "cpu", "pc") else None,
             "ph": ph if len(ph) > 1 else None, "t0": ph[0][0] if ph else None, "v": d.get("verified"), "dr": d.get("dropped_at"),
@@ -595,10 +608,10 @@ def static_page(path, h1, items, cat, intro, css, related, updated, exact=False)
 %s
 <div class="tw"><table class="offers"><thead><tr><th>Shop</th><th>Stock</th><th>Price</th><th></th></tr></thead><tbody>%s</tbody></table></div>
 <p class="fine">Prices updated %s, for UK mainland. This compares the shops we track, not every UK shop. Confirm the price on the shop's page before you buy.</p>
-%s</main></body></html>""" % (
+%s<footer class="foot"><nav><a href="/builds/">Builds by budget</a><a href="/contact/">Contact and privacy</a></nav><p>%s</p></footer></main>%s</body></html>""" % (
         esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") if exact else "",   # Google: only for one specific product
         "%s/" % cat, esc(CATS[cat].lower() if cat != "cpu" else "CPUs"), "%s/" % cat, esc(CATS[cat]), esc(h1), intro, seen, AD_NOTE, rows, esc(updated),
-        '<h2>Similar</h2><div class="rel">%s</div>' % rel if rel else "")
+        '<h2>Similar</h2><div class="rel">%s</div>' % rel if rel else "", run_by(), links_js())
 
 
 # --------------------------------------------------------- ready-made builds
@@ -692,6 +705,65 @@ def suggest_builds(items, now):
     return out
 
 
+AWIN_POLICY = '<a href="https://www.awin.com/gb/privacy" rel="noopener">Awin privacy policy</a>'
+AWIN_ON = ("<li><b>Links marked Ad:</b> these go through the affiliate network Awin. If you agree when asked, Awin and the shop use cookies or similar technology to record that you came from Upgrady, "
+           "so we earn commission if you buy. If you don't agree, no commission cookie is set. Either way you reach the same page at the same price. We see that a sale happened and what we earned, not who you are. "
+           "Awin decides how it uses its own records, as explained in the %s.</li>" % AWIN_POLICY)
+AWIN_OFF = ("<li><b>Some shop links:</b> these pass through the affiliate network Awin with its cookies turned off, so no commission cookie is set and nothing is earned. "
+            "Awin sees your IP address as you pass through. See the %s.</li>" % AWIN_POLICY)
+CHOICE = """<h2 id="cookies">Commission cookies: your choice</h2>
+<p>We ask before any commission cookie is set and remember your answer in your browser for 6 months. You can change it here at any time. Saying no stops new ones; to remove any already set, clear cookies in your browser.</p>
+<div id="ckState"></div>
+"""
+
+
+def owner():
+    return json.load(open(os.path.join(ROOT, "sources.json"), encoding="utf-8"))["site"]
+
+
+def run_by():
+    """Who runs the site, shown on every page (E-Commerce Regulations 2002, regulation 6)."""
+    o = owner()
+    return 'Upgrady is run by %s.%s Email: <a href="mailto:%s">%s</a>.' % (esc(o["owner"]), " %s." % esc(o["address"]) if o.get("address") else "", esc(o["email"]), esc(o["email"]))
+
+
+def links_js():
+    """The cookie question for commission links, only needed while commission is on."""
+    if not COMMISSION:
+        return ""
+    body = open(os.path.join(ROOT, "links.js"), encoding="utf-8").read()
+    return '<script src="/links.js?v=%s" defer></script>' % hashlib.sha1(body.encode()).hexdigest()[:8]
+
+
+def contact_page(css):
+    o = owner()
+    mail = '<a href="mailto:%s">%s</a>' % (esc(o["email"]), esc(o["email"]))
+    body = """<h1>Contact and privacy</h1>
+<h2>Who runs Upgrady</h2>
+<p>Upgrady is run by %s, one person in the UK. %s It does not sell anything itself, so for orders, returns and refunds please contact the shop you bought from.</p>%s
+<h2>Get in touch</h2>
+<p>Email %s to report a wrong price, ask for a shop to be added, or ask for your shop, product or picture to be changed or removed.</p>
+<h2>Privacy: the short version</h2>
+<p>There are no accounts, sign-ups, newsletters or visitor tracking, and Upgrady never asks for your name, address or payment details. %s decides how the little information below is used.</p>
+<h2>When you visit</h2>
+<ul>
+<li><b>Hosting:</b> Cloudflare delivers the site and sees your IP address and browser type to do that and to block attacks. We only see totals, such as how many visits there were, not who visited.</li>
+<li><b>Saved on your device:</b> your build, saved items and light or dark choice are kept in your own browser so the site works the way you left it. They are not sent to us. Clearing your browser data removes them.</li>
+<li><b>Product pictures:</b> these load from the shops, so a shop's website can see your IP address when its picture appears.</li>
+%s
+<li><b>Other shop links:</b> once you leave, the shop's own privacy policy applies.</li>
+</ul>
+%s<h2>If you email us</h2>
+<p>We get your email address and whatever you write. It is used only to deal with your message, because we both have an interest in it being answered (the law calls this legitimate interests). The email passes through Cloudflare and is stored in Google's Gmail, which may keep data outside the UK under the safeguards UK law requires. It is deleted once it is dealt with, and within 6 months at the latest. It is never sold, shared or used for marketing.</p>
+<h2>Your rights</h2>
+<p>You can ask for a copy of anything held about you, ask for it to be corrected or deleted, or object to it being used. Email %s and you will get an answer within one month.</p>
+<h2>Complaints about your information</h2>
+<p>Email %s with "Data complaint" in the subject. We will confirm we have it within 30 days and tell you the outcome. You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk/make-a-complaint</a>.</p>
+<p class="fine">Last updated 24 December 2026.</p>""" % (esc(o["owner"]), "It is a small hobby site, and links marked %s can earn it commission." % AD if COMMISSION else "It is a hobby site and does not earn commission at the moment.",
+              "<p>Address: %s</p>" % esc(o["address"]) if o.get("address") else "", mail, esc(o["owner"]), AWIN_ON if COMMISSION else AWIN_OFF, CHOICE if COMMISSION else "", mail, mail)
+    return shell("contact/", "Contact and privacy | Upgrady", "Who runs Upgrady, how to get in touch, and what happens to your information.", body, css, " / Contact and privacy")
+
+
 def shell(path, title, desc, body, css, crumb=""):
     return """<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -701,8 +773,8 @@ def shell(path, title, desc, body, css, crumb=""):
 <script>try{var t=localStorage.getItem("upgrady-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script></head><body>
 <header class="top"><div class="top-in"><a class="logo" href="/"><img src="/mark.svg" alt="" width="34" height="34">Upgrady</a><a class="toplink" href="/#build">My build</a></div></header>
 <main class="wrap static"><p class="crumb"><a href="/">Home</a>%s</p>%s
-<footer class="foot"><nav>%s<a href="/builds/">Builds by budget</a></nav><p>Prices are read automatically and can change or be wrong, so check the shop's page before you buy.</p></footer></main></body></html>""" % (
-        esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, crumb, body, "".join('<a href="/%s/">%s</a>' % (c, n) for c, n in CATS.items() if c != "pc"))
+<footer class="foot"><nav>%s<a href="/builds/">Builds by budget</a><a href="/contact/">Contact and privacy</a></nav><p>Prices are read automatically and can change or be wrong, so check the shop's page before you buy.</p><p>%s</p></footer></main>%s</body></html>""" % (
+        esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, crumb, body, "".join('<a href="/%s/">%s</a>' % (c, n) for c, n in CATS.items() if c != "pc"), run_by(), links_js())
 
 
 def hub_page(cat, rows, items, css, updated):
@@ -754,6 +826,13 @@ def main(out="_site", src="deals.json"):
     page = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     for fn, new in names.items():
         page = page.replace('"%s"' % fn, '"/%s"' % new)
+    page = page.replace("<!--runby-->", run_by())
+    assert page.count("<!--money-->") == 1 and page.count("<!--linksjs-->") == 1
+    page = page.replace("<!--money-->", MONEY).replace("<!--linksjs-->", links_js()).replace("<!--moneyfoot-->", "Links marked Ad can earn us commission. " if COMMISSION else "")
+    if COMMISSION:
+        shutil.copy(os.path.join(ROOT, "links.js"), os.path.join(out, "links.js"))
+    shutil.copytree(os.path.join(ROOT, "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
+    put("contact/index.html", contact_page(names["app.css"]))
     for fn in ("_headers", "robots.txt", "og-image.png", "feed.xml", "retailer-feed-example.csv", "retailer-feed-example.json"):
         if os.path.exists(os.path.join(ROOT, fn)):
             shutil.copy(os.path.join(ROOT, fn), os.path.join(out, fn))
@@ -827,11 +906,11 @@ def main(out="_site", src="deals.json"):
 
     slim = [{k: v for k, v in x.items() if not k.startswith("_") and v not in (None, "", {}, [])} for x in items]
     stamp = data.get("updated") or ""
-    put("catalog.json", json.dumps({"updated": stamp, "sources": data.get("sources", []), "builds": builds, "psu": PSU_FOR, "delivery": DELIVERY, "deals": slim}, ensure_ascii=False, separators=(",", ":")))
+    put("catalog.json", json.dumps({"updated": stamp, "sources": data.get("sources", []), "builds": builds, "psu": PSU_FOR, "delivery": DELIVERY, "commission": 1 if COMMISSION else 0, "deals": slim}, ensure_ascii=False, separators=(",", ":")))
     put("version.json", json.dumps({"updated": stamp, "app": names["app.js"]}))
     day = now.strftime("%Y-%m-%d")
     put("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(
-        "<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, day) for u in [""] + sorted(urls)) + "\n</urlset>\n")
+        "<url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, day) for u in ["", "contact/"] + sorted(urls)) + "\n</urlset>\n")
     print("Builds: %s" % "; ".join("%s: %s + %s = %.0f" % (b["k"], b["gpu"], b["cpu"], b["t"]) for b in builds))
     print("Site built: %d listings, %d matched products across shops, %d pages, catalog %d KB" % (
         len(items), sum(1 for g in groups.values() if g[0]["ns"] > 1), len(urls), os.path.getsize(os.path.join(out, "catalog.json")) // 1024))

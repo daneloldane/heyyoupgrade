@@ -1,4 +1,10 @@
 {
+  "site": {
+    "owner": "Dane Rothery",
+    "email": "hello@upgrady.co.uk",
+    "address": "",
+    "note": "Shown on every page and on /contact/. The law asks for a name, an address and an email. Add the address here once there is one that is not a home address."
+  },
   "sources": [
     {
       "name": "Tracked product pages",
@@ -547,6 +553,8 @@
     }
   ],
   "affiliate": {
+    "commission": false,
+    "commission_note": "true: Ad links ask visitors about commission cookies and can earn. false: no commission, no cookies, no question asked, no Ad labels.",
     "note": "When a shop approves you on Awin, set its enabled to true. Its plain shop links then become Awin tracked links. Your publisher ID is not secret: it appears in every affiliate link.",
     "awin_publisher_id": "3127484",
     "shops": [

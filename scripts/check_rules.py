@@ -7,7 +7,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AD_LINK = re.compile(r"(?:awin1|awin|webgains|zenaps)\.com/")
+AD_LINK = re.compile(r"(?:awin1|webgains|zenaps)\.com/")
 
 
 def main(site="_site"):
@@ -15,12 +15,15 @@ def main(site="_site"):
     conf = json.load(open(os.path.join(ROOT, "sources.json"), encoding="utf-8"))
     cat = json.load(open(os.path.join(site, "catalog.json"), encoding="utf-8"))
     banned = conf["rules"]["do_not_list"]
+    commission = conf["affiliate"].get("commission", True)
     names, hosts = {x["name"] for x in banned}, [x["host"] for x in banned]
     for d in cat["deals"]:
         url = d.get("u") or ""
         if d["r"] in names or any(h in url for h in hosts):
             bad.append("listed without permission: %s, %s" % (d["r"], d["n"][:50]))
-        if AD_LINK.search(url) and not d.get("ad"):
+        if AD_LINK.search(url) and "cons=0" not in url:
+            bad.append("commission link would set cookies without asking: %s" % d["n"][:50])
+        if commission and AD_LINK.search(url) and not d.get("ad"):
             bad.append("commission link not marked as an ad: %s" % d["n"][:50])
         if re.search(r"voucher|discount code|promo code", d["n"], re.I):
             bad.append("voucher wording: %s" % d["n"][:50])
@@ -40,10 +43,24 @@ def main(site="_site"):
     for p in pages:
         t, rel = open(p, encoding="utf-8").read(), os.path.relpath(p, site)
         for a in re.findall(r"<a [^>]*href=\"[^\"]*\"[^>]*>.{0,40}", t):
-            if AD_LINK.search(a) and ('class="ad"' not in a or "sponsored" not in a):
+            if AD_LINK.search(a) and "cons=0" not in a:
+                bad.append("page link would set cookies without asking: %s" % rel)
+            if commission and AD_LINK.search(a) and ('class="ad"' not in a or "sponsored" not in a):
                 bad.append("page link not marked as an ad: %s" % rel)
         if '"@type": "Product"' in t and not rel.startswith(("p" + os.sep, "cpu" + os.sep)):
             bad.append("product markup on a page that is not one product: %s" % rel)
+    # who runs the site and how to reach them must be on every page, and nothing may load from trackers or font hosts
+    who = conf["site"]
+    if not who.get("owner") or not who.get("email"):
+        bad.append("sources.json has no owner name or email for the site")
+    for p in pages + [os.path.join(site, "index.html")]:
+        t, rel = open(p, encoding="utf-8").read(), os.path.relpath(p, site)
+        if who["owner"] not in t or who["email"] not in t or 'href="/contact/"' not in t and not rel.startswith("contact"):
+            bad.append("page does not say who runs the site: %s" % rel)
+        if re.search(r"fonts\.googleapis|fonts\.gstatic|cloudflareinsights|google-analytics|googletagmanager", t):
+            bad.append("page loads an outside font or tracker: %s" % rel)
+        if commission and "/links.js?v=" not in t:
+            bad.append("page has no cookie choice for commission links: %s" % rel)
     if bad:
         print("RULES CHECK FAILED (%d). Nothing will be published.\n- %s" % (len(bad), "\n- ".join(sorted(set(bad))[:25])))
         return 1

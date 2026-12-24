@@ -1,4 +1,9 @@
 /* Upgrady. Brand: deep purple bar, teal and orange from the logo. Shared by the app and the static price pages. */
+/* Fonts are served from this site, so no visitor details go to a font company. Licence: /fonts/LICENSE.txt */
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(/fonts/archivo.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(/fonts/plex-sans-400.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url(/fonts/plex-sans-500.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(/fonts/plex-sans-600.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 :root {
   --bg: #EFF6F8; --surface: #FFFFFF; --surface-2: #E3EFF3; --ink: #1A1040; --muted: #575079; --line: #CFDFE5;
   --accent: #46299E; --accent-ink: #FFFFFF; --good: #0B6B45; --good-bg: #DDF5EA; --warn: #8A4B00; --warn-bg: #FFF0DC; --bad: #A1190F; --bad-bg: #FDE7E4;
@@ -170,6 +175,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; letter-spacing: -.0
 
 /* dialogs */
 dialog { border: 0; padding: 0; background: var(--surface); color: var(--ink); border-radius: 14px; width: min(980px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; }
+.ck { width: min(520px, calc(100vw - 24px)); } .ckin { padding: 22px; } .ckin h2 { margin: 0 0 10px; font-size: 22px; } .ckin p { margin: 0 0 12px; } .ckb { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px; } .ckb .btn { flex: 1 1 200px; padding: 12px 14px; white-space: normal; } #ckState .btn { flex: 0 1 150px; }
 dialog::backdrop { background: rgba(10, 6, 35, .66); }
 .dh { position: sticky; top: 0; z-index: 2; background: var(--surface); display: flex; gap: 14px; justify-content: space-between; align-items: start; padding: 18px 22px 12px; border-bottom: 1px solid var(--line); }
 .dh h2 { margin: 0; font-size: 21px; }
