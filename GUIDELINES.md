@@ -43,7 +43,7 @@ Read its terms for targets, exclusivity, fees and whether price comparison sites
 - **auto** Every page shows who runs Upgrady and the contact email (E-Commerce Regulations 2002, regulation 6). Edit them in `sources.json` under `site`.
 - **Still missing: an address.** The same rule asks for one. Add it to `address` in `sources.json` once there is one that is not a home address.
 - Hold as little personal information as possible: no accounts, sign-ups, newsletters or visitor lists.
-- **auto** No outside fonts or visitor trackers. Visit totals are in the Cloudflare dashboard for the domain.
+- **auto** No outside fonts or trackers, except the visit counter in `count.js` (Cloudflare Web Analytics). UK cookie rules allow it without asking first only because it is for statistics alone, every page says it is there, and `/contact/#counting` has a switch to turn it off. Do not use it for ads or to follow people.
 - Delete emails once dealt with, and within 6 months at the latest, because the privacy notice on `/contact/` promises that. Reply to requests about personal information within one month, and confirm data complaints within 30 days.
 - Adding accounts, a newsletter or an enquiry list means the data protection fee is due (ico.org.uk/fee-checker).
 

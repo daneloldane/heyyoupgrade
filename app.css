@@ -175,6 +175,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; letter-spacing: -.0
 
 /* dialogs */
 dialog { border: 0; padding: 0; background: var(--surface); color: var(--ink); border-radius: 14px; width: min(980px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; }
+.sw { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; } .sw input { width: 20px; height: 20px; accent-color: var(--accent); }
 .ck { width: min(520px, calc(100vw - 24px)); } .ckin { padding: 22px; } .ckin h2 { margin: 0 0 10px; font-size: 22px; } .ckin p { margin: 0 0 12px; } .ckb { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px; } .ckb .btn { flex: 1 1 200px; padding: 12px 14px; white-space: normal; } #ckState .btn { flex: 0 1 150px; }
 dialog::backdrop { background: rgba(10, 6, 35, .66); }
 .dh { position: sticky; top: 0; z-index: 2; background: var(--surface); display: flex; gap: 14px; justify-content: space-between; align-items: start; padding: 18px 22px 12px; border-bottom: 1px solid var(--line); }

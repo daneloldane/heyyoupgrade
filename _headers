@@ -8,6 +8,9 @@
 /app.js
   Cache-Control: public, max-age=604800
 
+/count.js
+  Cache-Control: public, max-age=604800
+
 /links.js
   Cache-Control: public, max-age=604800
 

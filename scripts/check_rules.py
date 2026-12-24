@@ -59,6 +59,8 @@ def main(site="_site"):
             bad.append("page does not say who runs the site: %s" % rel)
         if re.search(r"fonts\.googleapis|fonts\.gstatic|cloudflareinsights|google-analytics|googletagmanager", t):
             bad.append("page loads an outside font or tracker: %s" % rel)
+        if "/count.js?v=" not in t or 'href="/contact/#counting"' not in t:
+            bad.append("page does not tell visitors about the counter and how to turn it off: %s" % rel)
         if commission and "/links.js?v=" not in t:
             bad.append("page has no cookie choice for commission links: %s" % rel)
     if bad:

@@ -611,7 +611,7 @@ def static_page(path, h1, items, cat, intro, css, related, updated, exact=False)
 %s<footer class="foot"><nav><a href="/builds/">Builds by budget</a><a href="/contact/">Contact and privacy</a></nav><p>%s</p></footer></main>%s</body></html>""" % (
         esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, '<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") if exact else "",   # Google: only for one specific product
         "%s/" % cat, esc(CATS[cat].lower() if cat != "cpu" else "CPUs"), "%s/" % cat, esc(CATS[cat]), esc(h1), intro, seen, AD_NOTE, rows, esc(updated),
-        '<h2>Similar</h2><div class="rel">%s</div>' % rel if rel else "", run_by(), links_js())
+        '<h2>Similar</h2><div class="rel">%s</div>' % rel if rel else "", run_by() + " " + COUNT_NOTE, links_js())
 
 
 # --------------------------------------------------------- ready-made builds
@@ -727,12 +727,16 @@ def run_by():
     return 'Upgrady is run by %s.%s Email: <a href="mailto:%s">%s</a>.' % (esc(o["owner"]), " %s." % esc(o["address"]) if o.get("address") else "", esc(o["email"]), esc(o["email"]))
 
 
+COUNT_NOTE = 'We count visits, without cookies. <a href="/contact/#counting">How it works and how to turn it off</a>.'
+
+
 def links_js():
-    """The cookie question for commission links, only needed while commission is on."""
-    if not COMMISSION:
-        return ""
-    body = open(os.path.join(ROOT, "links.js"), encoding="utf-8").read()
-    return '<script src="/links.js?v=%s" defer></script>' % hashlib.sha1(body.encode()).hexdigest()[:8]
+    """The visit counter, plus the cookie question for commission links while commission is on."""
+    out = ""
+    for fn in ("count.js",) + (("links.js",) if COMMISSION else ()):
+        body = open(os.path.join(ROOT, fn), encoding="utf-8").read()
+        out += '<script src="/%s?v=%s" defer></script>' % (fn, hashlib.sha1(body.encode()).hexdigest()[:8])
+    return out
 
 
 def contact_page(css):
@@ -744,15 +748,19 @@ def contact_page(css):
 <h2>Get in touch</h2>
 <p>Email %s to report a wrong price, ask for a shop to be added, or ask for your shop, product or picture to be changed or removed.</p>
 <h2>Privacy: the short version</h2>
-<p>There are no accounts, sign-ups, newsletters or visitor tracking, and Upgrady never asks for your name, address or payment details. %s decides how the little information below is used.</p>
+<p>There are no accounts, sign-ups or newsletters, nobody is followed around, and Upgrady never asks for your name, address or payment details. %s decides how the little information below is used.</p>
 <h2>When you visit</h2>
 <ul>
-<li><b>Hosting:</b> Cloudflare delivers the site and sees your IP address and browser type to do that and to block attacks. We only see totals, such as how many visits there were, not who visited.</li>
+<li><b>Hosting:</b> Cloudflare delivers the site and sees your IP address and browser type to do that and to block attacks. We only see totals, not who visited.</li>
 <li><b>Saved on your device:</b> your build, saved items and light or dark choice are kept in your own browser so the site works the way you left it. They are not sent to us. Clearing your browser data removes them.</li>
 <li><b>Product pictures:</b> these load from the shops, so a shop's website can see your IP address when its picture appears.</li>
 %s
 <li><b>Other shop links:</b> once you leave, the shop's own privacy policy applies.</li>
 </ul>
+<h2 id="counting">Counting visits</h2>
+<p>Upgrady uses a counter called Cloudflare Web Analytics to see how many visits it gets, which pages are read, how quickly they load, the site or search engine people came from, their country and their type of browser and device. This is only used to improve the site.</p>
+<p>It sets no cookies and saves nothing on your device. Cloudflare runs it for us, drops your IP address and gives us totals, never a record of one person. It is on unless you turn it off here, and it stays off in this browser until you turn it back on or clear your browser data.</p>
+<div id="countBox"><p class="fine">The switch needs JavaScript. Without JavaScript the counter doesn't run at all.</p></div>
 %s<h2>If you email us</h2>
 <p>We get your email address and whatever you write. It is used only to deal with your message, because we both have an interest in it being answered (the law calls this legitimate interests). The email passes through Cloudflare and is stored in Google's Gmail, which may keep data outside the UK under the safeguards UK law requires. It is deleted once it is dealt with, and within 6 months at the latest. It is never sold, shared or used for marketing.</p>
 <h2>Your rights</h2>
@@ -774,7 +782,7 @@ def shell(path, title, desc, body, css, crumb=""):
 <header class="top"><div class="top-in"><a class="logo" href="/"><img src="/mark.svg" alt="" width="34" height="34">Upgrady</a><a class="toplink" href="/#build">My build</a></div></header>
 <main class="wrap static"><p class="crumb"><a href="/">Home</a>%s</p>%s
 <footer class="foot"><nav>%s<a href="/builds/">Builds by budget</a><a href="/contact/">Contact and privacy</a></nav><p>Prices are read automatically and can change or be wrong, so check the shop's page before you buy.</p><p>%s</p></footer></main>%s</body></html>""" % (
-        esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, crumb, body, "".join('<a href="/%s/">%s</a>' % (c, n) for c, n in CATS.items() if c != "pc"), run_by(), links_js())
+        esc(title), esc(desc), SITE, path, esc(title), esc(desc), SITE, css, crumb, body, "".join('<a href="/%s/">%s</a>' % (c, n) for c, n in CATS.items() if c != "pc"), run_by() + " " + COUNT_NOTE, links_js())
 
 
 def hub_page(cat, rows, items, css, updated):
@@ -829,8 +837,10 @@ def main(out="_site", src="deals.json"):
     page = page.replace("<!--runby-->", run_by())
     assert page.count("<!--money-->") == 1 and page.count("<!--linksjs-->") == 1
     page = page.replace("<!--money-->", MONEY).replace("<!--linksjs-->", links_js()).replace("<!--moneyfoot-->", "Links marked Ad can earn us commission. " if COMMISSION else "")
-    if COMMISSION:
-        shutil.copy(os.path.join(ROOT, "links.js"), os.path.join(out, "links.js"))
+    assert page.count("<!--count-->") == 1
+    page = page.replace("<!--count-->", COUNT_NOTE)
+    for fn in ("count.js",) + (("links.js",) if COMMISSION else ()):
+        shutil.copy(os.path.join(ROOT, fn), os.path.join(out, fn))
     shutil.copytree(os.path.join(ROOT, "fonts"), os.path.join(out, "fonts"), dirs_exist_ok=True)
     put("contact/index.html", contact_page(names["app.css"]))
     for fn in ("_headers", "robots.txt", "og-image.png", "feed.xml", "retailer-feed-example.csv", "retailer-feed-example.json"):
